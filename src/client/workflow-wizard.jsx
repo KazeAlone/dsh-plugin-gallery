@@ -1215,13 +1215,14 @@ export function WorkflowWizard({
                   </div>
                   {!draft.tasks.some(t => t.dependencies.includes(task.id)) && <p>{l("通过后结束此路径")}</p>}
                   <label>{l("REJECT · 返回入口")}<select aria-label={l("REJECT 返回入口")} value={selectedLoop?.entryId || ""} onChange={e => setLoop(task.id, { entryId: e.target.value })}>
-                      <option value="">{l("稍后连接循环入口")}</option>
+                      <option value="">{l("稍后选择返回任务")}</option>
                       {draft.tasks.filter(t => !t.checkpoint && t.kind !== "archive" && !selectedLoop?.rejectTaskIds?.includes(t.id)).map(t => <option key={t.id} value={t.id}>{t.subject || l("未命名节点")}</option>)}
                     </select>
                   </label>
+                  <p>{l("REJECT 返回入口是退回后重跑的起点，不是首轮外部输入的接入点。环外任务可连接首轮任一执行任务；分支决策须放在循环外，不能直接接入仅退回时执行的任务。")}</p>
                   {!selectedLoop && <button type="button" onClick={() => setLoop(task.id, {})}>{l("配置 REJECT 分支")}</button>}
                   {selectedLoop && <fieldset className="gal-flow-reject-settings"><legend>{l("REJECT 后执行的任务")}</legend>
-                    <p>{l("仅在退回时执行，完成后返回循环入口。可从 REJECT 点拖线到任务，再连接分支内任务。")}</p>
+                    <p>{l("仅在退回时执行，完成后返回 REJECT 返回入口。首轮外部输入应接到正常执行路径。可从 REJECT 点拖线到任务，再连接分支内任务。")}</p>
                     {draft.tasks.filter(t => !t.checkpoint && t.kind !== "archive" && !workflowAncestors(draft.tasks, task.id).has(t.id)).map(t => <label className="gal-flow-check" key={t.id}>
                       <input type="checkbox" checked={Boolean(selectedLoop.rejectTaskIds?.includes(t.id))} onChange={e => {
                         if (e.target.checked) setReturn(task.id, t.id);
