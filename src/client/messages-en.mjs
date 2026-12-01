@@ -1,5 +1,10 @@
 // Plugin-owned interface text. Resource content is never translated.
 export const english = {
+  "动态路由请放在循环外": "Place dynamic routing decisions outside the loop",
+  "动态路由路径须接入循环的首轮执行路径": "Connect dynamic routing paths to first-round loop tasks",
+  "稍后选择返回任务": "Choose the return task later",
+  "REJECT 返回入口是退回后重跑的起点，不是首轮外部输入的接入点。环外任务可连接首轮任一执行任务；分支决策须放在循环外，不能直接接入仅退回时执行的任务。": "The REJECT return target is where rework restarts, separate from first-round external inputs. Outside tasks may connect to any first-round work task. Keep routing decisions outside the loop and do not route directly into REJECT-only tasks.",
+  "仅在退回时执行，完成后返回 REJECT 返回入口。首轮外部输入应接到正常执行路径。可从 REJECT 点拖线到任务，再连接分支内任务。": "Run only on rejection, then return to the REJECT return target. Connect first-round external inputs to the normal execution path. Drag from REJECT to a rework task, then connect tasks within that branch.",
   "动态路由需要 2–12 个输出状态，每项须填写名称、判断条件和有效去向；同名状态的判断条件须不同": "Dynamic routing requires 2–12 outcomes with names, conditions and valid targets. Outcomes with the same name must have different conditions.",
   "动态分支": "Dynamic branching",
   "启用动态分支": "Enable dynamic branching",

@@ -167,7 +167,7 @@ export class GalleryResourceAuthoring {
         "Workflow 可保存草稿；保存不等于注册或运行 TeamFlow。",
         ...(type === "workflow"
           ? [
-              "普通任务可设置 dynamicRoute:{mode:'agent'|'human',outcomes:[{id,label,condition,targets:[]},...]}，需 2–12 个不同状态，每条后续依赖线至少属于一个状态，空 targets 表示结束路径。routeJoin 为当前节点普通上游依赖 ID 数组，用于等待实际启用的分支；动态路由路径不能进入门控循环。只保存配置，不填写 routeDecision 或 routeHistory。",
+              "普通任务可设置 dynamicRoute:{mode:'agent'|'human',outcomes:[{id,label,condition,targets:[]},...]}，需 2–12 个不同状态，每条后续依赖线至少属于一个状态，空 targets 表示结束路径。routeJoin 为当前节点普通上游依赖 ID 数组，用于等待实际启用的分支；动态路由决策须放在循环外，路径可接入循环首轮任务，不能从环外直接路由到仅退回时执行的任务。只保存配置，不填写 routeDecision 或 routeHistory。",
             ]
           : []),
         "先 validate，再 create；update 是完整替换可编辑内容，先 get 并保留未修改字段，携带 libraryId 和 expectedRevision。",

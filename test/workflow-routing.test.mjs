@@ -167,7 +167,7 @@ test("routing validation preserves portable fields and rejects invalid state, co
   ];
   assert.throws(
     () => validateWorkflowTemplate(loop),
-    /动态路由路径不能进入门控循环/,
+    /动态路由请放在循环外/,
   );
 });
 

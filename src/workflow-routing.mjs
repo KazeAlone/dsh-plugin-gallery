@@ -87,7 +87,7 @@ export function validateWorkflowRouting(tasks, loops = []) {
       "请在动态路由设置中为每条后续连线指定输出状态",
     );
   }
-  if (!routed.size) return;
+  if (!routed.size || !loops.length) return;
   let grew = true;
   while (grew) {
     grew = false;
@@ -105,10 +105,18 @@ export function validateWorkflowRouting(tasks, loops = []) {
       loop.entryId && workflowAncestors(tasks, loop.gateId).has(loop.entryId)
         ? workflowLoopBody(tasks, loop)
         : [loop.entryId, ...(loop.rejectTaskIds || [])];
-    check(
-      ![loop.gateId, ...body].some((id) => routed.has(id)),
-      "此版本的动态路由路径不能进入门控循环",
-    );
+    const internal = new Set([loop.gateId, ...body]);
+    for (const id of internal) {
+      const task = byId.get(id);
+      check(!task?.dynamicRoute, "动态路由请放在循环外");
+      check(
+        !loop.rejectTaskIds?.includes(id) ||
+          !task?.dependencies.some(
+            (dep) => !internal.has(dep) && routed.has(dep),
+          ),
+        "动态路由路径须接入循环的首轮执行路径",
+      );
+    }
   }
 }
 
