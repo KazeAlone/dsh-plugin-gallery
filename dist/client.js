@@ -90,6 +90,36 @@ async function verifyTeamflowRegistration(result, fetcher = fetch) {
 
 // src/client/messages-en.mjs
 var english = {
+  "\u5DE5\u4F5C\u6D41\u6307\u5F15\uFF08AGENTS.md\uFF09": "Workflow instructions (AGENTS.md)",
+  "\u4EC5\u9002\u7528\u4E8E\u5F53\u524D\u5DE5\u4F5C\u6D41\uFF0C\u586B\u5199\u5171\u4EAB\u89C4\u5219\u548C\u5404\u89D2\u8272\u7EA6\u675F\uFF1B\u4E0D\u4FDD\u5B58\u6267\u884C\u5386\u53F2\u3002": "Rules for this workflow only, including shared instructions and role constraints. Execution history is not saved.",
+  "\u5DE5\u4F5C\u6D41\u53C2\u8003\u8D44\u6599\uFF08\u6BCF\u884C\u4E00\u6761\uFF09": "Workflow references (one per line)",
+  "\u8D44\u6599\u4E0E JSON \u4EA4\u63A5": "References and JSON handoffs",
+  "\u8282\u70B9\u53C2\u8003\u8D44\u6599\uFF08\u6BCF\u884C\u4E00\u6761\uFF09": "Node references (one per line)",
+  "\u8981\u6C42 JSON \u8F93\u51FA": "Require JSON output",
+  "\u8F93\u51FA\u5B57\u6BB5\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09": "Output fields (one per line)",
+  "\u7559\u7A7A\u8868\u793A\u63D0\u4EA4 JSON \u5BF9\u8C61\uFF0C\u4E0D\u9650\u5B9A\u5B57\u6BB5\uFF1B\u5B57\u6BB5\u540D\u53EF\u7528\u4E8E\u4E0B\u6E38\u4EA4\u63A5\u3002": "Leave empty to require a JSON object without specific fields. Declared fields can be passed downstream.",
+  "\u8F93\u51FA\u7C7B\u578B\u914D\u7F6E\uFF08JSON Schema\uFF0C\u53EF\u9009\uFF09": "Output types (JSON Schema, optional)",
+  "\u652F\u6301\u5B57\u7B26\u4E32\u3001\u6570\u5B57\u3001\u6574\u6570\u3001\u5E03\u5C14\u3001null\u3001\u5BF9\u8C61\u548C\u6570\u7EC4\uFF0C\u53EF\u5D4C\u5957\u914D\u7F6E properties\u3001required \u548C items\u3002": "Supports string, number, integer, boolean, null, object and array, with nested properties, required and items.",
+  "\u8BF7\u8F93\u5165\u6709\u6548\u7684 JSON \u7C7B\u578B\u914D\u7F6E": "Enter valid JSON for the output type configuration",
+  "\u63A5\u6536\u4E0A\u6E38 JSON \u5B57\u6BB5": "Receive upstream JSON fields",
+  "\u63A5\u6536 \xB7 {0}": "Receive \xB7 {0}",
+  "\u63A5\u6536\u6B64\u6765\u6E90": "Receive from this source",
+  "\u4E0D\u52FE\u9009\u5177\u4F53\u5B57\u6BB5\u8868\u793A\u63A5\u6536\u5B8C\u6574 JSON \u5BF9\u8C61\u3002": "Select no specific fields to receive the full JSON object.",
+  "\u63A5\u6536\u5B57\u6BB5 \xB7 {0} \xB7 {1}": "Receive field \xB7 {0} \xB7 {1}",
+  "\u6E05\u9664\u8F93\u5165\u6620\u5C04": "Clear input mappings",
+  "\u5B8C\u6210\u4EFB\u52A1\u540E\u6309\u6761\u4EF6\u9009\u62E9\u72B6\u6001\uFF1B\u9ED8\u8BA4\u5355\u9009\uFF0C\u5F00\u542F\u591A\u9009\u540E\u53EF\u540C\u65F6\u6267\u884C\u591A\u4E2A\u7B26\u5408\u6761\u4EF6\u7684\u5206\u652F\u3002": "Choose outcomes when the task completes. Single selection is the default; multiple selection runs all matching branches.",
+  "\u5141\u8BB8\u9009\u62E9\u591A\u4E2A\u72B6\u6001": "Allow multiple outcomes",
+  "\u6240\u6709\u6761\u4EF6\u5747\u4E0D\u5339\u914D\u65F6\uFF0C\u7531 TeamFlow \u7B49\u5F85\u4EBA\u5DE5\u6216 Captain \u8865\u5145\u9009\u62E9\u3002": "If no conditions match, TeamFlow waits for a human or Captain to select outcomes.",
+  "\u53C2\u8003\u8D44\u6599\u6216\u5B57\u6BB5\u5217\u8868\u683C\u5F0F\u65E0\u6548": "Invalid references or field list",
+  "\u4EA4\u63A5\u914D\u7F6E\u5FC5\u987B\u662F\u5BF9\u8C61": "Handoff configuration must be an object",
+  "JSON \u8F93\u51FA\u7684\u9876\u5C42\u7C7B\u578B\u5FC5\u987B\u662F object": "The top-level JSON output type must be object",
+  "\u9876\u5C42\u7C7B\u578B\u914D\u7F6E\u4E2D\u5305\u542B\u672A\u58F0\u660E\u7684\u8F93\u51FA\u5B57\u6BB5": "Top-level output types contain undeclared fields",
+  "\u8F93\u5165\u914D\u7F6E\u65E0\u6548": "Invalid input configuration",
+  "\u4EA4\u63A5\u6765\u6E90\u6216\u5B57\u6BB5\u65E0\u6548": "Invalid handoff source or fields",
+  "\u4EA4\u63A5\u6765\u6E90\u91CD\u590D": "Duplicate handoff source",
+  "\u53EA\u6709\u6267\u884C\u4EFB\u52A1\u53EF\u4EE5\u8981\u6C42 JSON \u8F93\u51FA": "Only work tasks can require JSON output",
+  "\u8BF7\u4E3A JSON \u4EA4\u63A5\u9009\u62E9\u5DF2\u8FDE\u63A5\u7684\u6765\u6E90\u548C\u5DF2\u58F0\u660E\u5B57\u6BB5": "Select connected sources and declared fields for JSON handoffs",
+  "AGENTS.md \u5FC5\u987B\u662F 32768 \u5B57\u7B26\u4EE5\u5185\u7684 Markdown": "AGENTS.md must be Markdown of at most 32768 characters",
   "\u52A8\u6001\u8DEF\u7531\u8BF7\u653E\u5728\u5FAA\u73AF\u5916": "Place dynamic routing decisions outside the loop",
   "\u52A8\u6001\u8DEF\u7531\u8DEF\u5F84\u987B\u63A5\u5165\u5FAA\u73AF\u7684\u9996\u8F6E\u6267\u884C\u8DEF\u5F84": "Connect dynamic routing paths to first-round loop tasks",
   "\u7A0D\u540E\u9009\u62E9\u8FD4\u56DE\u4EFB\u52A1": "Choose the return task later",
@@ -970,7 +1000,7 @@ function GalleryLocale({ t, children }) {
 var useGalleryText = () => (0, import_react2.useContext)(GalleryLocaleContext);
 
 // src/client/index.jsx
-var import_react17 = __toESM(require("react"), 1);
+var import_react18 = __toESM(require("react"), 1);
 
 // src/descriptors.mjs
 var json = {
@@ -3864,7 +3894,7 @@ function McpWizard({ resource, onClose, onSave, onCheck }) {
       tags.split(/[,，]/).map((x) => x.trim()).filter(Boolean)
     )
   ];
-  async function check3() {
+  async function check4() {
     setBusy(true);
     setError("");
     try {
@@ -4081,7 +4111,7 @@ function McpWizard({ resource, onClose, onSave, onCheck }) {
       {
         className: "gal-primary",
         disabled: busy || !validConnection,
-        onClick: check3
+        onClick: check4
       },
       /* @__PURE__ */ import_react8.default.createElement(Glyph, { name: "refresh" }),
       busy ? l("\u68C0\u67E5\u4E2D\u2026") : l("\u68C0\u67E5\u8FDE\u63A5")
@@ -4140,8 +4170,183 @@ function McpWizard({ resource, onClose, onSave, onCheck }) {
   ));
 }
 
-// src/client/workflow-routing-settings.jsx
+// src/client/workflow-handoff-settings.jsx
 var import_react9 = __toESM(require("react"), 1);
+var lines = (value) => value.split("\n");
+function WorkflowHandoffSettings({ task, tasks, onChange }) {
+  const l = useGalleryText(), handoff = task.handoff || {};
+  const output = handoff.outputFields !== void 0;
+  const ordinary = !task.checkpoint && task.kind !== "archive";
+  const [schemaText, setSchemaText] = (0, import_react9.useState)(
+    () => handoff.outputSchema ? JSON.stringify(handoff.outputSchema, null, 2) : ""
+  );
+  const [schemaError, setSchemaError] = (0, import_react9.useState)("");
+  const patch = (value) => onChange({ handoff: { ...handoff, ...value } });
+  const sources = tasks.filter(
+    (row) => task.dependencies.includes(row.id) && row.handoff?.outputFields !== void 0
+  );
+  const setInput = (source, fields) => patch({
+    inputs: [
+      ...(handoff.inputs || []).filter((input) => input.source !== source),
+      { source, fields }
+    ]
+  });
+  return /* @__PURE__ */ import_react9.default.createElement(
+    "section",
+    {
+      className: "gal-flow-loop-settings",
+      "aria-label": l("\u8D44\u6599\u4E0E JSON \u4EA4\u63A5")
+    },
+    /* @__PURE__ */ import_react9.default.createElement("h4", null, l("\u8D44\u6599\u4E0E JSON \u4EA4\u63A5")),
+    /* @__PURE__ */ import_react9.default.createElement("label", null, l("\u8282\u70B9\u53C2\u8003\u8D44\u6599\uFF08\u6BCF\u884C\u4E00\u6761\uFF09"), /* @__PURE__ */ import_react9.default.createElement(
+      "textarea",
+      {
+        "aria-label": l("\u8282\u70B9\u53C2\u8003\u8D44\u6599\uFF08\u6BCF\u884C\u4E00\u6761\uFF09"),
+        rows: 3,
+        value: (handoff.references || []).join("\n"),
+        onBlur: () => patch({
+          references: (handoff.references || []).map((value) => value.trim()).filter(Boolean)
+        }),
+        onChange: (event) => patch({ references: lines(event.target.value) })
+      }
+    )),
+    ordinary && /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react9.default.createElement(
+      "input",
+      {
+        type: "checkbox",
+        "aria-label": l("\u8981\u6C42 JSON \u8F93\u51FA"),
+        checked: output,
+        onChange: (event) => {
+          patch({
+            outputFields: event.target.checked ? [] : void 0,
+            outputSchema: void 0
+          });
+          setSchemaText("");
+          setSchemaError("");
+        }
+      }
+    ), l("\u8981\u6C42 JSON \u8F93\u51FA")), output && /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement("label", null, l("\u8F93\u51FA\u5B57\u6BB5\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), /* @__PURE__ */ import_react9.default.createElement(
+      "textarea",
+      {
+        "aria-label": l("\u8F93\u51FA\u5B57\u6BB5\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"),
+        rows: 3,
+        value: handoff.outputFields.join("\n"),
+        onBlur: () => {
+          const fields = handoff.outputFields.map((value) => value.trim()).filter(Boolean);
+          const schema4 = handoff.outputSchema;
+          const next = schema4 && typeof schema4 === "object" ? {
+            ...schema4,
+            properties: Object.fromEntries(
+              Object.entries(schema4.properties || {}).filter(
+                ([name]) => fields.includes(name)
+              )
+            ),
+            required: fields
+          } : schema4;
+          patch({ outputFields: fields, outputSchema: next });
+          if (next && typeof next === "object")
+            setSchemaText(JSON.stringify(next, null, 2));
+        },
+        onChange: (event) => {
+          const fields = lines(event.target.value);
+          const schema4 = handoff.outputSchema;
+          patch({
+            outputFields: fields,
+            ...schema4 && typeof schema4 === "object" ? {
+              outputSchema: {
+                ...schema4,
+                properties: Object.fromEntries(
+                  Object.entries(schema4.properties || {}).filter(
+                    ([name]) => fields.includes(name)
+                  )
+                ),
+                required: fields
+              }
+            } : {}
+          });
+          if (schema4 && typeof schema4 === "object")
+            setSchemaText(
+              JSON.stringify(
+                {
+                  ...schema4,
+                  properties: Object.fromEntries(
+                    Object.entries(schema4.properties || {}).filter(
+                      ([name]) => fields.includes(name)
+                    )
+                  ),
+                  required: fields
+                },
+                null,
+                2
+              )
+            );
+        }
+      }
+    )), /* @__PURE__ */ import_react9.default.createElement("p", null, l(
+      "\u7559\u7A7A\u8868\u793A\u63D0\u4EA4 JSON \u5BF9\u8C61\uFF0C\u4E0D\u9650\u5B9A\u5B57\u6BB5\uFF1B\u5B57\u6BB5\u540D\u53EF\u7528\u4E8E\u4E0B\u6E38\u4EA4\u63A5\u3002"
+    )), /* @__PURE__ */ import_react9.default.createElement("label", null, l("\u8F93\u51FA\u7C7B\u578B\u914D\u7F6E\uFF08JSON Schema\uFF0C\u53EF\u9009\uFF09"), /* @__PURE__ */ import_react9.default.createElement(
+      "textarea",
+      {
+        "aria-label": l("\u8F93\u51FA\u7C7B\u578B\u914D\u7F6E\uFF08JSON Schema\uFF0C\u53EF\u9009\uFF09"),
+        rows: 5,
+        value: schemaText,
+        onChange: (event) => {
+          const text3 = event.target.value;
+          setSchemaText(text3);
+          try {
+            const schema4 = text3.trim() ? JSON.parse(text3) : void 0;
+            patch({ outputSchema: schema4 });
+            setSchemaError("");
+          } catch {
+            patch({ outputSchema: text3 });
+            setSchemaError(l("\u8BF7\u8F93\u5165\u6709\u6548\u7684 JSON \u7C7B\u578B\u914D\u7F6E"));
+          }
+        },
+        placeholder: '{"type":"object","properties":{"summary":{"type":"string"}}}'
+      }
+    )), /* @__PURE__ */ import_react9.default.createElement("p", null, l(
+      "\u652F\u6301\u5B57\u7B26\u4E32\u3001\u6570\u5B57\u3001\u6574\u6570\u3001\u5E03\u5C14\u3001null\u3001\u5BF9\u8C61\u548C\u6570\u7EC4\uFF0C\u53EF\u5D4C\u5957\u914D\u7F6E properties\u3001required \u548C items\u3002"
+    )), schemaError && /* @__PURE__ */ import_react9.default.createElement("p", { role: "status", className: "gal-error" }, schemaError))),
+    sources.length > 0 && /* @__PURE__ */ import_react9.default.createElement("h4", null, l("\u63A5\u6536\u4E0A\u6E38 JSON \u5B57\u6BB5")),
+    sources.map((source) => {
+      const selected = handoff.inputs?.find(
+        (input) => input.source === source.id
+      );
+      return /* @__PURE__ */ import_react9.default.createElement("fieldset", { key: source.id, className: "gal-flow-route-outcome" }, /* @__PURE__ */ import_react9.default.createElement("legend", null, source.subject), /* @__PURE__ */ import_react9.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react9.default.createElement(
+        "input",
+        {
+          type: "checkbox",
+          "aria-label": l("\u63A5\u6536 \xB7 {0}", source.subject),
+          checked: Boolean(selected),
+          onChange: (event) => event.target.checked ? setInput(source.id, []) : patch({
+            inputs: (handoff.inputs || []).filter(
+              (input) => input.source !== source.id
+            )
+          })
+        }
+      ), l("\u63A5\u6536\u6B64\u6765\u6E90")), selected && /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement("p", null, l("\u4E0D\u52FE\u9009\u5177\u4F53\u5B57\u6BB5\u8868\u793A\u63A5\u6536\u5B8C\u6574 JSON \u5BF9\u8C61\u3002")), source.handoff.outputFields.map((field) => /* @__PURE__ */ import_react9.default.createElement("label", { className: "gal-flow-check", key: field }, /* @__PURE__ */ import_react9.default.createElement(
+        "input",
+        {
+          type: "checkbox",
+          "aria-label": l(
+            "\u63A5\u6536\u5B57\u6BB5 \xB7 {0} \xB7 {1}",
+            source.subject,
+            field
+          ),
+          checked: selected.fields.includes(field),
+          onChange: (event) => setInput(
+            source.id,
+            event.target.checked ? [...selected.fields, field] : selected.fields.filter((name) => name !== field)
+          )
+        }
+      ), field))));
+    }),
+    !!handoff.inputs?.length && /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", onClick: () => patch({ inputs: [] }) }, l("\u6E05\u9664\u8F93\u5165\u6620\u5C04"))
+  );
+}
+
+// src/client/workflow-routing-settings.jsx
+var import_react10 = __toESM(require("react"), 1);
 function WorkflowRoutingSettings({ task, tasks, onChange }) {
   const l = useGalleryText();
   const route = task.dynamicRoute;
@@ -4158,7 +4363,7 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
       )
     }
   });
-  return /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, ordinary && /* @__PURE__ */ import_react9.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u52A8\u6001\u5206\u652F") }, /* @__PURE__ */ import_react9.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react9.default.createElement(
+  return /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, ordinary && /* @__PURE__ */ import_react10.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u52A8\u6001\u5206\u652F") }, /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react10.default.createElement(
     "input",
     {
       type: "checkbox",
@@ -4176,9 +4381,9 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
         } : void 0
       })
     }
-  ), l("\u52A8\u6001\u5206\u652F")), /* @__PURE__ */ import_react9.default.createElement("p", null, l(
-    "\u5B8C\u6210\u4EFB\u52A1\u540E\uFF0C\u6839\u636E\u7ED3\u679C\u53EA\u9009\u62E9\u4E00\u4E2A\u72B6\u6001\uFF0C\u6267\u884C\u8BE5\u72B6\u6001\u8FDE\u63A5\u7684\u540E\u7EED\u8282\u70B9\u3002"
-  )), route && /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, /* @__PURE__ */ import_react9.default.createElement("label", null, l("\u72B6\u6001\u9009\u62E9\u65B9\u5F0F"), /* @__PURE__ */ import_react9.default.createElement(
+  ), l("\u52A8\u6001\u5206\u652F")), /* @__PURE__ */ import_react10.default.createElement("p", null, l(
+    "\u5B8C\u6210\u4EFB\u52A1\u540E\u6309\u6761\u4EF6\u9009\u62E9\u72B6\u6001\uFF1B\u9ED8\u8BA4\u5355\u9009\uFF0C\u5F00\u542F\u591A\u9009\u540E\u53EF\u540C\u65F6\u6267\u884C\u591A\u4E2A\u7B26\u5408\u6761\u4EF6\u7684\u5206\u652F\u3002"
+  )), route && /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u72B6\u6001\u9009\u62E9\u65B9\u5F0F"), /* @__PURE__ */ import_react10.default.createElement(
     "select",
     {
       "aria-label": l("\u72B6\u6001\u9009\u62E9\u65B9\u5F0F"),
@@ -4187,9 +4392,24 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
         dynamicRoute: { ...route, mode: event.target.value }
       })
     },
-    /* @__PURE__ */ import_react9.default.createElement("option", { value: "agent" }, l("Agent \u5224\u65AD")),
-    /* @__PURE__ */ import_react9.default.createElement("option", { value: "human" }, l("\u4EBA\u5DE5\u9009\u62E9"))
-  )), route.outcomes.map((outcome, index) => /* @__PURE__ */ import_react9.default.createElement("fieldset", { key: outcome.id, className: "gal-flow-route-outcome" }, /* @__PURE__ */ import_react9.default.createElement("legend", null, l("\u72B6\u6001 {0}", index + 1)), /* @__PURE__ */ import_react9.default.createElement("label", null, l("\u72B6\u6001\u540D\u79F0"), /* @__PURE__ */ import_react9.default.createElement(
+    /* @__PURE__ */ import_react10.default.createElement("option", { value: "agent" }, l("Agent \u5224\u65AD")),
+    /* @__PURE__ */ import_react10.default.createElement("option", { value: "human" }, l("\u4EBA\u5DE5\u9009\u62E9"))
+  )), /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react10.default.createElement(
+    "input",
+    {
+      type: "checkbox",
+      "aria-label": l("\u5141\u8BB8\u9009\u62E9\u591A\u4E2A\u72B6\u6001"),
+      checked: route.multiple === true,
+      onChange: (event) => onChange({
+        dynamicRoute: {
+          ...route,
+          multiple: event.target.checked
+        }
+      })
+    }
+  ), l("\u5141\u8BB8\u9009\u62E9\u591A\u4E2A\u72B6\u6001")), route.multiple && /* @__PURE__ */ import_react10.default.createElement("p", null, l(
+    "\u6240\u6709\u6761\u4EF6\u5747\u4E0D\u5339\u914D\u65F6\uFF0C\u7531 TeamFlow \u7B49\u5F85\u4EBA\u5DE5\u6216 Captain \u8865\u5145\u9009\u62E9\u3002"
+  )), route.outcomes.map((outcome, index) => /* @__PURE__ */ import_react10.default.createElement("fieldset", { key: outcome.id, className: "gal-flow-route-outcome" }, /* @__PURE__ */ import_react10.default.createElement("legend", null, l("\u72B6\u6001 {0}", index + 1)), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u72B6\u6001\u540D\u79F0"), /* @__PURE__ */ import_react10.default.createElement(
     "input",
     {
       "aria-label": l("\u72B6\u6001 {0} \u540D\u79F0", index + 1),
@@ -4197,7 +4417,7 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
       value: outcome.label,
       onChange: (event) => updateOutcome(outcome.id, { label: event.target.value })
     }
-  )), /* @__PURE__ */ import_react9.default.createElement("label", null, l("\u5224\u65AD\u6761\u4EF6"), /* @__PURE__ */ import_react9.default.createElement(
+  )), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u5224\u65AD\u6761\u4EF6"), /* @__PURE__ */ import_react10.default.createElement(
     "textarea",
     {
       "aria-label": l("\u72B6\u6001 {0} \u5224\u65AD\u6761\u4EF6", index + 1),
@@ -4208,7 +4428,7 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
         condition: event.target.value
       })
     }
-  )), /* @__PURE__ */ import_react9.default.createElement("p", null, l("\u540E\u7EED\u8282\u70B9")), outgoing.map((row) => /* @__PURE__ */ import_react9.default.createElement("label", { className: "gal-flow-check", key: row.id }, /* @__PURE__ */ import_react9.default.createElement(
+  )), /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u540E\u7EED\u8282\u70B9")), outgoing.map((row) => /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check", key: row.id }, /* @__PURE__ */ import_react10.default.createElement(
     "input",
     {
       type: "checkbox",
@@ -4218,7 +4438,7 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
         targets: event.target.checked ? [...outcome.targets, row.id] : outcome.targets.filter((id) => id !== row.id)
       })
     }
-  ), row.subject)), !outcome.targets.length && /* @__PURE__ */ import_react9.default.createElement("p", null, l("\u9009\u4E2D\u6B64\u72B6\u6001\u65F6\u7ED3\u675F\u8BE5\u8DEF\u5F84")), /* @__PURE__ */ import_react9.default.createElement(
+  ), row.subject)), !outcome.targets.length && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u9009\u4E2D\u6B64\u72B6\u6001\u65F6\u7ED3\u675F\u8BE5\u8DEF\u5F84")), /* @__PURE__ */ import_react10.default.createElement(
     "button",
     {
       type: "button",
@@ -4233,7 +4453,7 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
       })
     },
     l("\u5220\u9664\u72B6\u6001")
-  ))), /* @__PURE__ */ import_react9.default.createElement(
+  ))), /* @__PURE__ */ import_react10.default.createElement(
     "button",
     {
       type: "button",
@@ -4259,11 +4479,11 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
       }
     },
     l("\u6DFB\u52A0\u72B6\u6001")
-  ), /* @__PURE__ */ import_react9.default.createElement("p", null, l(
+  ), /* @__PURE__ */ import_react10.default.createElement("p", null, l(
     "\u4ECE\u8282\u70B9\u53F3\u4FA7\u5BF9\u5E94\u72B6\u6001\u7684\u5706\u70B9\u62D6\u7EBF\uFF0C\u4E5F\u53EF\u4E3A\u5DF2\u6709\u8FDE\u7EBF\u52FE\u9009\u72B6\u6001\u3002\u6BCF\u6761\u540E\u7EED\u8FDE\u7EBF\u81F3\u5C11\u5C5E\u4E8E\u4E00\u4E2A\u72B6\u6001\u3002"
-  )))), (upstream.length > 0 || task.routeJoin?.length > 0) && /* @__PURE__ */ import_react9.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u5206\u652F\u6C47\u5408") }, /* @__PURE__ */ import_react9.default.createElement("h4", null, l("\u5206\u652F\u6C47\u5408")), /* @__PURE__ */ import_react9.default.createElement("p", null, l(
+  )))), (upstream.length > 0 || task.routeJoin?.length > 0) && /* @__PURE__ */ import_react10.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u5206\u652F\u6C47\u5408") }, /* @__PURE__ */ import_react10.default.createElement("h4", null, l("\u5206\u652F\u6C47\u5408")), /* @__PURE__ */ import_react10.default.createElement("p", null, l(
     "\u52FE\u9009\u6765\u81EA\u4E92\u65A5\u5206\u652F\u7684\u4E0A\u6E38\uFF1A\u7B49\u5F85\u5B9E\u9645\u542F\u7528\u7684\u8DEF\u5F84\u5B8C\u6210\uFF0C\u5FFD\u7565\u672A\u542F\u7528\u7684\u8DEF\u5F84\u3002\u672A\u52FE\u9009\u7684\u4F9D\u8D56\u4ECD\u987B\u5168\u90E8\u5B8C\u6210\u3002"
-  )), upstream.map((row) => /* @__PURE__ */ import_react9.default.createElement("label", { className: "gal-flow-check", key: row.id }, /* @__PURE__ */ import_react9.default.createElement(
+  )), upstream.map((row) => /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check", key: row.id }, /* @__PURE__ */ import_react10.default.createElement(
     "input",
     {
       type: "checkbox",
@@ -4454,7 +4674,10 @@ var text = (value, max) => typeof value === "string" && !!value.trim() && value.
 var record = (value) => value && typeof value === "object" && !Array.isArray(value);
 function parseWorkflowRoute(value) {
   const message = "\u52A8\u6001\u8DEF\u7531\u9700\u8981 2\u201312 \u4E2A\u8F93\u51FA\u72B6\u6001\uFF0C\u6BCF\u9879\u987B\u586B\u5199\u540D\u79F0\u3001\u5224\u65AD\u6761\u4EF6\u548C\u6709\u6548\u53BB\u5411\uFF1B\u540C\u540D\u72B6\u6001\u7684\u5224\u65AD\u6761\u4EF6\u987B\u4E0D\u540C";
-  check2(record(value) && ["agent", "human"].includes(value.mode), message);
+  check2(
+    record(value) && ["agent", "human"].includes(value.mode) && (value.multiple === void 0 || typeof value.multiple === "boolean"),
+    message
+  );
   check2(
     Array.isArray(value.outcomes) && value.outcomes.length >= 2 && value.outcomes.length <= 12,
     message
@@ -4475,6 +4698,7 @@ function parseWorkflowRoute(value) {
   );
   return {
     mode: value.mode,
+    ...value.multiple ? { multiple: true } : {},
     outcomes: value.outcomes.map(({ id, label, condition, targets }) => ({
       id,
       label: label.trim(),
@@ -4539,6 +4763,14 @@ function reconcileWorkflowRouting(tasks) {
   const byId = new Map(tasks.map((task) => [task.id, task]));
   return tasks.map((task) => ({
     ...task,
+    ...task.handoff?.inputs ? {
+      handoff: {
+        ...task.handoff,
+        inputs: task.handoff.inputs.filter(
+          (input) => task.dependencies.includes(input.source)
+        )
+      }
+    } : {},
     ...task.dynamicRoute ? {
       dynamicRoute: {
         ...task.dynamicRoute,
@@ -4589,7 +4821,7 @@ function workflowRouteLabel(outcome, route) {
 }
 
 // src/client/workflow-wizard.jsx
-var import_react10 = __toESM(require("react"), 1);
+var import_react11 = __toESM(require("react"), 1);
 
 // src/client/workflow-connections.mjs
 var plain = (task) => task && !task.checkpoint && task.kind !== "archive";
@@ -4714,11 +4946,142 @@ function workflowRejectEdges(tasks, loop) {
   return edges;
 }
 
+// src/workflow-handoff.mjs
+var check3 = (ok, message) => {
+  if (!ok)
+    throw Object.assign(new Error(message), {
+      status: 400,
+      code: "INVALID_WORKFLOW"
+    });
+};
+var object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var MAX_WORKFLOW_AGENTS_MD = 32768;
+function workflowReferences(value) {
+  check3(
+    Array.isArray(value) && value.length <= 100 && value.every(
+      (item) => typeof item === "string" && item.trim() && item.length <= 2048
+    ),
+    "\u53C2\u8003\u8D44\u6599\u6216\u5B57\u6BB5\u5217\u8868\u683C\u5F0F\u65E0\u6548"
+  );
+  return [...new Set(value.map((item) => item.trim()))];
+}
+var fieldPath = (path, name) => /^[A-Za-z_$][\w$]*$/.test(name) ? path + "." + name : path + "[" + JSON.stringify(name) + "]";
+function parseWorkflowFieldSchema(raw, path = "$") {
+  check3(object(raw), path + " \u9700\u8981 JSON Schema \u5BF9\u8C61");
+  const type = raw.type;
+  check3(
+    type === void 0 || [
+      "string",
+      "number",
+      "integer",
+      "boolean",
+      "null",
+      "object",
+      "array"
+    ].includes(type),
+    path + " \u5B57\u6BB5\u7C7B\u578B\u65E0\u6548"
+  );
+  const keys = [
+    "type",
+    ...type === "object" ? ["properties", "required"] : [],
+    ...type === "array" ? ["items"] : []
+  ];
+  for (const key of Object.keys(raw))
+    check3(keys.includes(key), fieldPath(path, key) + " \u4E0D\u662F\u652F\u6301\u7684\u7C7B\u578B\u914D\u7F6E");
+  const result = type === void 0 ? {} : { type };
+  if (raw.properties !== void 0) {
+    check3(object(raw.properties), path + ".properties \u9700\u8981\u5BF9\u8C61");
+    result.properties = Object.fromEntries(
+      Object.entries(raw.properties).map(([name, child]) => [
+        name,
+        parseWorkflowFieldSchema(child, fieldPath(path, name))
+      ])
+    );
+  }
+  if (raw.required !== void 0) {
+    check3(
+      Array.isArray(raw.required) && raw.required.every((name) => typeof name === "string") && new Set(raw.required).size === raw.required.length,
+      path + ".required \u9700\u8981\u4E92\u4E0D\u91CD\u590D\u7684\u5B57\u6BB5\u540D"
+    );
+    result.required = [...raw.required];
+  }
+  if (raw.items !== void 0)
+    result.items = parseWorkflowFieldSchema(raw.items, path + "[]");
+  return result;
+}
+function parseWorkflowHandoff(raw) {
+  check3(object(raw), "\u4EA4\u63A5\u914D\u7F6E\u5FC5\u987B\u662F\u5BF9\u8C61");
+  const config = {};
+  if (raw.outputFields !== void 0)
+    config.outputFields = workflowReferences(raw.outputFields);
+  if (raw.outputSchema !== void 0) {
+    const schema4 = parseWorkflowFieldSchema(raw.outputSchema);
+    check3(schema4.type === "object", "JSON \u8F93\u51FA\u7684\u9876\u5C42\u7C7B\u578B\u5FC5\u987B\u662F object");
+    const fields = config.outputFields ?? workflowReferences(
+      schema4.required ?? Object.keys(schema4.properties ?? {})
+    );
+    check3(
+      !Object.keys(schema4.properties ?? {}).some(
+        (name) => !fields.includes(name)
+      ) && !schema4.required?.some((name) => !fields.includes(name)),
+      "\u9876\u5C42\u7C7B\u578B\u914D\u7F6E\u4E2D\u5305\u542B\u672A\u58F0\u660E\u7684\u8F93\u51FA\u5B57\u6BB5"
+    );
+    config.outputFields = fields;
+    const typed = fields.filter(
+      (name) => Object.hasOwn(schema4.properties ?? {}, name) && schema4.properties[name].type !== void 0
+    );
+    if (typed.length)
+      config.outputSchema = {
+        type: "object",
+        properties: Object.fromEntries(
+          typed.map((name) => [name, schema4.properties[name]])
+        ),
+        required: [...fields]
+      };
+  }
+  if (raw.references !== void 0)
+    config.references = workflowReferences(raw.references);
+  if (raw.inputs !== void 0) {
+    check3(
+      Array.isArray(raw.inputs) && raw.inputs.length <= 1e3,
+      "\u8F93\u5165\u914D\u7F6E\u65E0\u6548"
+    );
+    config.inputs = raw.inputs.map((entry) => {
+      check3(
+        object(entry) && typeof entry.source === "string" && "fields" in entry,
+        "\u4EA4\u63A5\u6765\u6E90\u6216\u5B57\u6BB5\u65E0\u6548"
+      );
+      return { source: entry.source, fields: workflowReferences(entry.fields) };
+    });
+    check3(
+      new Set(config.inputs.map((input) => input.source)).size === config.inputs.length,
+      "\u4EA4\u63A5\u6765\u6E90\u91CD\u590D"
+    );
+  }
+  return config;
+}
+function validateWorkflowHandoffs(tasks) {
+  const byId = new Map(tasks.map((task) => [task.id, task]));
+  for (const task of tasks) {
+    check3(
+      !task.handoff?.outputFields || !task.checkpoint && task.kind !== "archive",
+      "\u53EA\u6709\u6267\u884C\u4EFB\u52A1\u53EF\u4EE5\u8981\u6C42 JSON \u8F93\u51FA"
+    );
+    for (const input of task.handoff?.inputs ?? []) {
+      const fields = byId.get(input.source)?.handoff?.outputFields;
+      check3(
+        task.dependencies.includes(input.source) && fields && input.fields.every((field) => fields.includes(field)),
+        "\u8BF7\u4E3A JSON \u4EA4\u63A5\u9009\u62E9\u5DF2\u8FDE\u63A5\u7684\u6765\u6E90\u548C\u5DF2\u58F0\u660E\u5B57\u6BB5"
+      );
+    }
+  }
+}
+
 // src/workflow-template.mjs
 function demand(ok, status, code, message) {
   if (!ok) throw Object.assign(new Error(message), { status, code });
 }
-var object = (v, label) => {
+var object2 = (v, label) => {
   demand(
     v && typeof v === "object" && !Array.isArray(v),
     400,
@@ -4750,9 +5113,9 @@ var MAX_WORKFLOW_MEMBERS = 64;
 var MAX_WORKFLOW_TASKS = 512;
 var MAX_WORKFLOW_DEPENDENCIES = MAX_WORKFLOW_TASKS - 1;
 function validateWorkflowTemplate(input, options = {}) {
-  const v = object(input, "\u6A21\u677F");
+  const v = object2(input, "\u6A21\u677F");
   const members = array(v.members, "\u6210\u5458", MAX_WORKFLOW_MEMBERS).map((raw) => {
-    const m = object(raw, "\u6210\u5458");
+    const m = object2(raw, "\u6210\u5458");
     const access = {};
     for (const key of ["gallerySkill", "galleryMcp"]) {
       if (m[key] === void 0) continue;
@@ -4785,7 +5148,7 @@ function validateWorkflowTemplate(input, options = {}) {
     "\u6210\u5458\u540D\u79F0\u91CD\u590D\u6216\u65E0\u6548"
   );
   const tasks = array(v.tasks, "\u8282\u70B9", MAX_WORKFLOW_TASKS).map((raw) => {
-    const t = object(raw, "\u8282\u70B9"), g = object(t.general, "\u4EFB\u52A1\u8981\u6C42");
+    const t = object2(raw, "\u8282\u70B9"), g = object2(t.general, "\u4EFB\u52A1\u8981\u6C42");
     const id = text2(t.id, "\u8282\u70B9 ID", 80, true);
     demand(
       /^[a-zA-Z0-9_-]+$/.test(id) && typeof t.checkpoint === "boolean",
@@ -4825,7 +5188,7 @@ function validateWorkflowTemplate(input, options = {}) {
         "INVALID_WORKFLOW",
         "\u5F52\u6863\u8282\u70B9\u4E0D\u80FD\u8BBE\u7F6E\u8D1F\u8D23\u4EBA\u6216\u95E8\u63A7"
       );
-      const config = t.archive === void 0 ? {} : object(t.archive, "\u5F52\u6863\u914D\u7F6E");
+      const config = t.archive === void 0 ? {} : object2(t.archive, "\u5F52\u6863\u914D\u7F6E");
       demand(
         config.copyFiles === void 0 || typeof config.copyFiles === "boolean",
         400,
@@ -4844,6 +5207,7 @@ function validateWorkflowTemplate(input, options = {}) {
       };
     }
     return {
+      ...t.handoff === void 0 ? {} : { handoff: parseWorkflowHandoff(t.handoff) },
       ...t.dynamicRoute === void 0 ? {} : { dynamicRoute: parseWorkflowRoute(t.dynamicRoute) },
       ...t.routeJoin === void 0 ? {} : {
         routeJoin: [
@@ -4898,14 +5262,15 @@ function validateWorkflowTemplate(input, options = {}) {
       "\u8282\u70B9\u4F9D\u8D56\u7F3A\u5931\u6216\u91CD\u590D"
     );
   }
+  validateWorkflowHandoffs(tasks);
   assertWorkflowDag(tasks);
   const loops = validateWorkflowLoops(v.loops, tasks, members, options);
   validateWorkflowRouting(tasks, loops);
   const positions = {};
   for (const [key, raw] of Object.entries(
-    object(v.positions ?? {}, "\u753B\u5E03\u4F4D\u7F6E")
+    object2(v.positions ?? {}, "\u753B\u5E03\u4F4D\u7F6E")
   )) {
-    const p = object(raw, "\u4F4D\u7F6E");
+    const p = object2(raw, "\u4F4D\u7F6E");
     demand(
       key.startsWith("task:") && ids.has(key.slice(5)) && ["x", "y"].every(
         (k) => typeof p[k] === "number" && Number.isFinite(p[k]) && Math.abs(p[k]) <= 1e4
@@ -4916,7 +5281,16 @@ function validateWorkflowTemplate(input, options = {}) {
     );
     positions[key] = { x: p.x, y: p.y };
   }
+  if (v.agentsMd !== void 0)
+    demand(
+      typeof v.agentsMd === "string" && v.agentsMd.length <= MAX_WORKFLOW_AGENTS_MD,
+      400,
+      "INVALID_WORKFLOW",
+      "AGENTS.md \u5FC5\u987B\u662F 32768 \u5B57\u7B26\u4EE5\u5185\u7684 Markdown"
+    );
   return {
+    ...v.agentsMd === void 0 ? {} : { agentsMd: v.agentsMd },
+    ...v.references === void 0 ? {} : { references: workflowReferences(v.references) },
     name: text2(v.name, "\u540D\u79F0", 120, true),
     description: text2(v.description, "\u63CF\u8FF0", 2e3),
     inputs: text2(v.inputs, "\u8F93\u5165", 4e3),
@@ -5055,27 +5429,27 @@ function WorkflowWizard({
 }) {
   const l = useGalleryText();
   const source = resource ?? importedResource;
-  const [cover, setCover] = (0, import_react10.useState)(source?.metadata?.cover ?? "");
-  const [fullscreen, setFullscreen] = (0, import_react10.useState)(false);
-  const editor = (0, import_react10.useRef)(null), pan = (0, import_react10.useRef)(null), zoomValue = (0, import_react10.useRef)(1), cameraRef = (0, import_react10.useRef)({ x: 0, y: 0 }), boxDrag = (0, import_react10.useRef)(null);
-  const [camera, setCamera] = (0, import_react10.useState)({ x: 0, y: 0 });
-  const [selection, setSelection] = (0, import_react10.useState)([]), [marquee, setMarquee] = (0, import_react10.useState)(null);
+  const [cover, setCover] = (0, import_react11.useState)(source?.metadata?.cover ?? "");
+  const [fullscreen, setFullscreen] = (0, import_react11.useState)(false);
+  const editor = (0, import_react11.useRef)(null), pan = (0, import_react11.useRef)(null), zoomValue = (0, import_react11.useRef)(1), cameraRef = (0, import_react11.useRef)({ x: 0, y: 0 }), boxDrag = (0, import_react11.useRef)(null);
+  const [camera, setCamera] = (0, import_react11.useState)({ x: 0, y: 0 });
+  const [selection, setSelection] = (0, import_react11.useState)([]), [marquee, setMarquee] = (0, import_react11.useState)(null);
   function cameraTo(value) {
     cameraRef.current = value;
     setCamera(value);
   }
-  const arrow = (0, import_react10.useId)();
-  const [start] = (0, import_react10.useState)(() => initial(source));
-  const [draft, setDraft] = (0, import_react10.useState)(start.definition), [agents, setAgents] = (0, import_react10.useState)(start.agents), [positions, setPositions] = (0, import_react10.useState)(start.positions);
+  const arrow = (0, import_react11.useId)();
+  const [start] = (0, import_react11.useState)(() => initial(source));
+  const [draft, setDraft] = (0, import_react11.useState)(start.definition), [agents, setAgents] = (0, import_react11.useState)(start.agents), [positions, setPositions] = (0, import_react11.useState)(start.positions);
   const dirty = useDraftChanges({ draft, agents, positions, cover }, Boolean(importedResource));
-  const [contextMenu, setContextMenu] = (0, import_react10.useState)(null);
-  const connection = (0, import_react10.useRef)(null);
-  const [wire, setWire] = (0, import_react10.useState)(null);
-  const [catalog, setCatalog] = (0, import_react10.useState)([]);
-  const [selected, setSelected] = (0, import_react10.useState)(null), [linkFrom, setLinkFrom] = (0, import_react10.useState)(null), [zoom, setZoom] = (0, import_react10.useState)(1);
-  const [error, setError] = (0, import_react10.useState)(""), [loading, setLoading] = (0, import_react10.useState)(true), [busy, setBusy] = (0, import_react10.useState)(false);
-  const drag = (0, import_react10.useRef)(null), board = (0, import_react10.useRef)(null), view = (0, import_react10.useRef)(null), pendingAgent = (0, import_react10.useRef)(0);
-  (0, import_react10.useEffect)(() => {
+  const [contextMenu, setContextMenu] = (0, import_react11.useState)(null);
+  const connection = (0, import_react11.useRef)(null);
+  const [wire, setWire] = (0, import_react11.useState)(null);
+  const [catalog, setCatalog] = (0, import_react11.useState)([]);
+  const [selected, setSelected] = (0, import_react11.useState)(null), [linkFrom, setLinkFrom] = (0, import_react11.useState)(null), [zoom, setZoom] = (0, import_react11.useState)(1);
+  const [error, setError] = (0, import_react11.useState)(""), [loading, setLoading] = (0, import_react11.useState)(true), [busy, setBusy] = (0, import_react11.useState)(false);
+  const drag = (0, import_react11.useRef)(null), board = (0, import_react11.useRef)(null), view = (0, import_react11.useRef)(null), pendingAgent = (0, import_react11.useRef)(0);
+  (0, import_react11.useEffect)(() => {
     let live = true;
     onList("agent").then((entries) => {
       if (live) setCatalog(entries);
@@ -5121,7 +5495,7 @@ function WorkflowWizard({
     setZoom(z);
     cameraTo({ x: 30 - minX * z, y: 30 - minY * z });
   }
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     fitView();
   }, []);
   function worldPoint(event) {
@@ -5131,7 +5505,7 @@ function WorkflowWizard({
       y: (event.clientY - r.top - cameraRef.current.y) / zoomValue.current
     };
   }
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const viewport = view.current;
     const wheel = (event) => {
       event.preventDefault();
@@ -5146,7 +5520,7 @@ function WorkflowWizard({
     viewport.addEventListener("wheel", wheel, { passive: false });
     return () => viewport.removeEventListener("wheel", wheel);
   }, []);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const change = () => setFullscreen(document.fullscreenElement === editor.current);
     document.addEventListener("fullscreenchange", change);
     return () => document.removeEventListener("fullscreenchange", change);
@@ -5440,7 +5814,7 @@ function WorkflowWizard({
     setContextMenu(null);
     view.current?.focus({ preventScroll: true });
   }
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const key = (event) => {
       if (!editor.current?.contains(event.target)) return;
       if (event.key === "Escape" && contextMenu) {
@@ -5537,14 +5911,14 @@ function WorkflowWizard({
     const bottom = returning && draft.tasks.find((t) => t.id === fromId)?.checkpoint;
     const path = bottom ? `M${from.x + nodeWidth / 2},${from.y + nodeHeight} C${from.x + nodeWidth / 2},${Math.max(from.y, to.y) + nodeHeight + 100} ${to.x - 80},${Math.max(from.y, to.y) + nodeHeight + 100} ${to.x},${end.y}` : `M${start2.x},${start2.y} C${start2.x + 70},${start2.y} ${to.x - 70},${end.y} ${to.x},${end.y}`;
     const pass = !returning && workflowNodeKind(draft.tasks.find((t) => t.id === fromId) || {}, draft.loops) === "gate";
-    return /* @__PURE__ */ import_react10.default.createElement("g", { key }, /* @__PURE__ */ import_react10.default.createElement(
+    return /* @__PURE__ */ import_react11.default.createElement("g", { key }, /* @__PURE__ */ import_react11.default.createElement(
       "path",
       {
         className: returning ? "gal-flow-reject-edge" : routeLabel ? "gal-flow-route-edge" : pass ? "gal-flow-pass-edge" : "",
         markerEnd: `url(#${arrow})`,
         d: path
       }
-    ), (pass || returning || routeLabel) && /* @__PURE__ */ import_react10.default.createElement("text", { className: returning ? "gal-flow-reject-label" : "gal-flow-pass-label", x: returning ? (from.x + to.x) / 2 : (from.x + nodeWidth + to.x) / 2, y: bottom ? Math.max(from.y, to.y) + nodeHeight + 70 : (from.y + to.y) / 2 + portY - 10 }, returning ? l("REJECT \xB7 \u8FD4\u5DE5") : routeLabel || "PASS"), /* @__PURE__ */ import_react10.default.createElement(
+    ), (pass || returning || routeLabel) && /* @__PURE__ */ import_react11.default.createElement("text", { className: returning ? "gal-flow-reject-label" : "gal-flow-pass-label", x: returning ? (from.x + to.x) / 2 : (from.x + nodeWidth + to.x) / 2, y: bottom ? Math.max(from.y, to.y) + nodeHeight + 70 : (from.y + to.y) / 2 + portY - 10 }, returning ? l("REJECT \xB7 \u8FD4\u5DE5") : routeLabel || "PASS"), /* @__PURE__ */ import_react11.default.createElement(
       "path",
       {
         className: "gal-flow-edge-hit",
@@ -5558,7 +5932,7 @@ function WorkflowWizard({
       }
     ));
   }
-  return /* @__PURE__ */ import_react10.default.createElement(
+  return /* @__PURE__ */ import_react11.default.createElement(
     Modal,
     {
       onClose: () => {
@@ -5569,7 +5943,7 @@ function WorkflowWizard({
         if (!busy) onClose(dirty);
       }
     },
-    /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement(
       "section",
       {
         ref: editor,
@@ -5579,7 +5953,7 @@ function WorkflowWizard({
         "aria-label": resource ? l("\u7F16\u8F91 Workflow") : l("\u65B0\u5EFA Workflow"),
         tabIndex: -1
       },
-      /* @__PURE__ */ import_react10.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react10.default.createElement("h2", null, /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "workflow" }), l(" Workflow \u753B\u5E03")), /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-flow-status" }, l("\u53EF\u4FDD\u5B58\u8349\u7A3F \xB7 \u8865\u5168\u540E\u6CE8\u518C\u5230 TeamFlow")), /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react11.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react11.default.createElement("h2", null, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "workflow" }), l(" Workflow \u753B\u5E03")), /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-flow-status" }, l("\u53EF\u4FDD\u5B58\u8349\u7A3F \xB7 \u8865\u5168\u540E\u6CE8\u518C\u5230 TeamFlow")), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           "aria-label": l("\u5173\u95ED\u7F16\u8F91"),
@@ -5589,9 +5963,9 @@ function WorkflowWizard({
             onClose(dirty);
           }
         },
-        /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "close" })
+        /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "close" })
       )),
-      /* @__PURE__ */ import_react10.default.createElement("div", { className: "gal-flow-toolbar" }, /* @__PURE__ */ import_react10.default.createElement("div", null, nodeTypes.map(([kind, label]) => /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-flow-toolbar" }, /* @__PURE__ */ import_react11.default.createElement("div", null, nodeTypes.map(([kind, label]) => /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           key: kind,
@@ -5600,14 +5974,14 @@ function WorkflowWizard({
           onDragStart: (e) => e.dataTransfer.setData("application/gallery-node", kind),
           onClick: () => add(kind)
         },
-        /* @__PURE__ */ import_react10.default.createElement(
+        /* @__PURE__ */ import_react11.default.createElement(
           Glyph,
           {
             name: nodeIcon(kind)
           }
         ),
         kind === "agent" ? l("\u6DFB\u52A0Agent\u6210\u5458") : l("\u6DFB\u52A0{0}\u8282\u70B9", l(label))
-      ))), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u7F29\u653E"), /* @__PURE__ */ import_react10.default.createElement(
+      ))), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u7F29\u653E"), /* @__PURE__ */ import_react11.default.createElement(
         "select",
         {
           "aria-label": l("\u753B\u5E03\u7F29\u653E"),
@@ -5618,8 +5992,8 @@ function WorkflowWizard({
             view.current.clientHeight / 2
           )
         },
-        [.../* @__PURE__ */ new Set([0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, zoom])].sort((a, b) => a - b).map((z) => /* @__PURE__ */ import_react10.default.createElement("option", { key: z, value: z }, Math.round(z * 100), "%"))
-      )), /* @__PURE__ */ import_react10.default.createElement(
+        [.../* @__PURE__ */ new Set([0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, zoom])].sort((a, b) => a - b).map((z) => /* @__PURE__ */ import_react11.default.createElement("option", { key: z, value: z }, Math.round(z * 100), "%"))
+      )), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           onClick: () => {
@@ -5628,7 +6002,7 @@ function WorkflowWizard({
           }
         },
         l("\u6D41\u7A0B\u4FE1\u606F")
-      ), /* @__PURE__ */ import_react10.default.createElement(
+      ), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           onClick: () => {
@@ -5636,7 +6010,7 @@ function WorkflowWizard({
           }
         },
         l("\u91CD\u7F6E\u89C6\u56FE")
-      ), /* @__PURE__ */ import_react10.default.createElement(
+      ), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           "aria-label": fullscreen ? l("\u9000\u51FA\u5168\u5C4F") : l("\u5168\u5C4F\u753B\u5E03"),
@@ -5644,11 +6018,11 @@ function WorkflowWizard({
         },
         fullscreen ? l("\u9000\u51FA\u5168\u5C4F") : l("\u5168\u5C4F\u753B\u5E03")
       )),
-      error && /* @__PURE__ */ import_react10.default.createElement("p", { role: "alert", className: "gal-flow-error" }, l(error), /* @__PURE__ */ import_react10.default.createElement("button", { "aria-label": l("\u5173\u95ED\u9519\u8BEF"), onClick: () => setError("") }, /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "close" }))),
-      /* @__PURE__ */ import_react10.default.createElement("div", { className: "gal-flow-body" }, /* @__PURE__ */ import_react10.default.createElement("aside", { className: "gal-flow-roster", "aria-label": l("Agent \u6210\u5458\u5217\u8868") }, /* @__PURE__ */ import_react10.default.createElement("header", null, /* @__PURE__ */ import_react10.default.createElement("strong", null, l("Agent \u6210\u5458")), /* @__PURE__ */ import_react10.default.createElement("span", null, agents.length)), /* @__PURE__ */ import_react10.default.createElement("div", { className: "gal-flow-roster-list" }, agents.map((a) => {
+      error && /* @__PURE__ */ import_react11.default.createElement("p", { role: "alert", className: "gal-flow-error" }, l(error), /* @__PURE__ */ import_react11.default.createElement("button", { "aria-label": l("\u5173\u95ED\u9519\u8BEF"), onClick: () => setError("") }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "close" }))),
+      /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-flow-body" }, /* @__PURE__ */ import_react11.default.createElement("aside", { className: "gal-flow-roster", "aria-label": l("Agent \u6210\u5458\u5217\u8868") }, /* @__PURE__ */ import_react11.default.createElement("header", null, /* @__PURE__ */ import_react11.default.createElement("strong", null, l("Agent \u6210\u5458")), /* @__PURE__ */ import_react11.default.createElement("span", null, agents.length)), /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-flow-roster-list" }, agents.map((a) => {
         const owned = draft.tasks.filter((t) => taskActor(t) === a.id);
         const active = selected?.kind === "agent" && selected.id === a.id;
-        return /* @__PURE__ */ import_react10.default.createElement(
+        return /* @__PURE__ */ import_react11.default.createElement(
           "button",
           {
             key: a.id,
@@ -5663,10 +6037,10 @@ function WorkflowWizard({
               setSelection([]);
             }
           },
-          /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-flow-avatar", "aria-hidden": "true" }, memberInitial(a)),
-          /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-flow-member-copy" }, /* @__PURE__ */ import_react10.default.createElement("strong", null, a.label), /* @__PURE__ */ import_react10.default.createElement("small", null, a.snapshot?.summary || l("\u9009\u62E9\u8D44\u6E90\u5E76\u914D\u7F6E\u6210\u5458")), /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-flow-member-meta" }, /* @__PURE__ */ import_react10.default.createElement("span", null, owned.length, l(" \u4E2A\u8282\u70B9")), /* @__PURE__ */ import_react10.default.createElement("span", { title: `Skill ${a.gallerySkill === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "aria-label": `Skill ${a.gallerySkill === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "data-enabled": a.gallerySkill !== false }, /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "skill", size: 12 })), /* @__PURE__ */ import_react10.default.createElement("span", { title: `MCP ${a.galleryMcp === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "aria-label": `MCP ${a.galleryMcp === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "data-enabled": a.galleryMcp !== false }, /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "mcp", size: 12 }))))
+          /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-flow-avatar", "aria-hidden": "true" }, memberInitial(a)),
+          /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-flow-member-copy" }, /* @__PURE__ */ import_react11.default.createElement("strong", null, a.label), /* @__PURE__ */ import_react11.default.createElement("small", null, a.snapshot?.summary || l("\u9009\u62E9\u8D44\u6E90\u5E76\u914D\u7F6E\u6210\u5458")), /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-flow-member-meta" }, /* @__PURE__ */ import_react11.default.createElement("span", null, owned.length, l(" \u4E2A\u8282\u70B9")), /* @__PURE__ */ import_react11.default.createElement("span", { title: `Skill ${a.gallerySkill === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "aria-label": `Skill ${a.gallerySkill === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "data-enabled": a.gallerySkill !== false }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "skill", size: 12 })), /* @__PURE__ */ import_react11.default.createElement("span", { title: `MCP ${a.galleryMcp === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "aria-label": `MCP ${a.galleryMcp === false ? l("\u5173\u95ED") : l("\u5F00\u542F")}`, "data-enabled": a.galleryMcp !== false }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "mcp", size: 12 }))))
         );
-      }), !agents.length && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u6DFB\u52A0\u6210\u5458\uFF0C\u518D\u4E3A\u4EFB\u52A1\u5206\u914D\u8D1F\u8D23\u4EBA\u3002")))), /* @__PURE__ */ import_react10.default.createElement(
+      }), !agents.length && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u6DFB\u52A0\u6210\u5458\uFF0C\u518D\u4E3A\u4EFB\u52A1\u5206\u914D\u8D1F\u8D23\u4EBA\u3002")))), /* @__PURE__ */ import_react11.default.createElement(
         "div",
         {
           className: "gal-flow-view",
@@ -5767,7 +6141,7 @@ function WorkflowWizard({
             add(kind, worldPoint(e));
           }
         },
-        /* @__PURE__ */ import_react10.default.createElement("div", { style: { width: "100%", height: "100%" } }, /* @__PURE__ */ import_react10.default.createElement(
+        /* @__PURE__ */ import_react11.default.createElement("div", { style: { width: "100%", height: "100%" } }, /* @__PURE__ */ import_react11.default.createElement(
           "div",
           {
             className: "gal-flow-board",
@@ -5778,7 +6152,7 @@ function WorkflowWizard({
               transform: `translate(${camera.x}px, ${camera.y}px) scale(${zoom})`
             }
           },
-          /* @__PURE__ */ import_react10.default.createElement(
+          /* @__PURE__ */ import_react11.default.createElement(
             "svg",
             {
               className: "gal-flow-edges",
@@ -5786,7 +6160,7 @@ function WorkflowWizard({
               height: 1,
               "aria-hidden": "true"
             },
-            /* @__PURE__ */ import_react10.default.createElement("defs", null, /* @__PURE__ */ import_react10.default.createElement(
+            /* @__PURE__ */ import_react11.default.createElement("defs", null, /* @__PURE__ */ import_react11.default.createElement(
               "marker",
               {
                 id: arrow,
@@ -5797,7 +6171,7 @@ function WorkflowWizard({
                 markerHeight: "7",
                 orient: "auto-start-reverse"
               },
-              /* @__PURE__ */ import_react10.default.createElement(
+              /* @__PURE__ */ import_react11.default.createElement(
                 "polygon",
                 {
                   points: "0 0, 10 5, 0 10",
@@ -5808,7 +6182,7 @@ function WorkflowWizard({
             wire && connection.current && (() => {
               const from = connection.current.side !== "in" ? wirePoint(connection.current.id, connection.current.side, connection.current.outcomeId) : wire;
               const to = connection.current.side !== "in" ? wire : wirePoint(connection.current.id, "in");
-              return /* @__PURE__ */ import_react10.default.createElement(
+              return /* @__PURE__ */ import_react11.default.createElement(
                 "path",
                 {
                   className: "gal-flow-wire-preview",
@@ -5824,7 +6198,7 @@ function WorkflowWizard({
             ]),
             (draft.loops || []).flatMap((loop) => workflowRejectEdges(draft.tasks, loop).map(({ from, to, kind }) => edge(positions[from], positions[to], `reject:${loop.gateId}:${from}:${to}`, { fromId: from, toId: to, returning: true, edgeKind: kind, gateId: loop.gateId })))
           ),
-          marquee && /* @__PURE__ */ import_react10.default.createElement(
+          marquee && /* @__PURE__ */ import_react11.default.createElement(
             "div",
             {
               className: "gal-flow-marquee",
@@ -5846,7 +6220,7 @@ function WorkflowWizard({
               nodeType: workflowNodeKind(t, draft.loops),
               subtitle: t.kind === "archive" ? t.archive?.copyFiles ? l("\u5F52\u6863\u6210\u679C\u4E0E\u6587\u4EF6") : l("\u5F52\u6863\u8BC1\u636E\u4E0E\u6458\u8981") : t.checkpoint ? (draft.loops?.find((loop) => loop.gateId === t.id)?.mode || t.reviewMode) === "ai" ? l("AI \u5BA1\u6838") : l("\u4EBA\u5DE5\u5BA1\u6838") : agents.find((a) => a.id === t.assignee)?.label || l("\u672A\u6307\u5B9A Agent")
             }))
-          ].map((n) => /* @__PURE__ */ import_react10.default.createElement(
+          ].map((n) => /* @__PURE__ */ import_react11.default.createElement(
             "article",
             {
               className: `gal-flow-node ${n.kind} ${n.nodeType || ""} ${draft.loops?.some((loop) => loop.rejectTaskIds?.includes(n.id)) ? "gal-flow-reject-task" : ""} ${selection.includes(n.id) ? "selected" : ""}`,
@@ -5863,13 +6237,13 @@ function WorkflowWizard({
                 drag.current = null;
               }
             },
-            /* @__PURE__ */ import_react10.default.createElement(
+            /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
                 className: "gal-flow-grip",
                 "aria-label": l("\u79FB\u52A8 {0}", n.title)
               },
-              /* @__PURE__ */ import_react10.default.createElement(
+              /* @__PURE__ */ import_react11.default.createElement(
                 Glyph,
                 {
                   name: nodeIcon(n.nodeType || n.kind)
@@ -5877,7 +6251,7 @@ function WorkflowWizard({
               ),
               draft.loops?.some((loop) => loop.rejectTaskIds?.includes(n.id)) ? l("\u4EC5\u9000\u56DE\u65F6\u6267\u884C") : draft.tasks.find((row) => row.id === n.id)?.dynamicRoute ? l("\u52A8\u6001\u5206\u652F") : n.kind === "agent" ? "AGENT" : l(nodeLabel(n.nodeType))
             ),
-            /* @__PURE__ */ import_react10.default.createElement(
+            /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
                 className: "gal-flow-node-title",
@@ -5892,7 +6266,7 @@ function WorkflowWizard({
             ),
             agents.find((a) => a.id === taskActor(draft.tasks.find((t) => t.id === n.id))) ? (() => {
               const owner = agents.find((a) => a.id === taskActor(draft.tasks.find((t) => t.id === n.id)));
-              return /* @__PURE__ */ import_react10.default.createElement(
+              return /* @__PURE__ */ import_react11.default.createElement(
                 "button",
                 {
                   type: "button",
@@ -5905,12 +6279,12 @@ function WorkflowWizard({
                     setSelection([]);
                   }
                 },
-                /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-flow-avatar", "aria-hidden": "true" }, memberInitial(owner)),
-                /* @__PURE__ */ import_react10.default.createElement("span", null, owner.label),
-                n.nodeType === "gate" && /* @__PURE__ */ import_react10.default.createElement("small", null, l("\u5BA1\u6838"))
+                /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-flow-avatar", "aria-hidden": "true" }, memberInitial(owner)),
+                /* @__PURE__ */ import_react11.default.createElement("span", null, owner.label),
+                n.nodeType === "gate" && /* @__PURE__ */ import_react11.default.createElement("small", null, l("\u5BA1\u6838"))
               );
-            })() : /* @__PURE__ */ import_react10.default.createElement("p", null, n.subtitle),
-            n.kind === "task" && /* @__PURE__ */ import_react10.default.createElement("div", { className: "gal-flow-ports" }, /* @__PURE__ */ import_react10.default.createElement(
+            })() : /* @__PURE__ */ import_react11.default.createElement("p", null, n.subtitle),
+            n.kind === "task" && /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-flow-ports" }, /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
                 "aria-label": l("\u8FDE\u5165"),
@@ -5928,8 +6302,8 @@ function WorkflowWizard({
                   setLinkFrom(null);
                 }
               },
-              /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-sr-only" }, l("\u8FDE\u5165"))
-            ), !draft.tasks.find((row) => row.id === n.id)?.dynamicRoute && /* @__PURE__ */ import_react10.default.createElement(
+              /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-sr-only" }, l("\u8FDE\u5165"))
+            ), !draft.tasks.find((row) => row.id === n.id)?.dynamicRoute && /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
                 "aria-label": l("\u8FDE\u51FA"),
@@ -5948,8 +6322,8 @@ function WorkflowWizard({
                   setLinkFrom(null);
                 }
               },
-              /* @__PURE__ */ import_react10.default.createElement("span", { className: "gal-sr-only" }, l("\u8FDE\u51FA"))
-            ), draft.tasks.find((row) => row.id === n.id)?.dynamicRoute?.outcomes.map((outcome, index, outcomes) => /* @__PURE__ */ import_react10.default.createElement(
+              /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-sr-only" }, l("\u8FDE\u51FA"))
+            ), draft.tasks.find((row) => row.id === n.id)?.dynamicRoute?.outcomes.map((outcome, index, outcomes) => /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
                 key: outcome.id,
@@ -5969,7 +6343,7 @@ function WorkflowWizard({
                   setLinkFrom(null);
                 }
               }
-            )), n.nodeType === "gate" && /* @__PURE__ */ import_react10.default.createElement(
+            )), n.nodeType === "gate" && /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
                 className: "gal-flow-port-reject",
@@ -5986,11 +6360,11 @@ function WorkflowWizard({
                   setLinkFrom(null);
                 }
               },
-              /* @__PURE__ */ import_react10.default.createElement("span", null, "REJECT")
+              /* @__PURE__ */ import_react11.default.createElement("span", null, "REJECT")
             ))
           ))
         ))
-      ), /* @__PURE__ */ import_react10.default.createElement("aside", { className: "gal-flow-inspector" }, loading && /* @__PURE__ */ import_react10.default.createElement("p", { role: "status" }, l("\u6B63\u5728\u8BFB\u53D6\u8D44\u6E90\u5E93\u2026")), !task && !agent && /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, selection.length > 1 && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u5DF2\u9009\u62E9 "), selection.length, " ", l("\u4E2A\u8282\u70B9\uFF0C\u62D6\u52A8\u4EFB\u4E00\u9009\u4E2D\u8282\u70B9\u53EF\u4E00\u8D77\u79FB\u52A8\u3002")), /* @__PURE__ */ import_react10.default.createElement("h3", null, l("\u6D41\u7A0B\u4FE1\u606F")), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u6A21\u677F\u540D\u79F0"), /* @__PURE__ */ import_react10.default.createElement(
+      ), /* @__PURE__ */ import_react11.default.createElement("aside", { className: "gal-flow-inspector" }, loading && /* @__PURE__ */ import_react11.default.createElement("p", { role: "status" }, l("\u6B63\u5728\u8BFB\u53D6\u8D44\u6E90\u5E93\u2026")), !task && !agent && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, selection.length > 1 && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5DF2\u9009\u62E9 "), selection.length, " ", l("\u4E2A\u8282\u70B9\uFF0C\u62D6\u52A8\u4EFB\u4E00\u9009\u4E2D\u8282\u70B9\u53EF\u4E00\u8D77\u79FB\u52A8\u3002")), /* @__PURE__ */ import_react11.default.createElement("h3", null, l("\u6D41\u7A0B\u4FE1\u606F")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u6A21\u677F\u540D\u79F0"), /* @__PURE__ */ import_react11.default.createElement(
         "input",
         {
           "aria-label": l("\u6A21\u677F\u540D\u79F0"),
@@ -5998,7 +6372,7 @@ function WorkflowWizard({
           value: draft.name,
           onChange: (e) => update({ name: e.target.value })
         }
-      )), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u9002\u7528\u8BF4\u660E"), /* @__PURE__ */ import_react10.default.createElement(
+      )), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u9002\u7528\u8BF4\u660E"), /* @__PURE__ */ import_react11.default.createElement(
         "textarea",
         {
           rows: 3,
@@ -6006,14 +6380,14 @@ function WorkflowWizard({
           value: draft.description,
           onChange: (e) => update({ description: e.target.value })
         }
-      )), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u5E94\u7528\u524D\u9700\u8981\u63D0\u4F9B\u7684\u4FE1\u606F"), /* @__PURE__ */ import_react10.default.createElement(
+      )), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5E94\u7528\u524D\u9700\u8981\u63D0\u4F9B\u7684\u4FE1\u606F"), /* @__PURE__ */ import_react11.default.createElement(
         "textarea",
         {
           maxLength: 4e3,
           value: draft.inputs,
           onChange: (e) => update({ inputs: e.target.value })
         }
-      )), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u6807\u7B7E\uFF08\u9017\u53F7\u5206\u9694\uFF09"), /* @__PURE__ */ import_react10.default.createElement(
+      )), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u6807\u7B7E\uFF08\u9017\u53F7\u5206\u9694\uFF09"), /* @__PURE__ */ import_react11.default.createElement(
         "input",
         {
           value: draft.tags.join(", "),
@@ -6021,7 +6395,7 @@ function WorkflowWizard({
             tags: e.target.value.split(/[,，]/).map((x) => x.trim()).filter(Boolean)
           })
         }
-      )), /* @__PURE__ */ import_react10.default.createElement(ResourceCoverPicker, { resource: { ...draft, type: "workflow", cover }, onChange: setCover }), /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u4ECE\u5DE6\u4FA7\u6210\u5458\u5217\u8868\u914D\u7F6E Agent\uFF0C\u70B9\u51FB\u4EFB\u52A1\u4E0A\u7684\u8D1F\u8D23\u4EBA\u4E5F\u53EF\u7F16\u8F91\u6210\u5458\u3002\u753B\u5E03\u8FDE\u7EBF\u8868\u793A\u4F9D\u8D56\u548C REJECT \u8FD4\u5DE5\u8DEF\u5F84\u3002"))), agent && /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("h3", null, l("Agent \u6210\u5458")), /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u914D\u7F6E\u957F\u671F\u804C\u8D23\u4E0E\u901A\u7528\u6307\u4EE4\uFF1B\u672C\u6B21\u8865\u5145\u6307\u4EE4\u5728\u5E94\u7528\u6A21\u677F\u65F6\u586B\u5199\u3002")), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u8D44\u6E90\u5E93 Agent"), /* @__PURE__ */ import_react10.default.createElement(
+      )), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5DE5\u4F5C\u6D41\u6307\u5F15\uFF08AGENTS.md\uFF09"), /* @__PURE__ */ import_react11.default.createElement("textarea", { "aria-label": l("\u5DE5\u4F5C\u6D41\u6307\u5F15\uFF08AGENTS.md\uFF09"), rows: 7, maxLength: 32768, value: draft.agentsMd || "", onChange: (event) => update({ agentsMd: event.target.value }) })), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u4EC5\u9002\u7528\u4E8E\u5F53\u524D\u5DE5\u4F5C\u6D41\uFF0C\u586B\u5199\u5171\u4EAB\u89C4\u5219\u548C\u5404\u89D2\u8272\u7EA6\u675F\uFF1B\u4E0D\u4FDD\u5B58\u6267\u884C\u5386\u53F2\u3002")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5DE5\u4F5C\u6D41\u53C2\u8003\u8D44\u6599\uFF08\u6BCF\u884C\u4E00\u6761\uFF09"), /* @__PURE__ */ import_react11.default.createElement("textarea", { "aria-label": l("\u5DE5\u4F5C\u6D41\u53C2\u8003\u8D44\u6599\uFF08\u6BCF\u884C\u4E00\u6761\uFF09"), rows: 3, value: (draft.references || []).join("\n"), onChange: (event) => update({ references: event.target.value.split("\n") }), onBlur: () => update({ references: (draft.references || []).map((value) => value.trim()).filter(Boolean) }) })), /* @__PURE__ */ import_react11.default.createElement(ResourceCoverPicker, { resource: { ...draft, type: "workflow", cover }, onChange: setCover }), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u4ECE\u5DE6\u4FA7\u6210\u5458\u5217\u8868\u914D\u7F6E Agent\uFF0C\u70B9\u51FB\u4EFB\u52A1\u4E0A\u7684\u8D1F\u8D23\u4EBA\u4E5F\u53EF\u7F16\u8F91\u6210\u5458\u3002\u753B\u5E03\u8FDE\u7EBF\u8868\u793A\u4F9D\u8D56\u548C REJECT \u8FD4\u5DE5\u8DEF\u5F84\u3002"))), agent && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("h3", null, l("Agent \u6210\u5458")), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u914D\u7F6E\u957F\u671F\u804C\u8D23\u4E0E\u901A\u7528\u6307\u4EE4\uFF1B\u672C\u6B21\u8865\u5145\u6307\u4EE4\u5728\u5E94\u7528\u6A21\u677F\u65F6\u586B\u5199\u3002")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8D44\u6E90\u5E93 Agent"), /* @__PURE__ */ import_react11.default.createElement(
         "select",
         {
           "aria-label": l("\u8D44\u6E90\u5E93 Agent"),
@@ -6029,10 +6403,10 @@ function WorkflowWizard({
           disabled: busy || loading,
           onChange: (e) => chooseAgent(e.target.value)
         },
-        /* @__PURE__ */ import_react10.default.createElement("option", { value: "" }, l("\u8BF7\u9009\u62E9 Agent")),
-        agent.resourceId && !catalog.some((r) => r.id === agent.resourceId) && /* @__PURE__ */ import_react10.default.createElement("option", { value: agent.resourceId }, agent.label, l("\uFF08\u8D44\u6E90\u5DF2\u4E0D\u53EF\u7528\uFF09")),
-        catalog.map((r) => /* @__PURE__ */ import_react10.default.createElement("option", { key: r.id, value: r.id }, r.name))
-      )), !catalog.length && !loading && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u8D44\u6E90\u5E93\u6682\u65E0 Agent\uFF0C\u8BF7\u5148\u5728 Agent \u5206\u7C7B\u521B\u5EFA\u3002")), /* @__PURE__ */ import_react10.default.createElement(
+        /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u8BF7\u9009\u62E9 Agent")),
+        agent.resourceId && !catalog.some((r) => r.id === agent.resourceId) && /* @__PURE__ */ import_react11.default.createElement("option", { value: agent.resourceId }, agent.label, l("\uFF08\u8D44\u6E90\u5DF2\u4E0D\u53EF\u7528\uFF09")),
+        catalog.map((r) => /* @__PURE__ */ import_react11.default.createElement("option", { key: r.id, value: r.id }, r.name))
+      )), !catalog.length && !loading && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u8D44\u6E90\u5E93\u6682\u65E0 Agent\uFF0C\u8BF7\u5148\u5728 Agent \u5206\u7C7B\u521B\u5EFA\u3002")), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           type: "button",
@@ -6045,7 +6419,7 @@ function WorkflowWizard({
         ["summary", l("\u804C\u8D23\u6982\u8FF0")],
         ["role", l("\u89D2\u8272\u804C\u8D23")],
         ["executionPrompt", l("\u901A\u7528\u6267\u884C\u6307\u4EE4 / PE")]
-      ].map(([key, label]) => /* @__PURE__ */ import_react10.default.createElement("label", { key }, l(label), key === "name" ? /* @__PURE__ */ import_react10.default.createElement(
+      ].map(([key, label]) => /* @__PURE__ */ import_react11.default.createElement("label", { key }, l(label), key === "name" ? /* @__PURE__ */ import_react11.default.createElement(
         "input",
         {
           "aria-label": `Agent ${l(label)}`,
@@ -6059,7 +6433,7 @@ function WorkflowWizard({
             }
           })
         }
-      ) : /* @__PURE__ */ import_react10.default.createElement(
+      ) : /* @__PURE__ */ import_react11.default.createElement(
         "textarea",
         {
           "aria-label": `Agent ${l(label)}`,
@@ -6074,14 +6448,14 @@ function WorkflowWizard({
             }
           })
         }
-      ))), galleryAccess.map(([key, label]) => /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check", key }, /* @__PURE__ */ import_react10.default.createElement(
+      ))), galleryAccess.map(([key, label]) => /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check", key }, /* @__PURE__ */ import_react11.default.createElement(
         "input",
         {
           type: "checkbox",
           checked: agent[key] !== false,
           onChange: (e) => updateAgent({ [key]: e.target.checked })
         }
-      ), l(label)))), task && /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("h3", null, l(nodeLabel(selectedKind))), /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u586B\u5199\u53EF\u590D\u7528\u7684\u901A\u7528\u8981\u6C42\uFF1B\u5177\u4F53\u9879\u76EE\u7684\u4EFB\u52A1\u8BF4\u660E\u5728\u5E94\u7528\u6A21\u677F\u540E\u751F\u6210\u3002")), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u901A\u7528\u8282\u70B9\u540D\u79F0"), /* @__PURE__ */ import_react10.default.createElement(
+      ), l(label)))), task && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("h3", null, l(nodeLabel(selectedKind))), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u586B\u5199\u53EF\u590D\u7528\u7684\u901A\u7528\u8981\u6C42\uFF1B\u5177\u4F53\u9879\u76EE\u7684\u4EFB\u52A1\u8BF4\u660E\u5728\u5E94\u7528\u6A21\u677F\u540E\u751F\u6210\u3002")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u901A\u7528\u8282\u70B9\u540D\u79F0"), /* @__PURE__ */ import_react11.default.createElement(
         "input",
         {
           "aria-label": l("\u901A\u7528\u8282\u70B9\u540D\u79F0"),
@@ -6089,7 +6463,7 @@ function WorkflowWizard({
           value: task.subject,
           onChange: (e) => updateTask({ subject: e.target.value })
         }
-      )), /* @__PURE__ */ import_react10.default.createElement(WorkflowRoutingSettings, { task, tasks: draft.tasks, onChange: updateTask }), task.checkpoint && /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u5BA1\u6838\u65B9\u5F0F"), /* @__PURE__ */ import_react10.default.createElement(
+      )), /* @__PURE__ */ import_react11.default.createElement(WorkflowHandoffSettings, { key: task.id, task, tasks: draft.tasks, onChange: updateTask }), /* @__PURE__ */ import_react11.default.createElement(WorkflowRoutingSettings, { task, tasks: draft.tasks, onChange: updateTask }), task.checkpoint && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5BA1\u6838\u65B9\u5F0F"), /* @__PURE__ */ import_react11.default.createElement(
         "select",
         {
           "aria-label": l("\u5BA1\u6838\u65B9\u5F0F"),
@@ -6099,24 +6473,24 @@ function WorkflowWizard({
             if (selectedLoop) setLoop(task.id, { mode: e.target.value, ...e.target.value === "human" ? { reviewer: void 0 } : {} });
           }
         },
-        /* @__PURE__ */ import_react10.default.createElement("option", { value: "human" }, l("\u4EBA\u5DE5\u5BA1\u6838")),
-        /* @__PURE__ */ import_react10.default.createElement("option", { value: "ai" }, l("AI \u5BA1\u6838"))
-      )), selectedKind === "gate" && /* @__PURE__ */ import_react10.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u95E8\u63A7\u8DEF\u5F84\u4E0E\u5FAA\u73AF") }, /* @__PURE__ */ import_react10.default.createElement("h4", null, l("PASS \xB7 \u901A\u8FC7\u540E\u7EE7\u7EED")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "gal-flow-pass-targets" }, draft.tasks.filter((t) => t.id !== task.id && !selectedLoop?.rejectTaskIds?.includes(t.id) && !workflowAncestors(draft.tasks, task.id).has(t.id)).map((t) => /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check", key: t.id }, /* @__PURE__ */ import_react10.default.createElement("input", { type: "checkbox", checked: t.dependencies.includes(task.id), onChange: (e) => {
+        /* @__PURE__ */ import_react11.default.createElement("option", { value: "human" }, l("\u4EBA\u5DE5\u5BA1\u6838")),
+        /* @__PURE__ */ import_react11.default.createElement("option", { value: "ai" }, l("AI \u5BA1\u6838"))
+      )), selectedKind === "gate" && /* @__PURE__ */ import_react11.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u95E8\u63A7\u8DEF\u5F84\u4E0E\u5FAA\u73AF") }, /* @__PURE__ */ import_react11.default.createElement("h4", null, l("PASS \xB7 \u901A\u8FC7\u540E\u7EE7\u7EED")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-flow-pass-targets" }, draft.tasks.filter((t) => t.id !== task.id && !selectedLoop?.rejectTaskIds?.includes(t.id) && !workflowAncestors(draft.tasks, task.id).has(t.id)).map((t) => /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check", key: t.id }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: t.dependencies.includes(task.id), onChange: (e) => {
         if (e.target.checked) connect(t.id, task.id);
         else update({ tasks: draft.tasks.map((row) => row.id === t.id ? { ...row, dependencies: row.dependencies.filter((id) => id !== task.id) } : row) });
-      } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), !draft.tasks.some((t) => t.dependencies.includes(task.id)) && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u901A\u8FC7\u540E\u7ED3\u675F\u6B64\u8DEF\u5F84")), /* @__PURE__ */ import_react10.default.createElement("label", null, l("REJECT \xB7 \u8FD4\u56DE\u5165\u53E3"), /* @__PURE__ */ import_react10.default.createElement("select", { "aria-label": l("REJECT \u8FD4\u56DE\u5165\u53E3"), value: selectedLoop?.entryId || "", onChange: (e) => setLoop(task.id, { entryId: e.target.value }) }, /* @__PURE__ */ import_react10.default.createElement("option", { value: "" }, l("\u7A0D\u540E\u9009\u62E9\u8FD4\u56DE\u4EFB\u52A1")), draft.tasks.filter((t) => !t.checkpoint && t.kind !== "archive" && !selectedLoop?.rejectTaskIds?.includes(t.id)).map((t) => /* @__PURE__ */ import_react10.default.createElement("option", { key: t.id, value: t.id }, t.subject || l("\u672A\u547D\u540D\u8282\u70B9"))))), /* @__PURE__ */ import_react10.default.createElement("p", null, l("REJECT \u8FD4\u56DE\u5165\u53E3\u662F\u9000\u56DE\u540E\u91CD\u8DD1\u7684\u8D77\u70B9\uFF0C\u4E0D\u662F\u9996\u8F6E\u5916\u90E8\u8F93\u5165\u7684\u63A5\u5165\u70B9\u3002\u73AF\u5916\u4EFB\u52A1\u53EF\u8FDE\u63A5\u9996\u8F6E\u4EFB\u4E00\u6267\u884C\u4EFB\u52A1\uFF1B\u5206\u652F\u51B3\u7B56\u987B\u653E\u5728\u5FAA\u73AF\u5916\uFF0C\u4E0D\u80FD\u76F4\u63A5\u63A5\u5165\u4EC5\u9000\u56DE\u65F6\u6267\u884C\u7684\u4EFB\u52A1\u3002")), !selectedLoop && /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", onClick: () => setLoop(task.id, {}) }, l("\u914D\u7F6E REJECT \u5206\u652F")), selectedLoop && /* @__PURE__ */ import_react10.default.createElement("fieldset", { className: "gal-flow-reject-settings" }, /* @__PURE__ */ import_react10.default.createElement("legend", null, l("REJECT \u540E\u6267\u884C\u7684\u4EFB\u52A1")), /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u4EC5\u5728\u9000\u56DE\u65F6\u6267\u884C\uFF0C\u5B8C\u6210\u540E\u8FD4\u56DE REJECT \u8FD4\u56DE\u5165\u53E3\u3002\u9996\u8F6E\u5916\u90E8\u8F93\u5165\u5E94\u63A5\u5230\u6B63\u5E38\u6267\u884C\u8DEF\u5F84\u3002\u53EF\u4ECE REJECT \u70B9\u62D6\u7EBF\u5230\u4EFB\u52A1\uFF0C\u518D\u8FDE\u63A5\u5206\u652F\u5185\u4EFB\u52A1\u3002")), draft.tasks.filter((t) => !t.checkpoint && t.kind !== "archive" && !workflowAncestors(draft.tasks, task.id).has(t.id)).map((t) => /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check", key: t.id }, /* @__PURE__ */ import_react10.default.createElement("input", { type: "checkbox", checked: Boolean(selectedLoop.rejectTaskIds?.includes(t.id)), onChange: (e) => {
+      } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), !draft.tasks.some((t) => t.dependencies.includes(task.id)) && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u901A\u8FC7\u540E\u7ED3\u675F\u6B64\u8DEF\u5F84")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("REJECT \xB7 \u8FD4\u56DE\u5165\u53E3"), /* @__PURE__ */ import_react11.default.createElement("select", { "aria-label": l("REJECT \u8FD4\u56DE\u5165\u53E3"), value: selectedLoop?.entryId || "", onChange: (e) => setLoop(task.id, { entryId: e.target.value }) }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u7A0D\u540E\u9009\u62E9\u8FD4\u56DE\u4EFB\u52A1")), draft.tasks.filter((t) => !t.checkpoint && t.kind !== "archive" && !selectedLoop?.rejectTaskIds?.includes(t.id)).map((t) => /* @__PURE__ */ import_react11.default.createElement("option", { key: t.id, value: t.id }, t.subject || l("\u672A\u547D\u540D\u8282\u70B9"))))), /* @__PURE__ */ import_react11.default.createElement("p", null, l("REJECT \u8FD4\u56DE\u5165\u53E3\u662F\u9000\u56DE\u540E\u91CD\u8DD1\u7684\u8D77\u70B9\uFF0C\u4E0D\u662F\u9996\u8F6E\u5916\u90E8\u8F93\u5165\u7684\u63A5\u5165\u70B9\u3002\u73AF\u5916\u4EFB\u52A1\u53EF\u8FDE\u63A5\u9996\u8F6E\u4EFB\u4E00\u6267\u884C\u4EFB\u52A1\uFF1B\u5206\u652F\u51B3\u7B56\u987B\u653E\u5728\u5FAA\u73AF\u5916\uFF0C\u4E0D\u80FD\u76F4\u63A5\u63A5\u5165\u4EC5\u9000\u56DE\u65F6\u6267\u884C\u7684\u4EFB\u52A1\u3002")), !selectedLoop && /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", onClick: () => setLoop(task.id, {}) }, l("\u914D\u7F6E REJECT \u5206\u652F")), selectedLoop && /* @__PURE__ */ import_react11.default.createElement("fieldset", { className: "gal-flow-reject-settings" }, /* @__PURE__ */ import_react11.default.createElement("legend", null, l("REJECT \u540E\u6267\u884C\u7684\u4EFB\u52A1")), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u4EC5\u5728\u9000\u56DE\u65F6\u6267\u884C\uFF0C\u5B8C\u6210\u540E\u8FD4\u56DE REJECT \u8FD4\u56DE\u5165\u53E3\u3002\u9996\u8F6E\u5916\u90E8\u8F93\u5165\u5E94\u63A5\u5230\u6B63\u5E38\u6267\u884C\u8DEF\u5F84\u3002\u53EF\u4ECE REJECT \u70B9\u62D6\u7EBF\u5230\u4EFB\u52A1\uFF0C\u518D\u8FDE\u63A5\u5206\u652F\u5185\u4EFB\u52A1\u3002")), draft.tasks.filter((t) => !t.checkpoint && t.kind !== "archive" && !workflowAncestors(draft.tasks, task.id).has(t.id)).map((t) => /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check", key: t.id }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: Boolean(selectedLoop.rejectTaskIds?.includes(t.id)), onChange: (e) => {
         if (e.target.checked) setReturn(task.id, t.id);
         else update(removeRejectTask(draft.tasks, draft.loops, task.id, t.id));
-      } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), selectedLoop && /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, selectedLoop.mode === "ai" && /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u72EC\u7ACB\u5BA1\u6838 Agent"), /* @__PURE__ */ import_react10.default.createElement("select", { "aria-label": l("\u72EC\u7ACB\u5BA1\u6838 Agent"), value: selectedLoop.reviewer || "", onChange: (e) => setLoop(task.id, { reviewer: e.target.value }) }, /* @__PURE__ */ import_react10.default.createElement("option", { value: "" }, l("\u9009\u62E9\u72EC\u7ACB\u5BA1\u6838 Agent")), agents.map((a) => /* @__PURE__ */ import_react10.default.createElement("option", { key: a.id, value: a.id }, a.label)))), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), /* @__PURE__ */ import_react10.default.createElement("input", { "aria-label": l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), type: "number", min: 1, max: 20, value: selectedLoop.maxRounds, onChange: (e) => setLoop(task.id, { maxRounds: Number(e.target.value) }) })), /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react10.default.createElement("input", { type: "checkbox", disabled: Boolean(selectedLoop.rejectTaskIds?.length), checked: Boolean(selectedLoop.rejectToEntry), onChange: (e) => setLoop(task.id, { rejectToEntry: e.target.checked }) }), l("\u9000\u56DE\u65F6\u4ECE\u5165\u53E3\u91CD\u8DD1")), !selectedLoop.rejectToEntry && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u5BA1\u6838\u65F6\u7531 TeamFlow \u6307\u5B9A\u8FD4\u5DE5\u4EFB\u52A1\u53CA\u5176\u4E0B\u6E38\u3002")), !!loopBody.length && /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u5FAA\u73AF\u5185\u4EFB\u52A1\uFF1A"), loopBody.map((id) => draft.tasks.find((t) => t.id === id)?.subject).join(" \u2192 ")), loopIssue && /* @__PURE__ */ import_react10.default.createElement("p", { role: "status", className: "gal-error" }, l(loopIssue)), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", onClick: () => update({ loops: (draft.loops || []).filter((loop) => loop.gateId !== task.id) }) }, l("\u5220\u9664 REJECT \u8FD4\u56DE\u7EBF")))), selectedKind === "archive" && /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react10.default.createElement("input", { type: "checkbox", checked: Boolean(task.archive?.copyFiles), onChange: (e) => updateTask({ archive: { ...task.archive, copyFiles: e.target.checked } }) }), l("\u590D\u5236\u6210\u679C\u6587\u4EF6")), /* @__PURE__ */ import_react10.default.createElement("p", null, l("\u9ED8\u8BA4\u8BB0\u5F55\u8BC1\u636E\u548C\u6587\u4EF6\u6458\u8981\uFF1B\u5F00\u542F\u540E\u7531 TeamFlow \u6309\u5F52\u6863\u7B56\u7565\u590D\u5236\u6587\u4EF6\u3002")), /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), /* @__PURE__ */ import_react10.default.createElement("textarea", { "aria-label": l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), rows: 4, value: (task.archive?.paths || []).join("\n"), onChange: (e) => updateTask({ archive: { ...task.archive, paths: e.target.value.split("\n") } }), placeholder: l("\u7559\u7A7A\u4F7F\u7528\u4E0A\u6E38\u4EA4\u4ED8\u7269\u4E0E\u53D8\u66F4\u6587\u4EF6") }))), !task.checkpoint && task.kind !== "archive" && /* @__PURE__ */ import_react10.default.createElement("label", null, l("\u8D1F\u8D23 Agent"), /* @__PURE__ */ import_react10.default.createElement(
+      } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), selectedLoop && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, selectedLoop.mode === "ai" && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u72EC\u7ACB\u5BA1\u6838 Agent"), /* @__PURE__ */ import_react11.default.createElement("select", { "aria-label": l("\u72EC\u7ACB\u5BA1\u6838 Agent"), value: selectedLoop.reviewer || "", onChange: (e) => setLoop(task.id, { reviewer: e.target.value }) }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u9009\u62E9\u72EC\u7ACB\u5BA1\u6838 Agent")), agents.map((a) => /* @__PURE__ */ import_react11.default.createElement("option", { key: a.id, value: a.id }, a.label)))), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), /* @__PURE__ */ import_react11.default.createElement("input", { "aria-label": l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), type: "number", min: 1, max: 20, value: selectedLoop.maxRounds, onChange: (e) => setLoop(task.id, { maxRounds: Number(e.target.value) }) })), /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", disabled: Boolean(selectedLoop.rejectTaskIds?.length), checked: Boolean(selectedLoop.rejectToEntry), onChange: (e) => setLoop(task.id, { rejectToEntry: e.target.checked }) }), l("\u9000\u56DE\u65F6\u4ECE\u5165\u53E3\u91CD\u8DD1")), !selectedLoop.rejectToEntry && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5BA1\u6838\u65F6\u7531 TeamFlow \u6307\u5B9A\u8FD4\u5DE5\u4EFB\u52A1\u53CA\u5176\u4E0B\u6E38\u3002")), !!loopBody.length && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5FAA\u73AF\u5185\u4EFB\u52A1\uFF1A"), loopBody.map((id) => draft.tasks.find((t) => t.id === id)?.subject).join(" \u2192 ")), loopIssue && /* @__PURE__ */ import_react11.default.createElement("p", { role: "status", className: "gal-error" }, l(loopIssue)), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", onClick: () => update({ loops: (draft.loops || []).filter((loop) => loop.gateId !== task.id) }) }, l("\u5220\u9664 REJECT \u8FD4\u56DE\u7EBF")))), selectedKind === "archive" && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: Boolean(task.archive?.copyFiles), onChange: (e) => updateTask({ archive: { ...task.archive, copyFiles: e.target.checked } }) }), l("\u590D\u5236\u6210\u679C\u6587\u4EF6")), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u9ED8\u8BA4\u8BB0\u5F55\u8BC1\u636E\u548C\u6587\u4EF6\u6458\u8981\uFF1B\u5F00\u542F\u540E\u7531 TeamFlow \u6309\u5F52\u6863\u7B56\u7565\u590D\u5236\u6587\u4EF6\u3002")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), /* @__PURE__ */ import_react11.default.createElement("textarea", { "aria-label": l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), rows: 4, value: (task.archive?.paths || []).join("\n"), onChange: (e) => updateTask({ archive: { ...task.archive, paths: e.target.value.split("\n") } }), placeholder: l("\u7559\u7A7A\u4F7F\u7528\u4E0A\u6E38\u4EA4\u4ED8\u7269\u4E0E\u53D8\u66F4\u6587\u4EF6") }))), !task.checkpoint && task.kind !== "archive" && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8D1F\u8D23 Agent"), /* @__PURE__ */ import_react11.default.createElement(
         "select",
         {
           "aria-label": l("\u8D1F\u8D23 Agent"),
           value: task.assignee,
           onChange: (e) => updateTask({ assignee: e.target.value })
         },
-        /* @__PURE__ */ import_react10.default.createElement("option", { value: "" }, l("\u7531\u7A7A\u95F2\u6210\u5458\u9886\u53D6")),
-        /* @__PURE__ */ import_react10.default.createElement("option", { value: "captain" }, l("Captain\uFF08\u4E3B\u4F1A\u8BDD\uFF09")),
-        agents.map((a) => /* @__PURE__ */ import_react10.default.createElement("option", { key: a.id, value: a.id }, a.label))
+        /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u7531\u7A7A\u95F2\u6210\u5458\u9886\u53D6")),
+        /* @__PURE__ */ import_react11.default.createElement("option", { value: "captain" }, l("Captain\uFF08\u4E3B\u4F1A\u8BDD\uFF09")),
+        agents.map((a) => /* @__PURE__ */ import_react11.default.createElement("option", { key: a.id, value: a.id }, a.label))
       )), [
         [
           "requirements",
@@ -6124,7 +6498,7 @@ function WorkflowWizard({
         ],
         ["deliverables", l("\u901A\u7528\u4EA4\u4ED8\u7269")],
         ["acceptance", l("\u901A\u7528\u9A8C\u6536\u8981\u6C42")]
-      ].map(([key, label]) => /* @__PURE__ */ import_react10.default.createElement("label", { key }, l(label), /* @__PURE__ */ import_react10.default.createElement(
+      ].map(([key, label]) => /* @__PURE__ */ import_react11.default.createElement("label", { key }, l(label), /* @__PURE__ */ import_react11.default.createElement(
         "textarea",
         {
           "aria-label": l(label),
@@ -6135,8 +6509,8 @@ function WorkflowWizard({
             general: { ...task.general, [key]: e.target.value }
           })
         }
-      )))), (task || agent) && /* @__PURE__ */ import_react10.default.createElement("button", { className: "gal-delete", disabled: busy, onClick: () => remove(agent ? [agent.id] : selection) }, /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "trash" }), agent ? l("\u5220\u9664\u6210\u5458") : l("\u5220\u9664\u8282\u70B9")))),
-      contextMenu && /* @__PURE__ */ import_react10.default.createElement(
+      )))), (task || agent) && /* @__PURE__ */ import_react11.default.createElement("button", { className: "gal-delete", disabled: busy, onClick: () => remove(agent ? [agent.id] : selection) }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "trash" }), agent ? l("\u5220\u9664\u6210\u5458") : l("\u5220\u9664\u8282\u70B9")))),
+      contextMenu && /* @__PURE__ */ import_react11.default.createElement(
         "div",
         {
           className: "gal-flow-context-menu",
@@ -6145,7 +6519,7 @@ function WorkflowWizard({
           style: { left: contextMenu.x, top: contextMenu.y },
           onPointerDown: (e) => e.stopPropagation()
         },
-        contextMenu.edge ? /* @__PURE__ */ import_react10.default.createElement("button", { onClick: () => {
+        contextMenu.edge ? /* @__PURE__ */ import_react11.default.createElement("button", { onClick: () => {
           const { edgeFrom, edgeTo, edgeKind, edgeGate, edgeOutcome } = contextMenu.edge;
           if (edgeKind === "return" || edgeKind === "reject-end") {
             setLoop(edgeGate, { entryId: "" });
@@ -6162,16 +6536,16 @@ function WorkflowWizard({
             tasks: disconnectWorkflowRoute(value.tasks, edgeFrom, edgeTo, edgeOutcome)
           }));
           setContextMenu(null);
-        } }, /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "trash" }), l("\u5220\u9664\u8FDE\u7EBF")) : contextMenu.ids.length ? /* @__PURE__ */ import_react10.default.createElement(
+        } }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "trash" }), l("\u5220\u9664\u8FDE\u7EBF")) : contextMenu.ids.length ? /* @__PURE__ */ import_react11.default.createElement(
           "button",
           {
             className: "gal-delete",
             onClick: () => remove(contextMenu.ids)
           },
-          /* @__PURE__ */ import_react10.default.createElement(Glyph, { name: "trash" }),
+          /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "trash" }),
           contextMenu.ids.length > 1 ? l("\u5220\u9664 {0} \u4E2A\u8282\u70B9", contextMenu.ids.length) : l("\u5220\u9664\u8282\u70B9"),
-          /* @__PURE__ */ import_react10.default.createElement("span", null, "Del")
-        ) : nodeTypes.map(([kind, label]) => /* @__PURE__ */ import_react10.default.createElement(
+          /* @__PURE__ */ import_react11.default.createElement("span", null, "Del")
+        ) : nodeTypes.map(([kind, label]) => /* @__PURE__ */ import_react11.default.createElement(
           "button",
           {
             key: kind,
@@ -6180,7 +6554,7 @@ function WorkflowWizard({
               setContextMenu(null);
             }
           },
-          /* @__PURE__ */ import_react10.default.createElement(
+          /* @__PURE__ */ import_react11.default.createElement(
             Glyph,
             {
               name: nodeIcon(kind)
@@ -6189,7 +6563,7 @@ function WorkflowWizard({
           kind === "agent" ? l("\u6DFB\u52A0Agent\u6210\u5458") : l("\u6DFB\u52A0{0}\u8282\u70B9", l(label))
         ))
       ),
-      /* @__PURE__ */ import_react10.default.createElement("footer", { className: "gal-flow-footer" }, /* @__PURE__ */ import_react10.default.createElement("span", { "aria-live": "polite" }, linkFrom ? l("\u62D6\u52A8\u8FDE\u7EBF\uFF1A\u677E\u5F00\u5230\u53E6\u4E00\u8282\u70B9\u7684\u5706\u70B9") : l("{0} Agent \xB7 {1} \u6D41\u7A0B\u8282\u70B9 \xB7 {2} \u5FAA\u73AF", agents.length, draft.tasks.length, draft.loops?.length || 0)), linkFrom && /* @__PURE__ */ import_react10.default.createElement("button", { onClick: () => setLinkFrom(null) }, l("\u53D6\u6D88\u8FDE\u7EBF")), /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react11.default.createElement("footer", { className: "gal-flow-footer" }, /* @__PURE__ */ import_react11.default.createElement("span", { "aria-live": "polite" }, linkFrom ? l("\u62D6\u52A8\u8FDE\u7EBF\uFF1A\u677E\u5F00\u5230\u53E6\u4E00\u8282\u70B9\u7684\u5706\u70B9") : l("{0} Agent \xB7 {1} \u6D41\u7A0B\u8282\u70B9 \xB7 {2} \u5FAA\u73AF", agents.length, draft.tasks.length, draft.loops?.length || 0)), linkFrom && /* @__PURE__ */ import_react11.default.createElement("button", { onClick: () => setLinkFrom(null) }, l("\u53D6\u6D88\u8FDE\u7EBF")), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           className: "gal-primary",
@@ -6203,7 +6577,7 @@ function WorkflowWizard({
 }
 
 // src/client/agent-wizard.jsx
-var import_react11 = __toESM(require("react"), 1);
+var import_react12 = __toESM(require("react"), 1);
 
 // ../../workspace/dsh-plugin-gallery/node_modules/yaml/browser/dist/nodes/identity.js
 var ALIAS = Symbol.for("yaml.alias");
@@ -6530,7 +6904,7 @@ var Directives = class _Directives {
     return tag[0] === "!" ? tag : `!<${tag}>`;
   }
   toString(doc) {
-    const lines = this.yaml.explicit ? [`%YAML ${this.yaml.version || "1.2"}`] : [];
+    const lines2 = this.yaml.explicit ? [`%YAML ${this.yaml.version || "1.2"}`] : [];
     const tagEntries = Object.entries(this.tags);
     let tagNames;
     if (doc && tagEntries.length > 0 && isNode(doc.contents)) {
@@ -6546,9 +6920,9 @@ var Directives = class _Directives {
       if (handle === "!!" && prefix === "tag:yaml.org,2002:")
         continue;
       if (!doc || tagNames.some((tn) => tn.startsWith(prefix)))
-        lines.push(`%TAG ${handle} ${prefix}`);
+        lines2.push(`%TAG ${handle} ${prefix}`);
     }
-    return lines.join("\n");
+    return lines2.join("\n");
   }
 };
 Directives.defaultYaml = { explicit: false, version: "1.2" };
@@ -7833,22 +8207,22 @@ function stringifyBlockCollection({ comment, items }, ctx, { blockItemPrefix, fl
   const { indent, options: { commentString } } = ctx;
   const itemCtx = Object.assign({}, ctx, { indent: itemIndent, type: null });
   let chompKeep = false;
-  const lines = [];
+  const lines2 = [];
   for (let i = 0; i < items.length; ++i) {
     const item = items[i];
     let comment2 = null;
     if (isNode(item)) {
       if (!chompKeep && item.spaceBefore)
-        lines.push("");
-      addCommentBefore(ctx, lines, item.commentBefore, chompKeep);
+        lines2.push("");
+      addCommentBefore(ctx, lines2, item.commentBefore, chompKeep);
       if (item.comment)
         comment2 = item.comment;
     } else if (isPair(item)) {
       const ik = isNode(item.key) ? item.key : null;
       if (ik) {
         if (!chompKeep && ik.spaceBefore)
-          lines.push("");
-        addCommentBefore(ctx, lines, ik.commentBefore, chompKeep);
+          lines2.push("");
+        addCommentBefore(ctx, lines2, ik.commentBefore, chompKeep);
       }
     }
     chompKeep = false;
@@ -7857,15 +8231,15 @@ function stringifyBlockCollection({ comment, items }, ctx, { blockItemPrefix, fl
       str2 += lineComment(str2, itemIndent, commentString(comment2));
     if (chompKeep && comment2)
       chompKeep = false;
-    lines.push(blockItemPrefix + str2);
+    lines2.push(blockItemPrefix + str2);
   }
   let str;
-  if (lines.length === 0) {
+  if (lines2.length === 0) {
     str = flowChars.start + flowChars.end;
   } else {
-    str = lines[0];
-    for (let i = 1; i < lines.length; ++i) {
-      const line = lines[i];
+    str = lines2[0];
+    for (let i = 1; i < lines2.length; ++i) {
+      const line = lines2[i];
       str += line ? `
 ${indent}${line}` : "\n";
     }
@@ -7888,22 +8262,22 @@ function stringifyFlowCollection({ items }, ctx, { flowChars, itemIndent }) {
   });
   let reqNewline = false;
   let linesAtValue = 0;
-  const lines = [];
+  const lines2 = [];
   for (let i = 0; i < items.length; ++i) {
     const item = items[i];
     let comment = null;
     if (isNode(item)) {
       if (item.spaceBefore)
-        lines.push("");
-      addCommentBefore(ctx, lines, item.commentBefore, false);
+        lines2.push("");
+      addCommentBefore(ctx, lines2, item.commentBefore, false);
       if (item.comment)
         comment = item.comment;
     } else if (isPair(item)) {
       const ik = isNode(item.key) ? item.key : null;
       if (ik) {
         if (ik.spaceBefore)
-          lines.push("");
-        addCommentBefore(ctx, lines, ik.commentBefore, false);
+          lines2.push("");
+        addCommentBefore(ctx, lines2, ik.commentBefore, false);
         if (ik.comment)
           reqNewline = true;
       }
@@ -7920,12 +8294,12 @@ function stringifyFlowCollection({ items }, ctx, { flowChars, itemIndent }) {
     if (comment)
       reqNewline = true;
     let str = stringify(item, itemCtx, () => comment = null);
-    reqNewline || (reqNewline = lines.length > linesAtValue || str.includes("\n"));
+    reqNewline || (reqNewline = lines2.length > linesAtValue || str.includes("\n"));
     if (i < items.length - 1) {
       str += ",";
     } else if (ctx.options.trailingComma) {
       if (ctx.options.lineWidth > 0) {
-        reqNewline || (reqNewline = lines.reduce((sum, line) => sum + line.length + 2, 2) + (str.length + 2) > ctx.options.lineWidth);
+        reqNewline || (reqNewline = lines2.reduce((sum, line) => sum + line.length + 2, 2) + (str.length + 2) > ctx.options.lineWidth);
       }
       if (reqNewline) {
         str += ",";
@@ -7933,35 +8307,35 @@ function stringifyFlowCollection({ items }, ctx, { flowChars, itemIndent }) {
     }
     if (comment)
       str += lineComment(str, itemIndent, commentString(comment));
-    lines.push(str);
-    linesAtValue = lines.length;
+    lines2.push(str);
+    linesAtValue = lines2.length;
   }
   const { start, end } = flowChars;
-  if (lines.length === 0) {
+  if (lines2.length === 0) {
     return start + end;
   } else {
     if (!reqNewline) {
-      const len = lines.reduce((sum, line) => sum + line.length + 2, 2);
+      const len = lines2.reduce((sum, line) => sum + line.length + 2, 2);
       reqNewline = ctx.options.lineWidth > 0 && len > ctx.options.lineWidth;
     }
     if (reqNewline) {
       let str = start;
-      for (const line of lines)
+      for (const line of lines2)
         str += line ? `
 ${indentStep}${indent}${line}` : "\n";
       return `${str}
 ${indent}${end}`;
     } else {
-      return `${start}${fcPadding}${lines.join(" ")}${fcPadding}${end}`;
+      return `${start}${fcPadding}${lines2.join(" ")}${fcPadding}${end}`;
     }
   }
 }
-function addCommentBefore({ indent, options: { commentString } }, lines, comment, chompKeep) {
+function addCommentBefore({ indent, options: { commentString } }, lines2, comment, chompKeep) {
   if (comment && chompKeep)
     comment = comment.replace(/^\n+/, "");
   if (comment) {
     const ic = indentComment(commentString(comment), indent);
-    lines.push(ic.trimStart());
+    lines2.push(ic.trimStart());
   }
 }
 
@@ -8477,11 +8851,11 @@ var binary = {
     if (type !== Scalar.QUOTE_DOUBLE) {
       const lineWidth = Math.max(ctx.options.lineWidth - ctx.indent.length, ctx.options.minContentWidth);
       const n = Math.ceil(str.length / lineWidth);
-      const lines = new Array(n);
+      const lines2 = new Array(n);
       for (let i = 0, o = 0; i < n; ++i, o += lineWidth) {
-        lines[i] = str.substr(o, lineWidth);
+        lines2[i] = str.substr(o, lineWidth);
       }
-      str = lines.join(type === Scalar.BLOCK_LITERAL ? "\n" : " ");
+      str = lines2.join(type === Scalar.BLOCK_LITERAL ? "\n" : " ");
     }
     return stringifyString({ comment, type, value: str }, ctx, onComment, onChompKeep);
   }
@@ -9028,35 +9402,35 @@ var Schema = class _Schema {
 
 // ../../workspace/dsh-plugin-gallery/node_modules/yaml/browser/dist/stringify/stringifyDocument.js
 function stringifyDocument(doc, options) {
-  const lines = [];
+  const lines2 = [];
   let hasDirectives = options.directives === true;
   if (options.directives !== false && doc.directives) {
     const dir = doc.directives.toString(doc);
     if (dir) {
-      lines.push(dir);
+      lines2.push(dir);
       hasDirectives = true;
     } else if (doc.directives.docStart)
       hasDirectives = true;
   }
   if (hasDirectives)
-    lines.push("---");
+    lines2.push("---");
   const ctx = createStringifyContext(doc, options);
   const { commentString } = ctx.options;
   if (doc.commentBefore) {
-    if (lines.length !== 1)
-      lines.unshift("");
+    if (lines2.length !== 1)
+      lines2.unshift("");
     const cs = commentString(doc.commentBefore);
-    lines.unshift(indentComment(cs, ""));
+    lines2.unshift(indentComment(cs, ""));
   }
   let chompKeep = false;
   let contentComment = null;
   if (doc.contents) {
     if (isNode(doc.contents)) {
       if (doc.contents.spaceBefore && hasDirectives)
-        lines.push("");
+        lines2.push("");
       if (doc.contents.commentBefore) {
         const cs = commentString(doc.contents.commentBefore);
-        lines.push(indentComment(cs, ""));
+        lines2.push(indentComment(cs, ""));
       }
       ctx.forceBlockIndent = !!doc.comment;
       contentComment = doc.contents.comment;
@@ -9065,36 +9439,36 @@ function stringifyDocument(doc, options) {
     let body = stringify(doc.contents, ctx, () => contentComment = null, onChompKeep);
     if (contentComment)
       body += lineComment(body, "", commentString(contentComment));
-    if ((body[0] === "|" || body[0] === ">") && lines[lines.length - 1] === "---") {
-      lines[lines.length - 1] = `--- ${body}`;
+    if ((body[0] === "|" || body[0] === ">") && lines2[lines2.length - 1] === "---") {
+      lines2[lines2.length - 1] = `--- ${body}`;
     } else
-      lines.push(body);
+      lines2.push(body);
   } else {
-    lines.push(stringify(doc.contents, ctx));
+    lines2.push(stringify(doc.contents, ctx));
   }
   if (doc.directives?.docEnd) {
     if (doc.comment) {
       const cs = commentString(doc.comment);
       if (cs.includes("\n")) {
-        lines.push("...");
-        lines.push(indentComment(cs, ""));
+        lines2.push("...");
+        lines2.push(indentComment(cs, ""));
       } else {
-        lines.push(`... ${cs}`);
+        lines2.push(`... ${cs}`);
       }
     } else {
-      lines.push("...");
+      lines2.push("...");
     }
   } else {
     let dc = doc.comment;
     if (dc && chompKeep)
       dc = dc.replace(/^\n+/, "");
     if (dc) {
-      if ((!chompKeep || contentComment) && lines[lines.length - 1] !== "")
-        lines.push("");
-      lines.push(indentComment(commentString(dc), ""));
+      if ((!chompKeep || contentComment) && lines2[lines2.length - 1] !== "")
+        lines2.push("");
+      lines2.push(indentComment(commentString(dc), ""));
     }
   }
-  return lines.join("\n") + "\n";
+  return lines2.join("\n") + "\n";
 }
 
 // ../../workspace/dsh-plugin-gallery/node_modules/yaml/browser/dist/doc/Document.js
@@ -10043,17 +10417,17 @@ function resolveBlockScalar(ctx, scalar, onError) {
   if (!header)
     return { value: "", type: null, comment: "", range: [start, start, start] };
   const type = header.mode === ">" ? Scalar.BLOCK_FOLDED : Scalar.BLOCK_LITERAL;
-  const lines = scalar.source ? splitLines(scalar.source) : [];
-  let chompStart = lines.length;
-  for (let i = lines.length - 1; i >= 0; --i) {
-    const content = lines[i][1];
+  const lines2 = scalar.source ? splitLines(scalar.source) : [];
+  let chompStart = lines2.length;
+  for (let i = lines2.length - 1; i >= 0; --i) {
+    const content = lines2[i][1];
     if (content === "" || content === "\r")
       chompStart = i;
     else
       break;
   }
   if (chompStart === 0) {
-    const value2 = header.chomp === "+" && lines.length > 0 ? "\n".repeat(Math.max(1, lines.length - 1)) : "";
+    const value2 = header.chomp === "+" && lines2.length > 0 ? "\n".repeat(Math.max(1, lines2.length - 1)) : "";
     let end2 = start + header.length;
     if (scalar.source)
       end2 += scalar.source.length;
@@ -10063,7 +10437,7 @@ function resolveBlockScalar(ctx, scalar, onError) {
   let offset = scalar.offset + header.length;
   let contentStart = 0;
   for (let i = 0; i < chompStart; ++i) {
-    const [indent, content] = lines[i];
+    const [indent, content] = lines2[i];
     if (content === "" || content === "\r") {
       if (header.indent === 0 && indent.length > trimIndent)
         trimIndent = indent.length;
@@ -10083,17 +10457,17 @@ function resolveBlockScalar(ctx, scalar, onError) {
     }
     offset += indent.length + content.length + 1;
   }
-  for (let i = lines.length - 1; i >= chompStart; --i) {
-    if (lines[i][0].length > trimIndent)
+  for (let i = lines2.length - 1; i >= chompStart; --i) {
+    if (lines2[i][0].length > trimIndent)
       chompStart = i + 1;
   }
   let value = "";
   let sep = "";
   let prevMoreIndented = false;
   for (let i = 0; i < contentStart; ++i)
-    value += lines[i][0].slice(trimIndent) + "\n";
+    value += lines2[i][0].slice(trimIndent) + "\n";
   for (let i = contentStart; i < chompStart; ++i) {
-    let [indent, content] = lines[i];
+    let [indent, content] = lines2[i];
     offset += indent.length + content.length + 1;
     const crlf = content[content.length - 1] === "\r";
     if (crlf)
@@ -10130,8 +10504,8 @@ function resolveBlockScalar(ctx, scalar, onError) {
     case "-":
       break;
     case "+":
-      for (let i = chompStart; i < lines.length; ++i)
-        value += "\n" + lines[i][0].slice(trimIndent);
+      for (let i = chompStart; i < lines2.length; ++i)
+        value += "\n" + lines2[i][0].slice(trimIndent);
       if (value[value.length - 1] !== "\n")
         value += "\n";
       break;
@@ -10206,10 +10580,10 @@ function splitLines(source) {
   const first = split[0];
   const m = first.match(/^( *)/);
   const line0 = m?.[1] ? [m[1], first.slice(m[1].length)] : ["", first];
-  const lines = [line0];
+  const lines2 = [line0];
   for (let i = 1; i < split.length; i += 2)
-    lines.push([split[i], split[i + 1]]);
-  return lines;
+    lines2.push([split[i], split[i + 1]]);
+  return lines2;
 }
 
 // ../../workspace/dsh-plugin-gallery/node_modules/yaml/browser/dist/compose/resolve-flow-scalar.js
@@ -12575,21 +12949,21 @@ var steps2 = ["\u57FA\u672C\u4FE1\u606F", "\u884C\u4E3A\u6307\u5F15\u4E0E\u9644\
 function AgentWizard({ resource, importedResource, onClose, onSave }) {
   const l = useGalleryText();
   const draft = resource || importedResource;
-  const [cover, setCover] = (0, import_react11.useState)(draft?.metadata?.cover ?? "");
-  const [initial2] = (0, import_react11.useState)(() => readAgent(draft));
-  const [step, setStep] = (0, import_react11.useState)(0), [slug, setSlug] = (0, import_react11.useState)(() => initial2.slug || createResourceIdentifier("agent")), [name, setName] = (0, import_react11.useState)(draft?.name || ""), [description, setDescription] = (0, import_react11.useState)(initial2.description), [instructions, setInstructions] = (0, import_react11.useState)(
+  const [cover, setCover] = (0, import_react12.useState)(draft?.metadata?.cover ?? "");
+  const [initial2] = (0, import_react12.useState)(() => readAgent(draft));
+  const [step, setStep] = (0, import_react12.useState)(0), [slug, setSlug] = (0, import_react12.useState)(() => initial2.slug || createResourceIdentifier("agent")), [name, setName] = (0, import_react12.useState)(draft?.name || ""), [description, setDescription] = (0, import_react12.useState)(initial2.description), [instructions, setInstructions] = (0, import_react12.useState)(
     () => [
       initial2.goal && "## \u4EFB\u52A1\u76EE\u6807\n" + initial2.goal,
       initial2.boundaries && "## \u5904\u7406\u8FB9\u754C\n" + initial2.boundaries,
       initial2.instructions
     ].filter(Boolean).join("\n\n")
-  ), [tags, setTags] = (0, import_react11.useState)((draft?.tags || []).join(", ")), [files, setFiles] = (0, import_react11.useState)(
+  ), [tags, setTags] = (0, import_react12.useState)((draft?.tags || []).join(", ")), [files, setFiles] = (0, import_react12.useState)(
     (draft?.files || []).filter(
       (f) => !["AGENT.md", "config.json"].includes(f.path)
     )
-  ), [selected, setSelected] = (0, import_react11.useState)(-1), [error, setError] = (0, import_react11.useState)(""), [busy, setBusy] = (0, import_react11.useState)(false), [preview, setPreview] = (0, import_react11.useState)(false);
-  const heading = (0, import_react11.useRef)(null);
-  (0, import_react11.useEffect)(() => {
+  ), [selected, setSelected] = (0, import_react12.useState)(-1), [error, setError] = (0, import_react12.useState)(""), [busy, setBusy] = (0, import_react12.useState)(false), [preview, setPreview] = (0, import_react12.useState)(false);
+  const heading = (0, import_react12.useRef)(null);
+  (0, import_react12.useEffect)(() => {
     heading.current?.focus();
   }, [step]);
   const parsedTags = [
@@ -12700,7 +13074,7 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
     }
   }
   const current = files[selected];
-  return /* @__PURE__ */ import_react11.default.createElement(Modal, { onClose: () => !busy && requestClose() }, /* @__PURE__ */ import_react11.default.createElement(
+  return /* @__PURE__ */ import_react12.default.createElement(Modal, { onClose: () => !busy && requestClose() }, /* @__PURE__ */ import_react12.default.createElement(
     "section",
     {
       className: "gal-dialog gal-skill-wizard gal-agent-wizard",
@@ -12709,8 +13083,8 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
       "aria-label": resource ? l("\u7F16\u8F91 Agent") : l("\u65B0\u5EFA Agent"),
       tabIndex: -1
     },
-    /* @__PURE__ */ import_react11.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react11.default.createElement("h2", null, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "agent" }), " ", resource ? l("\u7F16\u8F91 Agent") : l("\u65B0\u5EFA Agent")), /* @__PURE__ */ import_react11.default.createElement("button", { "aria-label": l("\u5173\u95ED\u7F16\u8F91"), disabled: busy, onClick: requestClose }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "close" }))),
-    /* @__PURE__ */ import_react11.default.createElement("nav", { className: "gal-skill-steps gal-three-steps", "aria-label": l("\u521B\u5EFA\u8FDB\u5EA6") }, steps2.map((title, i) => /* @__PURE__ */ import_react11.default.createElement(
+    /* @__PURE__ */ import_react12.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react12.default.createElement("h2", null, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "agent" }), " ", resource ? l("\u7F16\u8F91 Agent") : l("\u65B0\u5EFA Agent")), /* @__PURE__ */ import_react12.default.createElement("button", { "aria-label": l("\u5173\u95ED\u7F16\u8F91"), disabled: busy, onClick: requestClose }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "close" }))),
+    /* @__PURE__ */ import_react12.default.createElement("nav", { className: "gal-skill-steps gal-three-steps", "aria-label": l("\u521B\u5EFA\u8FDB\u5EA6") }, steps2.map((title, i) => /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         key: title,
@@ -12718,17 +13092,17 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
         disabled: busy || i > 0 && !identityOK || i > 1 && !dutiesOK,
         onClick: () => setStep(i)
       },
-      /* @__PURE__ */ import_react11.default.createElement("span", null, i < step ? "\u2713" : i + 1),
+      /* @__PURE__ */ import_react12.default.createElement("span", null, i < step ? "\u2713" : i + 1),
       l(title)
     ))),
-    /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-dialog-body gal-skill-layout" }, /* @__PURE__ */ import_react11.default.createElement("main", null, /* @__PURE__ */ import_react11.default.createElement("h3", { ref: heading, tabIndex: -1 }, l(steps2[step])), step === 0 && /* @__PURE__ */ import_react11.default.createElement(ResourceBasics, { name, onName: setName, description, onDescription: setDescription, identifier: slug, onIdentifier: setSlug, busy }), step === 1 && /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5199\u6E05\u804C\u8D23\u3001\u5904\u7406\u8FB9\u754C\u3001\u4F55\u65F6\u56DE\u62A5\u548C\u4EA4\u4ED8\u683C\u5F0F\u3002")), /* @__PURE__ */ import_react11.default.createElement(
+    /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-dialog-body gal-skill-layout" }, /* @__PURE__ */ import_react12.default.createElement("main", null, /* @__PURE__ */ import_react12.default.createElement("h3", { ref: heading, tabIndex: -1 }, l(steps2[step])), step === 0 && /* @__PURE__ */ import_react12.default.createElement(ResourceBasics, { name, onName: setName, description, onDescription: setDescription, identifier: slug, onIdentifier: setSlug, busy }), step === 1 && /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react12.default.createElement("p", null, l("\u5199\u6E05\u804C\u8D23\u3001\u5904\u7406\u8FB9\u754C\u3001\u4F55\u65F6\u56DE\u62A5\u548C\u4EA4\u4ED8\u683C\u5F0F\u3002")), /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         "aria-pressed": preview,
         onClick: () => setPreview(!preview)
       },
       preview ? l("\u7EE7\u7EED\u7F16\u8F91") : l("\u9884\u89C8\u6307\u5F15")
-    ), preview ? /* @__PURE__ */ import_react11.default.createElement("pre", { className: "gal-skill-preview" }, document2) : /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u884C\u4E3A\u6307\u5F15"), /* @__PURE__ */ import_react11.default.createElement(
+    ), preview ? /* @__PURE__ */ import_react12.default.createElement("pre", { className: "gal-skill-preview" }, document2) : /* @__PURE__ */ import_react12.default.createElement("label", null, l("\u884C\u4E3A\u6307\u5F15"), /* @__PURE__ */ import_react12.default.createElement(
       "textarea",
       {
         "aria-label": l("\u884C\u4E3A\u6307\u5F15"),
@@ -12737,10 +13111,10 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
         value: instructions,
         onChange: (e) => setInstructions(e.target.value)
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("details", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react11.default.createElement("summary", null, l("\u9644\u5C5E\u6587\u4EF6\u4E0E\u9009\u9879 \xB7 "), files.length, l(" \u4E2A\u9644\u4EF6")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-skill-folders" }, [
+    )), /* @__PURE__ */ import_react12.default.createElement("details", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react12.default.createElement("summary", null, l("\u9644\u5C5E\u6587\u4EF6\u4E0E\u9009\u9879 \xB7 "), files.length, l(" \u4E2A\u9644\u4EF6")), /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-skill-folders" }, [
       ["references", l("\u53C2\u8003\u8D44\u6599")],
       ["assets", l("\u7D20\u6750\u6A21\u677F")]
-    ].map(([folder, title]) => /* @__PURE__ */ import_react11.default.createElement(
+    ].map(([folder, title]) => /* @__PURE__ */ import_react12.default.createElement(
       "section",
       {
         className: "gal-skill-folder",
@@ -12751,10 +13125,10 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
           upload(folder, e.dataTransfer.files);
         }
       },
-      /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "folder", size: 28 }),
-      /* @__PURE__ */ import_react11.default.createElement("h3", null, l(title)),
-      /* @__PURE__ */ import_react11.default.createElement("code", null, folder, "/"),
-      /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-upload" }, l("\u4E0A\u4F20\u6587\u4EF6"), /* @__PURE__ */ import_react11.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "folder", size: 28 }),
+      /* @__PURE__ */ import_react12.default.createElement("h3", null, l(title)),
+      /* @__PURE__ */ import_react12.default.createElement("code", null, folder, "/"),
+      /* @__PURE__ */ import_react12.default.createElement("label", { className: "gal-upload" }, l("\u4E0A\u4F20\u6587\u4EF6"), /* @__PURE__ */ import_react12.default.createElement(
         "input",
         {
           "aria-label": l("\u4E0A\u4F20{0}", l(title)),
@@ -12767,7 +13141,7 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
           }
         }
       )),
-      /* @__PURE__ */ import_react11.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(
         "button",
         {
           disabled: busy || files.length >= 98,
@@ -12785,16 +13159,16 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
         },
         l("\u65B0\u5EFA\u6587\u672C")
       ),
-      /* @__PURE__ */ import_react11.default.createElement("span", null, files.filter((f) => f.path.startsWith(folder + "/")).length, " ", l("\u4E2A\u6587\u4EF6"))
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-skill-attachments" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-skill-filelist" }, files.map((f, i) => /* @__PURE__ */ import_react11.default.createElement("div", { key: i }, /* @__PURE__ */ import_react11.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement("span", null, files.filter((f) => f.path.startsWith(folder + "/")).length, " ", l("\u4E2A\u6587\u4EF6"))
+    ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-skill-attachments" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-skill-filelist" }, files.map((f, i) => /* @__PURE__ */ import_react12.default.createElement("div", { key: i }, /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         onClick: () => setSelected(i),
         "aria-pressed": selected === i
       },
-      /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "file" }),
+      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "file" }),
       f.path
-    ), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         "aria-label": l("\u5220\u9664 {0}", f.path),
@@ -12803,8 +13177,8 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
           setSelected(-1);
         }
       },
-      /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "close" })
-    )))), current && /* @__PURE__ */ import_react11.default.createElement("fieldset", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u6587\u4EF6\u8DEF\u5F84"), /* @__PURE__ */ import_react11.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "close" })
+    )))), current && /* @__PURE__ */ import_react12.default.createElement("fieldset", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react12.default.createElement("label", null, l("\u6587\u4EF6\u8DEF\u5F84"), /* @__PURE__ */ import_react12.default.createElement(
       "input",
       {
         "aria-label": l("\u6587\u4EF6\u8DEF\u5F84"),
@@ -12815,7 +13189,7 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
           )
         )
       }
-    )), current.encoding === "utf8" ? /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u6587\u4EF6\u5185\u5BB9"), /* @__PURE__ */ import_react11.default.createElement(
+    )), current.encoding === "utf8" ? /* @__PURE__ */ import_react12.default.createElement("label", null, l("\u6587\u4EF6\u5185\u5BB9"), /* @__PURE__ */ import_react12.default.createElement(
       "textarea",
       {
         "aria-label": l("\u6587\u4EF6\u5185\u5BB9"),
@@ -12827,7 +13201,7 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
           )
         )
       }
-    )) : /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u968F\u8D44\u6E90\u4FDD\u5B58\u3002")))))), step === 2 && /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-skill-summary" }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "agent", size: 36 }), /* @__PURE__ */ import_react11.default.createElement("h2", null, name), /* @__PURE__ */ import_react11.default.createElement("p", null, description), /* @__PURE__ */ import_react11.default.createElement("span", null, files.length + 1 + (hasConfig ? 1 : 0), l(" \u4E2A\u6587\u4EF6 \xB7 \u6574\u4F53\u4FDD\u5B58"))), /* @__PURE__ */ import_react11.default.createElement(
+    )) : /* @__PURE__ */ import_react12.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u968F\u8D44\u6E90\u4FDD\u5B58\u3002")))))), step === 2 && /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-skill-summary" }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "agent", size: 36 }), /* @__PURE__ */ import_react12.default.createElement("h2", null, name), /* @__PURE__ */ import_react12.default.createElement("p", null, description), /* @__PURE__ */ import_react12.default.createElement("span", null, files.length + 1 + (hasConfig ? 1 : 0), l(" \u4E2A\u6587\u4EF6 \xB7 \u6574\u4F53\u4FDD\u5B58"))), /* @__PURE__ */ import_react12.default.createElement(
       ResourceCoverPicker,
       {
         resource: {
@@ -12839,7 +13213,7 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
         },
         onChange: setCover
       }
-    ), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u6807\u7B7E\uFF08\u9009\u586B\uFF09"), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react12.default.createElement("label", null, l("\u6807\u7B7E\uFF08\u9009\u586B\uFF09"), /* @__PURE__ */ import_react12.default.createElement(
       "input",
       {
         "aria-label": l("\u6807\u7B7E"),
@@ -12847,15 +13221,15 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
         onChange: (e) => setTags(e.target.value),
         placeholder: l("\u4F8B\u5982\uFF1A\u7814\u7A76\uFF0C\u5206\u6790")
       }
-    )), issues.length ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-error", role: "alert" }, issues.map((x) => /* @__PURE__ */ import_react11.default.createElement("p", { key: x }, l(x)))) : /* @__PURE__ */ import_react11.default.createElement("p", { className: "gal-skill-ok" }, l("\u2713 \u683C\u5F0F\u68C0\u67E5\u901A\u8FC7\uFF0C\u53EF\u4EE5\u4FDD\u5B58")), /* @__PURE__ */ import_react11.default.createElement("details", null, /* @__PURE__ */ import_react11.default.createElement("summary", null, l("\u67E5\u770B AGENT.md")), /* @__PURE__ */ import_react11.default.createElement("pre", { className: "gal-skill-preview" }, document2)), hasConfig && /* @__PURE__ */ import_react11.default.createElement("details", null, /* @__PURE__ */ import_react11.default.createElement("summary", null, l("\u67E5\u770B config.json")), /* @__PURE__ */ import_react11.default.createElement("pre", { className: "gal-skill-preview" }, JSON.stringify(config, null, 2)))), error && /* @__PURE__ */ import_react11.default.createElement("p", { role: "alert", className: "gal-error" }, l(error))), /* @__PURE__ */ import_react11.default.createElement("details", { open: true, className: "gal-skill-tree" }, /* @__PURE__ */ import_react11.default.createElement("summary", null, l("\u6587\u4EF6\u7ED3\u6784")), /* @__PURE__ */ import_react11.default.createElement("strong", null, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "folder" }), " ", slug || "my-agent", "/"), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "file" }), " AGENT.md"), hasConfig && /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "file" }), " config.json"), files.map((f, i) => /* @__PURE__ */ import_react11.default.createElement("div", { key: i }, /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "file" }), " ", f.path)))),
-    /* @__PURE__ */ import_react11.default.createElement("footer", { className: "gal-skill-footer" }, /* @__PURE__ */ import_react11.default.createElement(
+    )), issues.length ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-error", role: "alert" }, issues.map((x) => /* @__PURE__ */ import_react12.default.createElement("p", { key: x }, l(x)))) : /* @__PURE__ */ import_react12.default.createElement("p", { className: "gal-skill-ok" }, l("\u2713 \u683C\u5F0F\u68C0\u67E5\u901A\u8FC7\uFF0C\u53EF\u4EE5\u4FDD\u5B58")), /* @__PURE__ */ import_react12.default.createElement("details", null, /* @__PURE__ */ import_react12.default.createElement("summary", null, l("\u67E5\u770B AGENT.md")), /* @__PURE__ */ import_react12.default.createElement("pre", { className: "gal-skill-preview" }, document2)), hasConfig && /* @__PURE__ */ import_react12.default.createElement("details", null, /* @__PURE__ */ import_react12.default.createElement("summary", null, l("\u67E5\u770B config.json")), /* @__PURE__ */ import_react12.default.createElement("pre", { className: "gal-skill-preview" }, JSON.stringify(config, null, 2)))), error && /* @__PURE__ */ import_react12.default.createElement("p", { role: "alert", className: "gal-error" }, l(error))), /* @__PURE__ */ import_react12.default.createElement("details", { open: true, className: "gal-skill-tree" }, /* @__PURE__ */ import_react12.default.createElement("summary", null, l("\u6587\u4EF6\u7ED3\u6784")), /* @__PURE__ */ import_react12.default.createElement("strong", null, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "folder" }), " ", slug || "my-agent", "/"), /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "file" }), " AGENT.md"), hasConfig && /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "file" }), " config.json"), files.map((f, i) => /* @__PURE__ */ import_react12.default.createElement("div", { key: i }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "file" }), " ", f.path)))),
+    /* @__PURE__ */ import_react12.default.createElement("footer", { className: "gal-skill-footer" }, /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         disabled: busy,
         onClick: step ? () => setStep(step - 1) : requestClose
       },
       step ? l("\u4E0A\u4E00\u6B65") : l("\u53D6\u6D88")
-    ), step < 2 ? /* @__PURE__ */ import_react11.default.createElement(
+    ), step < 2 ? /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -12863,8 +13237,8 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
         onClick: () => setStep(step + 1)
       },
       l("\u4E0B\u4E00\u6B65"),
-      /* @__PURE__ */ import_react11.default.createElement(Glyph, { name: "arrow" })
-    ) : /* @__PURE__ */ import_react11.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "arrow" })
+    ) : /* @__PURE__ */ import_react12.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -12877,7 +13251,7 @@ function AgentWizard({ resource, importedResource, onClose, onSave }) {
 }
 
 // src/client/resource-start.jsx
-var import_react12 = __toESM(require("react"), 1);
+var import_react13 = __toESM(require("react"), 1);
 
 // src/client/skill-format.mjs
 var SKILL_TEMPLATE = `# \u6267\u884C\u6307\u5F15
@@ -13278,9 +13652,9 @@ function ResourceStart({
   const l = useGalleryText();
   const workflow = type === "workflow";
   const label = { skill: "Skill", agent: "Agent", workflow: "Workflow" }[type];
-  const [mode, setMode] = (0, import_react12.useState)("choose"), [source, setSource] = (0, import_react12.useState)("browser"), [busy, setBusy] = (0, import_react12.useState)(false), [error, setError] = (0, import_react12.useState)(""), [result, setResult] = (0, import_react12.useState)(null);
-  const [directory, setDirectory] = (0, import_react12.useState)(null);
-  const [selectedEntry, setSelectedEntry] = (0, import_react12.useState)(null);
+  const [mode, setMode] = (0, import_react13.useState)("choose"), [source, setSource] = (0, import_react13.useState)("browser"), [busy, setBusy] = (0, import_react13.useState)(false), [error, setError] = (0, import_react13.useState)(""), [result, setResult] = (0, import_react13.useState)(null);
+  const [directory, setDirectory] = (0, import_react13.useState)(null);
+  const [selectedEntry, setSelectedEntry] = (0, import_react13.useState)(null);
   const clear = () => {
     setResult(null);
     setError("");
@@ -13312,7 +13686,7 @@ function ResourceStart({
       importResourceFiles(type, await readBrowserResourceFiles(files, type))
     )
   );
-  return /* @__PURE__ */ import_react12.default.createElement(Modal, { onClose: () => !busy && onClose() }, /* @__PURE__ */ import_react12.default.createElement(
+  return /* @__PURE__ */ import_react13.default.createElement(Modal, { onClose: () => !busy && onClose() }, /* @__PURE__ */ import_react13.default.createElement(
     "section",
     {
       className: "gal-dialog gal-import-dialog",
@@ -13321,11 +13695,11 @@ function ResourceStart({
       "aria-label": l("\u521B\u5EFA {0}", label),
       tabIndex: -1
     },
-    /* @__PURE__ */ import_react12.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement("h2", null, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: type }), mode === "choose" ? l("\u521B\u5EFA {0}", label) : l("\u5BFC\u5165\u5DF2\u6709 {0}", label)), /* @__PURE__ */ import_react12.default.createElement("p", null, l("\u5BFC\u5165\u540E\u53EF\u68C0\u67E5\u548C\u7F16\u8F91\uFF0C\u786E\u8BA4\u4FDD\u5B58\u540E\u624D\u52A0\u5165\u8D44\u6E90\u5E93\u3002"))), /* @__PURE__ */ import_react12.default.createElement("button", { "aria-label": l("\u5173\u95ED\u521B\u5EFA"), disabled: busy, onClick: onClose }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "close" }))),
-    /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-dialog-body" }, mode === "choose" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-create-options" }, /* @__PURE__ */ import_react12.default.createElement("button", { disabled: busy, onClick: onBlank }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "plus", size: 32 }), /* @__PURE__ */ import_react12.default.createElement("strong", null, l("\u4ECE\u96F6\u521B\u5EFA")), /* @__PURE__ */ import_react12.default.createElement("span", null, l(workflow ? "\u5728\u7A7A\u767D\u753B\u5E03\u4E0A\u6DFB\u52A0\u5E76\u8FDE\u63A5\u8282\u70B9\u3002" : "\u586B\u5199\u57FA\u672C\u4FE1\u606F\uFF0C\u7F16\u5199\u6307\u5F15\u5E76\u6DFB\u52A0\u9644\u4EF6\u3002"))), /* @__PURE__ */ import_react12.default.createElement("button", { disabled: busy, onClick: () => setMode("import") }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "folder", size: 32 }), /* @__PURE__ */ import_react12.default.createElement("strong", null, l("\u5BFC\u5165\u5DF2\u6709")), /* @__PURE__ */ import_react12.default.createElement("span", null, l("\u4ECE\u672C\u673A\u6587\u4EF6\u6216\u670D\u52A1\u5668\u76EE\u5F55\u8BFB\u53D6\u3002")))) : /* @__PURE__ */ import_react12.default.createElement(import_react12.default.Fragment, null, /* @__PURE__ */ import_react12.default.createElement("nav", { className: "gal-import-tabs", "aria-label": l("\u5BFC\u5165\u6765\u6E90") }, [
+    /* @__PURE__ */ import_react13.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react13.default.createElement("div", null, /* @__PURE__ */ import_react13.default.createElement("h2", null, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: type }), mode === "choose" ? l("\u521B\u5EFA {0}", label) : l("\u5BFC\u5165\u5DF2\u6709 {0}", label)), /* @__PURE__ */ import_react13.default.createElement("p", null, l("\u5BFC\u5165\u540E\u53EF\u68C0\u67E5\u548C\u7F16\u8F91\uFF0C\u786E\u8BA4\u4FDD\u5B58\u540E\u624D\u52A0\u5165\u8D44\u6E90\u5E93\u3002"))), /* @__PURE__ */ import_react13.default.createElement("button", { "aria-label": l("\u5173\u95ED\u521B\u5EFA"), disabled: busy, onClick: onClose }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "close" }))),
+    /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-dialog-body" }, mode === "choose" ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-create-options" }, /* @__PURE__ */ import_react13.default.createElement("button", { disabled: busy, onClick: onBlank }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "plus", size: 32 }), /* @__PURE__ */ import_react13.default.createElement("strong", null, l("\u4ECE\u96F6\u521B\u5EFA")), /* @__PURE__ */ import_react13.default.createElement("span", null, l(workflow ? "\u5728\u7A7A\u767D\u753B\u5E03\u4E0A\u6DFB\u52A0\u5E76\u8FDE\u63A5\u8282\u70B9\u3002" : "\u586B\u5199\u57FA\u672C\u4FE1\u606F\uFF0C\u7F16\u5199\u6307\u5F15\u5E76\u6DFB\u52A0\u9644\u4EF6\u3002"))), /* @__PURE__ */ import_react13.default.createElement("button", { disabled: busy, onClick: () => setMode("import") }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "folder", size: 32 }), /* @__PURE__ */ import_react13.default.createElement("strong", null, l("\u5BFC\u5165\u5DF2\u6709")), /* @__PURE__ */ import_react13.default.createElement("span", null, l("\u4ECE\u672C\u673A\u6587\u4EF6\u6216\u670D\u52A1\u5668\u76EE\u5F55\u8BFB\u53D6\u3002")))) : /* @__PURE__ */ import_react13.default.createElement(import_react13.default.Fragment, null, /* @__PURE__ */ import_react13.default.createElement("nav", { className: "gal-import-tabs", "aria-label": l("\u5BFC\u5165\u6765\u6E90") }, [
       ["browser", l("\u672C\u673A\u6587\u4EF6")],
       ["server", l("\u670D\u52A1\u5668\u76EE\u5F55")]
-    ].map(([key, name]) => /* @__PURE__ */ import_react12.default.createElement(
+    ].map(([key, name]) => /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         key,
@@ -13339,7 +13713,7 @@ function ResourceStart({
         }
       },
       name
-    ))), source === "browser" && /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-import-local" }, /* @__PURE__ */ import_react12.default.createElement("p", null, workflow ? l("\u8BF7\u9009\u62E9\u4E00\u4E2A Workflow .gallery.json \u8D44\u6E90\u5305") : /* @__PURE__ */ import_react12.default.createElement(import_react12.default.Fragment, null, l("\u9009\u62E9\u4E00\u4E2A "), l(label), l(" \u7684 Markdown \u6587\u4EF6\u3001\u5B8C\u6574\u8D44\u6E90\u6587\u4EF6\u5939\uFF0C\u6216 Gallery \u5BFC\u51FA\u7684 JSON \u8D44\u6E90\u5305\u3002"))), /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "file" }), l("\u9009\u62E9\u6587\u4EF6"), /* @__PURE__ */ import_react12.default.createElement(
+    ))), source === "browser" && /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-import-local" }, /* @__PURE__ */ import_react13.default.createElement("p", null, workflow ? l("\u8BF7\u9009\u62E9\u4E00\u4E2A Workflow .gallery.json \u8D44\u6E90\u5305") : /* @__PURE__ */ import_react13.default.createElement(import_react13.default.Fragment, null, l("\u9009\u62E9\u4E00\u4E2A "), l(label), l(" \u7684 Markdown \u6587\u4EF6\u3001\u5B8C\u6574\u8D44\u6E90\u6587\u4EF6\u5939\uFF0C\u6216 Gallery \u5BFC\u51FA\u7684 JSON \u8D44\u6E90\u5305\u3002"))), /* @__PURE__ */ import_react13.default.createElement("div", null, /* @__PURE__ */ import_react13.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "file" }), l("\u9009\u62E9\u6587\u4EF6"), /* @__PURE__ */ import_react13.default.createElement(
       "input",
       {
         type: "file",
@@ -13351,7 +13725,7 @@ function ResourceStart({
           e.target.value = "";
         }
       }
-    )), !workflow && /* @__PURE__ */ import_react12.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "folder" }), l("\u9009\u62E9\u6587\u4EF6\u5939"), /* @__PURE__ */ import_react12.default.createElement(
+    )), !workflow && /* @__PURE__ */ import_react13.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "folder" }), l("\u9009\u62E9\u6587\u4EF6\u5939"), /* @__PURE__ */ import_react13.default.createElement(
       "input",
       {
         type: "file",
@@ -13364,7 +13738,7 @@ function ResourceStart({
           e.target.value = "";
         }
       }
-    ))), /* @__PURE__ */ import_react12.default.createElement("p", null, l("\u6587\u4EF6\u6765\u81EA\u5F53\u524D\u6D4F\u89C8\u5668\u6240\u5728\u7684\u7535\u8111\uFF1B\u8BFB\u53D6 DSH \u4E3B\u673A\u4E0A\u7684\u6587\u4EF6\u8BF7\u5207\u6362\u5230\u670D\u52A1\u5668\u76EE\u5F55\u3002"))), source === "server" && /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-import-server" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-server-toolbar" }, /* @__PURE__ */ import_react12.default.createElement(
+    ))), /* @__PURE__ */ import_react13.default.createElement("p", null, l("\u6587\u4EF6\u6765\u81EA\u5F53\u524D\u6D4F\u89C8\u5668\u6240\u5728\u7684\u7535\u8111\uFF1B\u8BFB\u53D6 DSH \u4E3B\u673A\u4E0A\u7684\u6587\u4EF6\u8BF7\u5207\u6362\u5230\u670D\u52A1\u5668\u76EE\u5F55\u3002"))), source === "server" && /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-import-server" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-server-toolbar" }, /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         "aria-label": l("\u4E0A\u4E00\u7EA7"),
@@ -13372,25 +13746,25 @@ function ResourceStart({
         disabled: busy || !directory || directory.path === directory.parentPath,
         onClick: () => browse(directory.parentPath)
       },
-      /* @__PURE__ */ import_react12.default.createElement("span", { "aria-hidden": "true" }, "\u2191")
-    ), /* @__PURE__ */ import_react12.default.createElement(
+      /* @__PURE__ */ import_react13.default.createElement("span", { "aria-hidden": "true" }, "\u2191")
+    ), /* @__PURE__ */ import_react13.default.createElement(
       "div",
       {
         className: "gal-file-location",
         title: directory?.path || l("\u670D\u52A1\u5668\u76EE\u5F55")
       },
-      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "folder", size: 17 }),
-      /* @__PURE__ */ import_react12.default.createElement("span", null, directory?.path || l("\u6B63\u5728\u6253\u5F00\u670D\u52A1\u5668\u76EE\u5F55\u2026"))
-    ), /* @__PURE__ */ import_react12.default.createElement(
+      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "folder", size: 17 }),
+      /* @__PURE__ */ import_react13.default.createElement("span", null, directory?.path || l("\u6B63\u5728\u6253\u5F00\u670D\u52A1\u5668\u76EE\u5F55\u2026"))
+    ), /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         className: "gal-primary",
         disabled: busy || !directory,
         onClick: () => read(selectedEntry?.path || directory.path)
       },
-      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "download", size: 16 }),
+      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "download", size: 16 }),
       l("\u8BFB\u53D6")
-    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-file-columns", "aria-hidden": "true" }, /* @__PURE__ */ import_react12.default.createElement("span", null, l("\u540D\u79F0")), /* @__PURE__ */ import_react12.default.createElement("span", null, l("\u7C7B\u578B"))), /* @__PURE__ */ import_react12.default.createElement(
+    )), /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-file-columns", "aria-hidden": "true" }, /* @__PURE__ */ import_react13.default.createElement("span", null, l("\u540D\u79F0")), /* @__PURE__ */ import_react13.default.createElement("span", null, l("\u7C7B\u578B"))), /* @__PURE__ */ import_react13.default.createElement(
       "div",
       {
         className: "gal-directory-list",
@@ -13404,7 +13778,7 @@ function ResourceStart({
           }
         }
       },
-      directory?.entries.length ? directory.entries.map((entry, index) => /* @__PURE__ */ import_react12.default.createElement(
+      directory?.entries.length ? directory.entries.map((entry, index) => /* @__PURE__ */ import_react13.default.createElement(
         "button",
         {
           type: "button",
@@ -13445,18 +13819,18 @@ function ResourceStart({
             }
           }
         },
-        /* @__PURE__ */ import_react12.default.createElement(
+        /* @__PURE__ */ import_react13.default.createElement(
           Glyph,
           {
             name: entry.directory ? "folder" : "file",
             size: 18
           }
         ),
-        /* @__PURE__ */ import_react12.default.createElement("span", { className: "gal-directory-name" }, entry.name, entry.symlink ? " \u2197" : ""),
-        /* @__PURE__ */ import_react12.default.createElement("span", { className: "gal-directory-type" }, entry.directory ? l("\u6587\u4EF6\u5939") : /\.json$/i.test(entry.name) ? l("\u8D44\u6E90\u5305") : "Markdown")
-      )) : /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-directory-empty" }, busy ? l("\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026") : l("\u6B64\u76EE\u5F55\u6CA1\u6709\u53EF\u5BFC\u5165\u7684\u6587\u4EF6\u6216\u6587\u4EF6\u5939"))
-    ), /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-file-status" }, /* @__PURE__ */ import_react12.default.createElement("span", null, selectedEntry ? l("\u5DF2\u9009\u4E2D\uFF1A{0}", selectedEntry.name) : l("{0} \u9879", directory?.entries.length ?? 0)), /* @__PURE__ */ import_react12.default.createElement("span", null, l(workflow ? "\u9009\u62E9\u4E00\u4E2A\u8D44\u6E90\u5305\uFF0C\u6216\u8BFB\u53D6\u4EC5\u542B\u4E00\u4E2A .gallery.json \u7684\u76EE\u5F55" : "\u53CC\u51FB\u6587\u4EF6\u5939\u8FDB\u5165 \xB7 \u672A\u9009\u4E2D\u65F6\u8BFB\u53D6\u5F53\u524D\u76EE\u5F55")))), !workflow && /* @__PURE__ */ import_react12.default.createElement("p", { className: "gal-import-hint" }, l(label), l(" \u4E3B\u6587\u4EF6\u4F1A\u81EA\u52A8\u8BC6\u522B\uFF1B"), type === "skill" ? "references / scripts / assets" : l("references / assets \u53CA config.json"), " ", l("\u968F\u8D44\u6E90\u5E26\u5165\u3002\u5BFC\u5165\u53EA\u8BFB\u53D6\u5185\u5BB9\uFF0C\u4E0D\u6267\u884C\u6587\u4EF6\u3002")), busy && /* @__PURE__ */ import_react12.default.createElement("p", { role: "status" }, l("\u6B63\u5728\u8BFB\u53D6\u8D44\u6E90\u2026")), result && /* @__PURE__ */ import_react12.default.createElement("section", { className: "gal-import-preview", "aria-label": l("\u5BFC\u5165\u9884\u89C8") }, /* @__PURE__ */ import_react12.default.createElement("h3", null, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "check" }), l("\u5DF2\u8BFB\u53D6 \xB7 "), result.resource.name), /* @__PURE__ */ import_react12.default.createElement("p", null, result.resource.description || l("\u63CF\u8FF0\u5C1A\u672A\u586B\u5199\uFF0C\u53EF\u5728\u4E0B\u4E00\u6B65\u8865\u5145\u3002")), /* @__PURE__ */ import_react12.default.createElement("div", { className: "gal-import-files" }, result.resource.files.map((f) => /* @__PURE__ */ import_react12.default.createElement("div", { key: f.path }, /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "file", size: 15 }), /* @__PURE__ */ import_react12.default.createElement("span", null, f.path)))), result.warnings?.length > 0 && /* @__PURE__ */ import_react12.default.createElement("details", { open: true }, /* @__PURE__ */ import_react12.default.createElement("summary", null, l("\u9700\u8981\u786E\u8BA4\u7684\u5185\u5BB9\uFF08"), result.warnings.length, "\uFF09"), result.warnings.map((text3, i) => /* @__PURE__ */ import_react12.default.createElement("p", { key: i }, text3))))), error && /* @__PURE__ */ import_react12.default.createElement("p", { role: "alert", className: "gal-error" }, l(error))),
-    /* @__PURE__ */ import_react12.default.createElement("footer", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react12.default.createElement(
+        /* @__PURE__ */ import_react13.default.createElement("span", { className: "gal-directory-name" }, entry.name, entry.symlink ? " \u2197" : ""),
+        /* @__PURE__ */ import_react13.default.createElement("span", { className: "gal-directory-type" }, entry.directory ? l("\u6587\u4EF6\u5939") : /\.json$/i.test(entry.name) ? l("\u8D44\u6E90\u5305") : "Markdown")
+      )) : /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-directory-empty" }, busy ? l("\u6B63\u5728\u8BFB\u53D6\u76EE\u5F55\u2026") : l("\u6B64\u76EE\u5F55\u6CA1\u6709\u53EF\u5BFC\u5165\u7684\u6587\u4EF6\u6216\u6587\u4EF6\u5939"))
+    ), /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-file-status" }, /* @__PURE__ */ import_react13.default.createElement("span", null, selectedEntry ? l("\u5DF2\u9009\u4E2D\uFF1A{0}", selectedEntry.name) : l("{0} \u9879", directory?.entries.length ?? 0)), /* @__PURE__ */ import_react13.default.createElement("span", null, l(workflow ? "\u9009\u62E9\u4E00\u4E2A\u8D44\u6E90\u5305\uFF0C\u6216\u8BFB\u53D6\u4EC5\u542B\u4E00\u4E2A .gallery.json \u7684\u76EE\u5F55" : "\u53CC\u51FB\u6587\u4EF6\u5939\u8FDB\u5165 \xB7 \u672A\u9009\u4E2D\u65F6\u8BFB\u53D6\u5F53\u524D\u76EE\u5F55")))), !workflow && /* @__PURE__ */ import_react13.default.createElement("p", { className: "gal-import-hint" }, l(label), l(" \u4E3B\u6587\u4EF6\u4F1A\u81EA\u52A8\u8BC6\u522B\uFF1B"), type === "skill" ? "references / scripts / assets" : l("references / assets \u53CA config.json"), " ", l("\u968F\u8D44\u6E90\u5E26\u5165\u3002\u5BFC\u5165\u53EA\u8BFB\u53D6\u5185\u5BB9\uFF0C\u4E0D\u6267\u884C\u6587\u4EF6\u3002")), busy && /* @__PURE__ */ import_react13.default.createElement("p", { role: "status" }, l("\u6B63\u5728\u8BFB\u53D6\u8D44\u6E90\u2026")), result && /* @__PURE__ */ import_react13.default.createElement("section", { className: "gal-import-preview", "aria-label": l("\u5BFC\u5165\u9884\u89C8") }, /* @__PURE__ */ import_react13.default.createElement("h3", null, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "check" }), l("\u5DF2\u8BFB\u53D6 \xB7 "), result.resource.name), /* @__PURE__ */ import_react13.default.createElement("p", null, result.resource.description || l("\u63CF\u8FF0\u5C1A\u672A\u586B\u5199\uFF0C\u53EF\u5728\u4E0B\u4E00\u6B65\u8865\u5145\u3002")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-import-files" }, result.resource.files.map((f) => /* @__PURE__ */ import_react13.default.createElement("div", { key: f.path }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "file", size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, f.path)))), result.warnings?.length > 0 && /* @__PURE__ */ import_react13.default.createElement("details", { open: true }, /* @__PURE__ */ import_react13.default.createElement("summary", null, l("\u9700\u8981\u786E\u8BA4\u7684\u5185\u5BB9\uFF08"), result.warnings.length, "\uFF09"), result.warnings.map((text3, i) => /* @__PURE__ */ import_react13.default.createElement("p", { key: i }, text3))))), error && /* @__PURE__ */ import_react13.default.createElement("p", { role: "alert", className: "gal-error" }, l(error))),
+    /* @__PURE__ */ import_react13.default.createElement("footer", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         disabled: busy,
@@ -13466,7 +13840,7 @@ function ResourceStart({
         }
       },
       mode === "choose" ? l("\u53D6\u6D88") : l("\u8FD4\u56DE")
-    ), mode === "import" && /* @__PURE__ */ import_react12.default.createElement(
+    ), mode === "import" && /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -13474,13 +13848,13 @@ function ResourceStart({
         onClick: () => onImported(result.resource)
       },
       l(workflow ? "\u6253\u5F00\u753B\u5E03" : "\u8FDB\u5165\u521B\u5EFA\u5411\u5BFC"),
-      /* @__PURE__ */ import_react12.default.createElement(Glyph, { name: "arrow" })
+      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "arrow" })
     ))
   ));
 }
 
 // src/client/skill-wizard.jsx
-var import_react13 = __toESM(require("react"), 1);
+var import_react14 = __toESM(require("react"), 1);
 var steps3 = ["\u57FA\u672C\u4FE1\u606F", "\u7F16\u5199\u6307\u5F15", "\u68C0\u67E5\u4FDD\u5B58"];
 var folders = [
   ["references", "\u53C2\u8003\u8D44\u6599", "\u6267\u884C\u65F6\u9700\u8981\u67E5\u9605\u7684\u6587\u6863", "file"],
@@ -13488,21 +13862,21 @@ var folders = [
   ["assets", "\u7D20\u6750\u6A21\u677F", "\u6A21\u677F\u3001\u56FE\u7247\u53CA\u5176\u4ED6\u7D20\u6750", "folder"]
 ];
 function Preview({ text: text3 }) {
-  return /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-preview" }, text3.split("\n").map((line, i) => {
-    if (/^### /.test(line)) return /* @__PURE__ */ import_react13.default.createElement("h4", { key: i }, line.slice(4));
-    if (/^## /.test(line)) return /* @__PURE__ */ import_react13.default.createElement("h3", { key: i }, line.slice(3));
-    if (/^# /.test(line)) return /* @__PURE__ */ import_react13.default.createElement("h2", { key: i }, line.slice(2));
-    return /* @__PURE__ */ import_react13.default.createElement("p", { key: i }, line || "\xA0");
+  return /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-preview" }, text3.split("\n").map((line, i) => {
+    if (/^### /.test(line)) return /* @__PURE__ */ import_react14.default.createElement("h4", { key: i }, line.slice(4));
+    if (/^## /.test(line)) return /* @__PURE__ */ import_react14.default.createElement("h3", { key: i }, line.slice(3));
+    if (/^# /.test(line)) return /* @__PURE__ */ import_react14.default.createElement("h2", { key: i }, line.slice(2));
+    return /* @__PURE__ */ import_react14.default.createElement("p", { key: i }, line || "\xA0");
   }));
 }
 function SkillWizard({ resource, importedResource, onClose, onSave }) {
   const l = useGalleryText();
   const draft = resource || importedResource;
-  const [cover, setCover] = (0, import_react13.useState)(draft?.metadata?.cover ?? "");
-  const [initial2] = (0, import_react13.useState)(() => readSkill(draft));
-  const [step, setStep] = (0, import_react13.useState)(0), [name, setName] = (0, import_react13.useState)(() => initial2.name || createResourceIdentifier("skill")), [displayName, setDisplayName] = (0, import_react13.useState)(draft?.name || ""), [description, setDescription] = (0, import_react13.useState)(initial2.description), [body, setBody] = (0, import_react13.useState)(initial2.body), [files, setFiles] = (0, import_react13.useState)(initial2.files), [tags, setTags] = (0, import_react13.useState)((draft?.tags || []).join(", ")), [active, setActive] = (0, import_react13.useState)(-1), [preview, setPreview] = (0, import_react13.useState)(false), [error, setError] = (0, import_react13.useState)(""), [busy, setBusy] = (0, import_react13.useState)(false);
-  const heading = (0, import_react13.useRef)(null);
-  (0, import_react13.useEffect)(() => {
+  const [cover, setCover] = (0, import_react14.useState)(draft?.metadata?.cover ?? "");
+  const [initial2] = (0, import_react14.useState)(() => readSkill(draft));
+  const [step, setStep] = (0, import_react14.useState)(0), [name, setName] = (0, import_react14.useState)(() => initial2.name || createResourceIdentifier("skill")), [displayName, setDisplayName] = (0, import_react14.useState)(draft?.name || ""), [description, setDescription] = (0, import_react14.useState)(initial2.description), [body, setBody] = (0, import_react14.useState)(initial2.body), [files, setFiles] = (0, import_react14.useState)(initial2.files), [tags, setTags] = (0, import_react14.useState)((draft?.tags || []).join(", ")), [active, setActive] = (0, import_react14.useState)(-1), [preview, setPreview] = (0, import_react14.useState)(false), [error, setError] = (0, import_react14.useState)(""), [busy, setBusy] = (0, import_react14.useState)(false);
+  const heading = (0, import_react14.useRef)(null);
+  (0, import_react14.useEffect)(() => {
     heading.current?.focus();
   }, [step]);
   const linkedBody = syncSkillAttachments(body, files);
@@ -13512,7 +13886,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
     linkedBody,
     initial2.frontmatter
   );
-  (0, import_react13.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     setBody((value) => syncSkillAttachments(value, files));
   }, [files]);
   const parsedTags = [
@@ -13602,7 +13976,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
     }
   }
   const current = files[active];
-  return /* @__PURE__ */ import_react13.default.createElement(Modal, { onClose: () => !busy && requestClose() }, /* @__PURE__ */ import_react13.default.createElement(
+  return /* @__PURE__ */ import_react14.default.createElement(Modal, { onClose: () => !busy && requestClose() }, /* @__PURE__ */ import_react14.default.createElement(
     "section",
     {
       className: "gal-dialog gal-skill-wizard",
@@ -13611,8 +13985,8 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
       "aria-label": resource ? l("\u7F16\u8F91 Skill") : l("\u65B0\u5EFA Skill"),
       tabIndex: -1
     },
-    /* @__PURE__ */ import_react13.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react13.default.createElement("h2", null, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "skill" }), " ", resource ? l("\u7F16\u8F91 Skill") : l("\u65B0\u5EFA Skill")), /* @__PURE__ */ import_react13.default.createElement("button", { "aria-label": l("\u5173\u95ED\u7F16\u8F91"), disabled: busy, onClick: requestClose }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "close" }))),
-    /* @__PURE__ */ import_react13.default.createElement("nav", { className: "gal-skill-steps gal-three-steps", "aria-label": l("\u521B\u5EFA\u8FDB\u5EA6") }, steps3.map((title, i) => /* @__PURE__ */ import_react13.default.createElement(
+    /* @__PURE__ */ import_react14.default.createElement("header", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react14.default.createElement("h2", null, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "skill" }), " ", resource ? l("\u7F16\u8F91 Skill") : l("\u65B0\u5EFA Skill")), /* @__PURE__ */ import_react14.default.createElement("button", { "aria-label": l("\u5173\u95ED\u7F16\u8F91"), disabled: busy, onClick: requestClose }, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "close" }))),
+    /* @__PURE__ */ import_react14.default.createElement("nav", { className: "gal-skill-steps gal-three-steps", "aria-label": l("\u521B\u5EFA\u8FDB\u5EA6") }, steps3.map((title, i) => /* @__PURE__ */ import_react14.default.createElement(
       "button",
       {
         key: title,
@@ -13620,17 +13994,17 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
         "aria-current": step === i ? "step" : void 0,
         onClick: () => go(i)
       },
-      /* @__PURE__ */ import_react13.default.createElement("span", null, i < step ? "\u2713" : i + 1),
+      /* @__PURE__ */ import_react14.default.createElement("span", null, i < step ? "\u2713" : i + 1),
       l(title)
     ))),
-    /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-dialog-body gal-skill-layout" }, /* @__PURE__ */ import_react13.default.createElement("main", null, /* @__PURE__ */ import_react13.default.createElement("h3", { ref: heading, tabIndex: -1 }, l(steps3[step])), step === 0 && /* @__PURE__ */ import_react13.default.createElement(ResourceBasics, { name: displayName, onName: setDisplayName, description, onDescription: setDescription, identifier: name, onIdentifier: setName, busy }), step === 1 && /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react13.default.createElement("p", null, l("\u5199\u6E05\u9002\u7528\u573A\u666F\u3001\u6267\u884C\u6B65\u9AA4\u548C\u4EA4\u4ED8\u7ED3\u679C\uFF0C\u53EF\u4EE5\u9644\u4E0A\u8F93\u5165\u4E0E\u8F93\u51FA\u793A\u4F8B\u3002")), /* @__PURE__ */ import_react13.default.createElement(
+    /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-dialog-body gal-skill-layout" }, /* @__PURE__ */ import_react14.default.createElement("main", null, /* @__PURE__ */ import_react14.default.createElement("h3", { ref: heading, tabIndex: -1 }, l(steps3[step])), step === 0 && /* @__PURE__ */ import_react14.default.createElement(ResourceBasics, { name: displayName, onName: setDisplayName, description, onDescription: setDescription, identifier: name, onIdentifier: setName, busy }), step === 1 && /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react14.default.createElement("p", null, l("\u5199\u6E05\u9002\u7528\u573A\u666F\u3001\u6267\u884C\u6B65\u9AA4\u548C\u4EA4\u4ED8\u7ED3\u679C\uFF0C\u53EF\u4EE5\u9644\u4E0A\u8F93\u5165\u4E0E\u8F93\u51FA\u793A\u4F8B\u3002")), /* @__PURE__ */ import_react14.default.createElement(
       "button",
       {
         "aria-pressed": preview,
         onClick: () => setPreview(!preview)
       },
       preview ? l("\u7EE7\u7EED\u7F16\u8F91") : l("\u9884\u89C8\u6B63\u6587")
-    ), preview ? /* @__PURE__ */ import_react13.default.createElement(Preview, { text: body }) : /* @__PURE__ */ import_react13.default.createElement("label", null, l("\u6267\u884C\u6307\u5F15"), /* @__PURE__ */ import_react13.default.createElement(
+    ), preview ? /* @__PURE__ */ import_react14.default.createElement(Preview, { text: body }) : /* @__PURE__ */ import_react14.default.createElement("label", null, l("\u6267\u884C\u6307\u5F15"), /* @__PURE__ */ import_react14.default.createElement(
       "textarea",
       {
         "aria-label": l("\u6267\u884C\u6307\u5F15"),
@@ -13639,7 +14013,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
         value: body,
         onChange: (e) => setBody(e.target.value)
       }
-    )), /* @__PURE__ */ import_react13.default.createElement("details", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react13.default.createElement("summary", null, l("\u9644\u5C5E\u6587\u4EF6\u4E0E\u9009\u9879 \xB7 "), files.length, l(" \u4E2A\u9644\u4EF6")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-folders" }, folders.map(([folder, title, hint, icon]) => /* @__PURE__ */ import_react13.default.createElement(
+    )), /* @__PURE__ */ import_react14.default.createElement("details", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react14.default.createElement("summary", null, l("\u9644\u5C5E\u6587\u4EF6\u4E0E\u9009\u9879 \xB7 "), files.length, l(" \u4E2A\u9644\u4EF6")), /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-folders" }, folders.map(([folder, title, hint, icon]) => /* @__PURE__ */ import_react14.default.createElement(
       "section",
       {
         key: folder,
@@ -13650,11 +14024,11 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
           if (!busy) upload(folder, e.dataTransfer.files);
         }
       },
-      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: icon, size: 28 }),
-      /* @__PURE__ */ import_react13.default.createElement("h3", null, l(title)),
-      /* @__PURE__ */ import_react13.default.createElement("code", null, folder, "/"),
-      /* @__PURE__ */ import_react13.default.createElement("p", null, l(hint)),
-      /* @__PURE__ */ import_react13.default.createElement("label", { className: "gal-upload" }, l("\u4E0A\u4F20\u6216\u62D6\u5165"), /* @__PURE__ */ import_react13.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: icon, size: 28 }),
+      /* @__PURE__ */ import_react14.default.createElement("h3", null, l(title)),
+      /* @__PURE__ */ import_react14.default.createElement("code", null, folder, "/"),
+      /* @__PURE__ */ import_react14.default.createElement("p", null, l(hint)),
+      /* @__PURE__ */ import_react14.default.createElement("label", { className: "gal-upload" }, l("\u4E0A\u4F20\u6216\u62D6\u5165"), /* @__PURE__ */ import_react14.default.createElement(
         "input",
         {
           "aria-label": l("\u4E0A\u4F20{0}", l(title)),
@@ -13667,7 +14041,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
           }
         }
       )),
-      /* @__PURE__ */ import_react13.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement(
         "button",
         {
           disabled: busy || files.length >= 99,
@@ -13675,16 +14049,16 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
         },
         l("\u65B0\u5EFA\u6587\u4EF6")
       ),
-      /* @__PURE__ */ import_react13.default.createElement("span", null, files.filter((f) => f.path.startsWith(folder + "/")).length, " ", l("\u4E2A\u6587\u4EF6"))
-    ))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-attachments" }, files.length > 0 && /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-filelist" }, files.map((f, i) => /* @__PURE__ */ import_react13.default.createElement("div", { key: i }, /* @__PURE__ */ import_react13.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement("span", null, files.filter((f) => f.path.startsWith(folder + "/")).length, " ", l("\u4E2A\u6587\u4EF6"))
+    ))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-attachments" }, files.length > 0 && /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-filelist" }, files.map((f, i) => /* @__PURE__ */ import_react14.default.createElement("div", { key: i }, /* @__PURE__ */ import_react14.default.createElement(
       "button",
       {
         onClick: () => setActive(i),
         "aria-pressed": active === i
       },
-      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "file" }),
+      /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "file" }),
       f.path
-    ), /* @__PURE__ */ import_react13.default.createElement(
+    ), /* @__PURE__ */ import_react14.default.createElement(
       "button",
       {
         "aria-label": l("\u5220\u9664 {0}", f.path),
@@ -13694,8 +14068,8 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
           setActive(-1);
         }
       },
-      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "close" })
-    )))), current && /* @__PURE__ */ import_react13.default.createElement("fieldset", { disabled: busy, className: "gal-skill-fields" }, /* @__PURE__ */ import_react13.default.createElement("label", null, l("\u6587\u4EF6\u8DEF\u5F84"), /* @__PURE__ */ import_react13.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "close" })
+    )))), current && /* @__PURE__ */ import_react14.default.createElement("fieldset", { disabled: busy, className: "gal-skill-fields" }, /* @__PURE__ */ import_react14.default.createElement("label", null, l("\u6587\u4EF6\u8DEF\u5F84"), /* @__PURE__ */ import_react14.default.createElement(
       "input",
       {
         value: current.path,
@@ -13705,7 +14079,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
           )
         )
       }
-    )), current.encoding === "utf8" ? /* @__PURE__ */ import_react13.default.createElement("label", null, l("\u6587\u4EF6\u5185\u5BB9"), /* @__PURE__ */ import_react13.default.createElement(
+    )), current.encoding === "utf8" ? /* @__PURE__ */ import_react14.default.createElement("label", null, l("\u6587\u4EF6\u5185\u5BB9"), /* @__PURE__ */ import_react14.default.createElement(
       "textarea",
       {
         "aria-label": l("\u6587\u4EF6\u5185\u5BB9"),
@@ -13717,7 +14091,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
           )
         )
       }
-    )) : /* @__PURE__ */ import_react13.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u5C06\u539F\u6837\u4FDD\u5B58\u3002")))))), step === 2 && /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-summary" }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "skill", size: 36 }), /* @__PURE__ */ import_react13.default.createElement("h2", null, name), /* @__PURE__ */ import_react13.default.createElement("p", null, description), /* @__PURE__ */ import_react13.default.createElement("span", null, files.length + 1, l(" \u4E2A\u6587\u4EF6 \xB7 \u6574\u4F53\u4FDD\u5B58"))), /* @__PURE__ */ import_react13.default.createElement(
+    )) : /* @__PURE__ */ import_react14.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u5C06\u539F\u6837\u4FDD\u5B58\u3002")))))), step === 2 && /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-fields" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-summary" }, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "skill", size: 36 }), /* @__PURE__ */ import_react14.default.createElement("h2", null, name), /* @__PURE__ */ import_react14.default.createElement("p", null, description), /* @__PURE__ */ import_react14.default.createElement("span", null, files.length + 1, l(" \u4E2A\u6587\u4EF6 \xB7 \u6574\u4F53\u4FDD\u5B58"))), /* @__PURE__ */ import_react14.default.createElement(
       ResourceCoverPicker,
       {
         resource: {
@@ -13729,7 +14103,7 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
         },
         onChange: setCover
       }
-    ), /* @__PURE__ */ import_react13.default.createElement("label", null, l("\u6807\u7B7E\uFF08\u9009\u586B\uFF09"), /* @__PURE__ */ import_react13.default.createElement(
+    ), /* @__PURE__ */ import_react14.default.createElement("label", null, l("\u6807\u7B7E\uFF08\u9009\u586B\uFF09"), /* @__PURE__ */ import_react14.default.createElement(
       "input",
       {
         "aria-label": l("\u6807\u7B7E"),
@@ -13737,10 +14111,10 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
         onChange: (e) => setTags(e.target.value),
         placeholder: l("\u4F8B\u5982\uFF1A\u5F00\u53D1\uFF0C\u4EE3\u7801\u5BA1\u67E5")
       }
-    )), /* @__PURE__ */ import_react13.default.createElement("p", null, l("\u7528\u9017\u53F7\u5206\u9694\uFF0C\u6700\u591A 20 \u4E2A\u6807\u7B7E\u3002")), !!parsedTags.length && /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-tags" }, parsedTags.map((tag) => /* @__PURE__ */ import_react13.default.createElement("span", { key: tag }, tag))), issues.length ? /* @__PURE__ */ import_react13.default.createElement("div", { role: "alert", className: "gal-error" }, issues.map((x) => /* @__PURE__ */ import_react13.default.createElement("p", { key: x }, l(x)))) : /* @__PURE__ */ import_react13.default.createElement("p", { className: "gal-skill-ok" }, l("\u2713 \u683C\u5F0F\u68C0\u67E5\u901A\u8FC7\uFF0C\u53EF\u4EE5\u4FDD\u5B58")), /* @__PURE__ */ import_react13.default.createElement("details", null, /* @__PURE__ */ import_react13.default.createElement("summary", null, l("\u67E5\u770B SKILL.md")), /* @__PURE__ */ import_react13.default.createElement("pre", { className: "gal-skill-preview" }, document2))), error && /* @__PURE__ */ import_react13.default.createElement("p", { role: "alert", className: "gal-error" }, l(error))), /* @__PURE__ */ import_react13.default.createElement("details", { open: true, className: "gal-skill-tree" }, /* @__PURE__ */ import_react13.default.createElement("summary", null, l("\u6587\u4EF6\u7ED3\u6784")), /* @__PURE__ */ import_react13.default.createElement("strong", null, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "folder" }), " ", name || "my-skill", "/"), /* @__PURE__ */ import_react13.default.createElement("div", null, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "file" }), " SKILL.md"), folders.map(
-      ([folder]) => files.some((f) => f.path.startsWith(folder + "/")) && /* @__PURE__ */ import_react13.default.createElement("div", { key: folder }, /* @__PURE__ */ import_react13.default.createElement("strong", null, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "folder" }), " ", folder, "/"), files.filter((f) => f.path.startsWith(folder + "/")).map((f, i) => /* @__PURE__ */ import_react13.default.createElement("div", { className: "gal-skill-leaf", key: i }, /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "file" }), f.path.slice(folder.length + 1))))
+    )), /* @__PURE__ */ import_react14.default.createElement("p", null, l("\u7528\u9017\u53F7\u5206\u9694\uFF0C\u6700\u591A 20 \u4E2A\u6807\u7B7E\u3002")), !!parsedTags.length && /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-tags" }, parsedTags.map((tag) => /* @__PURE__ */ import_react14.default.createElement("span", { key: tag }, tag))), issues.length ? /* @__PURE__ */ import_react14.default.createElement("div", { role: "alert", className: "gal-error" }, issues.map((x) => /* @__PURE__ */ import_react14.default.createElement("p", { key: x }, l(x)))) : /* @__PURE__ */ import_react14.default.createElement("p", { className: "gal-skill-ok" }, l("\u2713 \u683C\u5F0F\u68C0\u67E5\u901A\u8FC7\uFF0C\u53EF\u4EE5\u4FDD\u5B58")), /* @__PURE__ */ import_react14.default.createElement("details", null, /* @__PURE__ */ import_react14.default.createElement("summary", null, l("\u67E5\u770B SKILL.md")), /* @__PURE__ */ import_react14.default.createElement("pre", { className: "gal-skill-preview" }, document2))), error && /* @__PURE__ */ import_react14.default.createElement("p", { role: "alert", className: "gal-error" }, l(error))), /* @__PURE__ */ import_react14.default.createElement("details", { open: true, className: "gal-skill-tree" }, /* @__PURE__ */ import_react14.default.createElement("summary", null, l("\u6587\u4EF6\u7ED3\u6784")), /* @__PURE__ */ import_react14.default.createElement("strong", null, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "folder" }), " ", name || "my-skill", "/"), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "file" }), " SKILL.md"), folders.map(
+      ([folder]) => files.some((f) => f.path.startsWith(folder + "/")) && /* @__PURE__ */ import_react14.default.createElement("div", { key: folder }, /* @__PURE__ */ import_react14.default.createElement("strong", null, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "folder" }), " ", folder, "/"), files.filter((f) => f.path.startsWith(folder + "/")).map((f, i) => /* @__PURE__ */ import_react14.default.createElement("div", { className: "gal-skill-leaf", key: i }, /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "file" }), f.path.slice(folder.length + 1))))
     ))),
-    /* @__PURE__ */ import_react13.default.createElement("footer", { className: "gal-skill-footer" }, /* @__PURE__ */ import_react13.default.createElement("button", { disabled: busy, onClick: step ? () => go(step - 1) : requestClose }, step ? l("\u4E0A\u4E00\u6B65") : l("\u53D6\u6D88")), step < 2 ? /* @__PURE__ */ import_react13.default.createElement(
+    /* @__PURE__ */ import_react14.default.createElement("footer", { className: "gal-skill-footer" }, /* @__PURE__ */ import_react14.default.createElement("button", { disabled: busy, onClick: step ? () => go(step - 1) : requestClose }, step ? l("\u4E0A\u4E00\u6B65") : l("\u53D6\u6D88")), step < 2 ? /* @__PURE__ */ import_react14.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -13748,8 +14122,8 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
         onClick: () => go(step + 1)
       },
       l("\u4E0B\u4E00\u6B65"),
-      /* @__PURE__ */ import_react13.default.createElement(Glyph, { name: "arrow" })
-    ) : /* @__PURE__ */ import_react13.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement(Glyph, { name: "arrow" })
+    ) : /* @__PURE__ */ import_react14.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -13762,11 +14136,11 @@ function SkillWizard({ resource, importedResource, onClose, onSave }) {
 }
 
 // src/client/brand-icon.jsx
-var import_react14 = __toESM(require("react"), 1);
+var import_react15 = __toESM(require("react"), 1);
 function BrandIcon({ size = 20 }) {
-  const gradientId = `gal-aurora-${(0, import_react14.useId)().replace(/:/g, "")}`;
+  const gradientId = `gal-aurora-${(0, import_react15.useId)().replace(/:/g, "")}`;
   const paint = `url(#${gradientId})`;
-  return /* @__PURE__ */ import_react14.default.createElement(
+  return /* @__PURE__ */ import_react15.default.createElement(
     "svg",
     {
       className: "gal-brand-icon",
@@ -13777,8 +14151,8 @@ function BrandIcon({ size = 20 }) {
       "aria-hidden": "true",
       focusable: "false"
     },
-    /* @__PURE__ */ import_react14.default.createElement("defs", null, /* @__PURE__ */ import_react14.default.createElement("linearGradient", { id: gradientId, x1: "16", y1: "26", x2: "16", y2: "5", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ import_react14.default.createElement("stop", { offset: "0", stopColor: "#12d9af" }), /* @__PURE__ */ import_react14.default.createElement("stop", { offset: "0.48", stopColor: "#35abff" }), /* @__PURE__ */ import_react14.default.createElement("stop", { offset: "1", stopColor: "#9e6aff" }))),
-    /* @__PURE__ */ import_react14.default.createElement(
+    /* @__PURE__ */ import_react15.default.createElement("defs", null, /* @__PURE__ */ import_react15.default.createElement("linearGradient", { id: gradientId, x1: "16", y1: "26", x2: "16", y2: "5", gradientUnits: "userSpaceOnUse" }, /* @__PURE__ */ import_react15.default.createElement("stop", { offset: "0", stopColor: "#12d9af" }), /* @__PURE__ */ import_react15.default.createElement("stop", { offset: "0.48", stopColor: "#35abff" }), /* @__PURE__ */ import_react15.default.createElement("stop", { offset: "1", stopColor: "#9e6aff" }))),
+    /* @__PURE__ */ import_react15.default.createElement(
       "path",
       {
         d: "M8 12h16l1 14H7l1-14Z",
@@ -13787,7 +14161,7 @@ function BrandIcon({ size = 20 }) {
         strokeLinejoin: "round"
       }
     ),
-    /* @__PURE__ */ import_react14.default.createElement(
+    /* @__PURE__ */ import_react15.default.createElement(
       "path",
       {
         d: "M12 12V9a4 4 0 0 1 8 0v3",
@@ -13796,10 +14170,10 @@ function BrandIcon({ size = 20 }) {
         strokeLinecap: "round"
       }
     ),
-    /* @__PURE__ */ import_react14.default.createElement("rect", { x: "11", y: "16", width: "4", height: "3", rx: ".8", fill: paint }),
-    /* @__PURE__ */ import_react14.default.createElement("rect", { x: "17", y: "16", width: "4", height: "3", rx: ".8", fill: paint }),
-    /* @__PURE__ */ import_react14.default.createElement("rect", { x: "11", y: "21", width: "4", height: "3", rx: ".8", fill: paint }),
-    /* @__PURE__ */ import_react14.default.createElement("rect", { x: "17", y: "21", width: "4", height: "3", rx: ".8", fill: paint })
+    /* @__PURE__ */ import_react15.default.createElement("rect", { x: "11", y: "16", width: "4", height: "3", rx: ".8", fill: paint }),
+    /* @__PURE__ */ import_react15.default.createElement("rect", { x: "17", y: "16", width: "4", height: "3", rx: ".8", fill: paint }),
+    /* @__PURE__ */ import_react15.default.createElement("rect", { x: "11", y: "21", width: "4", height: "3", rx: ".8", fill: paint }),
+    /* @__PURE__ */ import_react15.default.createElement("rect", { x: "17", y: "21", width: "4", height: "3", rx: ".8", fill: paint })
   );
 }
 
@@ -13831,13 +14205,13 @@ function saveTheme(storage, theme) {
 }
 
 // src/client/anime-mascot.jsx
-var import_react15 = __toESM(require("react"), 1);
+var import_react16 = __toESM(require("react"), 1);
 function AnimeMascot() {
-  return /* @__PURE__ */ import_react15.default.createElement("svg", { className: "gal-anime-mascot", viewBox: "0 0 240 180", fill: "none", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ import_react15.default.createElement("g", { stroke: "#342448", strokeWidth: "3", strokeLinejoin: "round" }, /* @__PURE__ */ import_react15.default.createElement("path", { d: "M52 164c-12-42-8-92 25-112l-7-34 36 17c25-5 42-1 58 10l28-19-2 43c19 26 16 64 3 95", fill: "#b9a8f0" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "m76 27 7 27 17-12zM183 37l-20 17 18 13z", fill: "#ffaccf" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "M74 90c0-36 82-39 90 0v29c-2 34-70 40-88 4z", fill: "#ffe9e3" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "M68 100c-2-45 14-58 47-56 35-3 58 19 56 56l-23-29-14 23-9-27-24 29-1-21-25 32", fill: "#d9caff" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "M78 157c8-15 26-19 43-19s35 6 44 21l9 21H67z", fill: "#42426b" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "m101 143 20 18 20-18M117 161l-5 19m14-19 6 19", stroke: "#92efe1" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "M61 99V84c0-63 119-63 119 0v16", stroke: "#93efe1", strokeWidth: "9" }), /* @__PURE__ */ import_react15.default.createElement("rect", { x: "54", y: "90", width: "19", height: "37", rx: "8", fill: "#ff9eca" }), /* @__PURE__ */ import_react15.default.createElement("rect", { x: "169", y: "90", width: "19", height: "37", rx: "8", fill: "#ff9eca" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "M177 126c0 12-8 17-25 17", stroke: "#93efe1" }), /* @__PURE__ */ import_react15.default.createElement("ellipse", { cx: "101", cy: "111", rx: "7", ry: "12", fill: "#6658a6" }), /* @__PURE__ */ import_react15.default.createElement("ellipse", { cx: "141", cy: "111", rx: "7", ry: "12", fill: "#6658a6" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "m115 129 6 4 6-4", strokeLinecap: "round" })), /* @__PURE__ */ import_react15.default.createElement("g", { fill: "#fff" }, /* @__PURE__ */ import_react15.default.createElement("circle", { cx: "99", cy: "107", r: "3" }), /* @__PURE__ */ import_react15.default.createElement("circle", { cx: "139", cy: "107", r: "3" })), /* @__PURE__ */ import_react15.default.createElement("g", { fill: "#ff9ec8", opacity: ".65" }, /* @__PURE__ */ import_react15.default.createElement("ellipse", { cx: "87", cy: "125", rx: "8", ry: "4" }), /* @__PURE__ */ import_react15.default.createElement("ellipse", { cx: "154", cy: "125", rx: "8", ry: "4" })), /* @__PURE__ */ import_react15.default.createElement("path", { d: "m28 48 4 12 12 4-12 4-4 12-4-12-12-4 12-4zM214 107l3 9 9 3-9 3-3 9-3-9-9-3 9-3z", fill: "#94efdf" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "m202 58 4 7 8 2-6 6 1 8-7-4-8 4 2-8-6-6 8-2z", fill: "#ffb0d5" }));
+  return /* @__PURE__ */ import_react16.default.createElement("svg", { className: "gal-anime-mascot", viewBox: "0 0 240 180", fill: "none", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ import_react16.default.createElement("g", { stroke: "#342448", strokeWidth: "3", strokeLinejoin: "round" }, /* @__PURE__ */ import_react16.default.createElement("path", { d: "M52 164c-12-42-8-92 25-112l-7-34 36 17c25-5 42-1 58 10l28-19-2 43c19 26 16 64 3 95", fill: "#b9a8f0" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m76 27 7 27 17-12zM183 37l-20 17 18 13z", fill: "#ffaccf" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "M74 90c0-36 82-39 90 0v29c-2 34-70 40-88 4z", fill: "#ffe9e3" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "M68 100c-2-45 14-58 47-56 35-3 58 19 56 56l-23-29-14 23-9-27-24 29-1-21-25 32", fill: "#d9caff" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "M78 157c8-15 26-19 43-19s35 6 44 21l9 21H67z", fill: "#42426b" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m101 143 20 18 20-18M117 161l-5 19m14-19 6 19", stroke: "#92efe1" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "M61 99V84c0-63 119-63 119 0v16", stroke: "#93efe1", strokeWidth: "9" }), /* @__PURE__ */ import_react16.default.createElement("rect", { x: "54", y: "90", width: "19", height: "37", rx: "8", fill: "#ff9eca" }), /* @__PURE__ */ import_react16.default.createElement("rect", { x: "169", y: "90", width: "19", height: "37", rx: "8", fill: "#ff9eca" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "M177 126c0 12-8 17-25 17", stroke: "#93efe1" }), /* @__PURE__ */ import_react16.default.createElement("ellipse", { cx: "101", cy: "111", rx: "7", ry: "12", fill: "#6658a6" }), /* @__PURE__ */ import_react16.default.createElement("ellipse", { cx: "141", cy: "111", rx: "7", ry: "12", fill: "#6658a6" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m115 129 6 4 6-4", strokeLinecap: "round" })), /* @__PURE__ */ import_react16.default.createElement("g", { fill: "#fff" }, /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "99", cy: "107", r: "3" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "139", cy: "107", r: "3" })), /* @__PURE__ */ import_react16.default.createElement("g", { fill: "#ff9ec8", opacity: ".65" }, /* @__PURE__ */ import_react16.default.createElement("ellipse", { cx: "87", cy: "125", rx: "8", ry: "4" }), /* @__PURE__ */ import_react16.default.createElement("ellipse", { cx: "154", cy: "125", rx: "8", ry: "4" })), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m28 48 4 12 12 4-12 4-4 12-4-12-12-4 12-4zM214 107l3 9 9 3-9 3-3 9-3-9-9-3 9-3z", fill: "#94efdf" }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m202 58 4 7 8 2-6 6 1 8-7-4-8 4 2-8-6-6 8-2z", fill: "#ffb0d5" }));
 }
 
 // src/client/paper-browser.jsx
-var import_react16 = __toESM(require("react"), 1);
+var import_react17 = __toESM(require("react"), 1);
 var TYPES = {
   skill: { name: "Skill", color: "#8063ad", tint: "#ede7f7" },
   agent: { name: "Agent", color: "#4f7fa9", tint: "#e3edf6" },
@@ -13852,11 +14226,11 @@ var palette = (r) => ({
 });
 var date = (value, l) => value ? new Date(value).toLocaleDateString(l.language) : l("\u672A\u8BB0\u5F55");
 function PaperCover({ resource, className = "" }) {
-  return /* @__PURE__ */ import_react16.default.createElement("div", { className: `pb-cover ${className}`, style: palette(resource) }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-cover-label" }, resource.type.toUpperCase(), " / GALLERY"), /* @__PURE__ */ import_react16.default.createElement(PaperArt, { type: resource.type }), /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-cover-code" }, TYPES[resource.type]?.name, " COLLECTION"));
+  return /* @__PURE__ */ import_react17.default.createElement("div", { className: `pb-cover ${className}`, style: palette(resource) }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-cover-label" }, resource.type.toUpperCase(), " / GALLERY"), /* @__PURE__ */ import_react17.default.createElement(PaperArt, { type: resource.type }), /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-cover-code" }, TYPES[resource.type]?.name, " COLLECTION"));
 }
 function PaperArt({ type }) {
   const c = TYPES[type]?.color || "#8063ad";
-  return /* @__PURE__ */ import_react16.default.createElement(
+  return /* @__PURE__ */ import_react17.default.createElement(
     "svg",
     {
       viewBox: "0 0 360 170",
@@ -13864,7 +14238,7 @@ function PaperArt({ type }) {
       "aria-hidden": "true",
       fill: "none"
     },
-    type === "skill" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "235", cy: "73", r: "65", fill: c, opacity: ".08" }), /* @__PURE__ */ import_react16.default.createElement("g", { transform: "translate(116 22) rotate(-8 60 60)" }, /* @__PURE__ */ import_react16.default.createElement(
+    type === "skill" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "235", cy: "73", r: "65", fill: c, opacity: ".08" }), /* @__PURE__ */ import_react17.default.createElement("g", { transform: "translate(116 22) rotate(-8 60 60)" }, /* @__PURE__ */ import_react17.default.createElement(
       "rect",
       {
         x: "-17",
@@ -13875,7 +14249,7 @@ function PaperArt({ type }) {
         fill: c,
         opacity: ".13"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("rect", { width: "96", height: "110", rx: "7", fill: "#fff" }), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement("rect", { width: "96", height: "110", rx: "7", fill: "#fff" }), /* @__PURE__ */ import_react17.default.createElement(
       "rect",
       {
         x: "16",
@@ -13886,7 +14260,7 @@ function PaperArt({ type }) {
         fill: c,
         opacity: ".6"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "M16 43h62M16 56h45M16 69h62M16 82h35",
@@ -13894,21 +14268,21 @@ function PaperArt({ type }) {
         strokeWidth: "3",
         opacity: ".35"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "87", cy: "92", r: "22", fill: c }), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m78 92 7 7 13-15", stroke: "white", strokeWidth: "3" }))),
-    type === "agent" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("ellipse", { cx: "180", cy: "136", rx: "66", ry: "8", fill: c, opacity: ".1" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "180", cy: "77", r: "64", stroke: c, strokeOpacity: ".12" }), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "87", cy: "92", r: "22", fill: c }), /* @__PURE__ */ import_react17.default.createElement("path", { d: "m78 92 7 7 13-15", stroke: "white", strokeWidth: "3" }))),
+    type === "agent" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("ellipse", { cx: "180", cy: "136", rx: "66", ry: "8", fill: c, opacity: ".1" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "180", cy: "77", r: "64", stroke: c, strokeOpacity: ".12" }), /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "M124 145c2-33 27-47 56-47s54 14 56 47",
         fill: c,
         opacity: ".3"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "180", cy: "62", r: "34", fill: "white" }), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "180", cy: "62", r: "34", fill: "white" }), /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "M148 60c-2-25 30-49 55-29 10 8 13 20 10 35-7-4-16-14-18-22-10 12-28 17-47 16",
         fill: c
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("path", { d: "M167 77c7 7 16 7 24 0", stroke: c, strokeWidth: "2" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "169", cy: "65", r: "2", fill: c }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "192", cy: "65", r: "2", fill: c }), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement("path", { d: "M167 77c7 7 16 7 24 0", stroke: c, strokeWidth: "2" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "169", cy: "65", r: "2", fill: c }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "192", cy: "65", r: "2", fill: c }), /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "m245 33 3 9 10 3-10 3-3 10-3-10-10-3 10-3z",
@@ -13916,15 +14290,15 @@ function PaperArt({ type }) {
         opacity: ".6"
       }
     )),
-    type === "mcp" && /* @__PURE__ */ import_react16.default.createElement("g", { stroke: c }, /* @__PURE__ */ import_react16.default.createElement(
+    type === "mcp" && /* @__PURE__ */ import_react17.default.createElement("g", { stroke: c }, /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "M105 100 163 49l80 20-39 58-99-27 138-31M163 49l41 78",
         strokeWidth: "1.6",
         opacity: ".4"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "163", cy: "49", r: "13", fill: "#fff" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "105", cy: "100", r: "17", fill: c, stroke: "none" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "243", cy: "69", r: "22", fill: "#fff" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "204", cy: "127", r: "9", fill: c, stroke: "none" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "243", cy: "69", r: "10", strokeDasharray: "2 3" }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "174", cy: "83", r: "65", opacity: ".15" })),
-    type === "workflow" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "163", cy: "49", r: "13", fill: "#fff" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "105", cy: "100", r: "17", fill: c, stroke: "none" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "243", cy: "69", r: "22", fill: "#fff" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "204", cy: "127", r: "9", fill: c, stroke: "none" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "243", cy: "69", r: "10", strokeDasharray: "2 3" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "174", cy: "83", r: "65", opacity: ".15" })),
+    type === "workflow" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "M90 65h85v54h82M175 65h82",
@@ -13932,7 +14306,7 @@ function PaperArt({ type }) {
         strokeWidth: "2",
         opacity: ".5"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("g", { fill: "white" }, /* @__PURE__ */ import_react16.default.createElement("rect", { x: "53", y: "42", width: "78", height: "44", rx: "8" }), /* @__PURE__ */ import_react16.default.createElement("rect", { x: "215", y: "42", width: "78", height: "44", rx: "8" })), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m237 98 23 22-23 22-23-22z", fill: c }), /* @__PURE__ */ import_react16.default.createElement("circle", { cx: "77", cy: "64", r: "7", fill: c, opacity: ".5" }), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react17.default.createElement("g", { fill: "white" }, /* @__PURE__ */ import_react17.default.createElement("rect", { x: "53", y: "42", width: "78", height: "44", rx: "8" }), /* @__PURE__ */ import_react17.default.createElement("rect", { x: "215", y: "42", width: "78", height: "44", rx: "8" })), /* @__PURE__ */ import_react17.default.createElement("path", { d: "m237 98 23 22-23 22-23-22z", fill: c }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "77", cy: "64", r: "7", fill: c, opacity: ".5" }), /* @__PURE__ */ import_react17.default.createElement(
       "path",
       {
         d: "M92 59h24M92 68h16M230 59h48M230 69h30",
@@ -13940,12 +14314,12 @@ function PaperArt({ type }) {
         strokeWidth: "3",
         opacity: ".35"
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("path", { d: "m235 114 4 5-4 5", stroke: "white", strokeWidth: "2" }))
+    ), /* @__PURE__ */ import_react17.default.createElement("path", { d: "m235 114 4 5-4 5", stroke: "white", strokeWidth: "2" }))
   );
 }
 function PaperCard({ resource: r, busy, onOpen }) {
   const l = useGalleryText();
-  return /* @__PURE__ */ import_react16.default.createElement(
+  return /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       className: "pb-card",
@@ -13953,8 +14327,8 @@ function PaperCard({ resource: r, busy, onOpen }) {
       onClick: () => onOpen(r),
       "aria-label": l("\u67E5\u770B {0}", r.name)
     },
-    /* @__PURE__ */ import_react16.default.createElement(PaperCover, { resource: r }),
-    /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-card-content" }, /* @__PURE__ */ import_react16.default.createElement("h3", null, r.name), /* @__PURE__ */ import_react16.default.createElement("p", { className: "pb-desc" }, r.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-tags" }, r.tags?.slice(0, 3).map((t) => /* @__PURE__ */ import_react16.default.createElement("span", { key: t }, t))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-card-foot" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-mini-avatar", style: palette(r) }, [...author(r, l)][0]?.toUpperCase()), /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-author" }, author(r, l)), /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-uses", title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, "\u2197 ", count(r, l), l(" \u6B21\u8C03\u7528"))))
+    /* @__PURE__ */ import_react17.default.createElement(PaperCover, { resource: r }),
+    /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-card-content" }, /* @__PURE__ */ import_react17.default.createElement("h3", null, r.name), /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-desc" }, r.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-tags" }, r.tags?.slice(0, 3).map((t) => /* @__PURE__ */ import_react17.default.createElement("span", { key: t }, t))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-card-foot" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-mini-avatar", style: palette(r) }, [...author(r, l)][0]?.toUpperCase()), /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-author" }, author(r, l)), /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-uses", title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, "\u2197 ", count(r, l), l(" \u6B21\u8C03\u7528"))))
   );
 }
 function PaperBrowser({
@@ -13972,19 +14346,19 @@ function PaperBrowser({
   onToggleDark
 }) {
   const l = useGalleryText();
-  const [view, setView] = (0, import_react16.useState)("discover");
-  const [q, setQ] = (0, import_react16.useState)("");
-  const [tag, setTag] = (0, import_react16.useState)("");
-  const [sort, setSort] = (0, import_react16.useState)("usage");
-  const [rows, setRows] = (0, import_react16.useState)([]);
-  const [loading, setLoading] = (0, import_react16.useState)(true);
-  const [loadError, setLoadError] = (0, import_react16.useState)(false);
-  const [page, setPage] = (0, import_react16.useState)(0);
-  const search = (0, import_react16.useRef)(null);
-  (0, import_react16.useEffect)(() => {
+  const [view, setView] = (0, import_react17.useState)("discover");
+  const [q, setQ] = (0, import_react17.useState)("");
+  const [tag, setTag] = (0, import_react17.useState)("");
+  const [sort, setSort] = (0, import_react17.useState)("usage");
+  const [rows, setRows] = (0, import_react17.useState)([]);
+  const [loading, setLoading] = (0, import_react17.useState)(true);
+  const [loadError, setLoadError] = (0, import_react17.useState)(false);
+  const [page, setPage] = (0, import_react17.useState)(0);
+  const search = (0, import_react17.useRef)(null);
+  (0, import_react17.useEffect)(() => {
     setPage(0);
   }, [refresh, status?.storage?.activeLibraryId]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     let live = true;
     setLoading(true);
     setLoadError(false);
@@ -14014,7 +14388,7 @@ function PaperBrowser({
       live = false;
     };
   }, [remote, refresh, status?.storage?.activeLibraryId, onError]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     const shortcut = (e) => {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("[data-gallery-modal]"))
         return;
@@ -14048,7 +14422,7 @@ function PaperBrowser({
   const featured = top("workflow")[0];
   const username = status?.storage?.username || l("\u672C\u5730\u7528\u6237");
   const category = TYPES[view];
-  const nav = (key, label, icon) => /* @__PURE__ */ import_react16.default.createElement(
+  const nav = (key, label, icon) => /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       key,
@@ -14056,11 +14430,11 @@ function PaperBrowser({
       "aria-pressed": view === key,
       onClick: () => choose(key)
     },
-    /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: icon, size: 18 }),
-    /* @__PURE__ */ import_react16.default.createElement("span", null, l(label)),
-    key !== "discover" && /* @__PURE__ */ import_react16.default.createElement("small", null, rows.filter((r) => key === "all" || r.type === key).length)
+    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: icon, size: 18 }),
+    /* @__PURE__ */ import_react17.default.createElement("span", null, l(label)),
+    key !== "discover" && /* @__PURE__ */ import_react17.default.createElement("small", null, rows.filter((r) => key === "all" || r.type === key).length)
   );
-  return /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-app" }, /* @__PURE__ */ import_react16.default.createElement("aside", { className: "pb-sidebar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-brand" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-brand-symbol" }, "g."), "Gallery"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-side-label" }, "WORKSPACE"), nav("discover", l("\u53D1\u73B0\u8D44\u6E90"), "grid"), nav("all", l("\u5168\u90E8\u8D44\u6E90"), "grid"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-side-label" }, "COLLECTIONS"), /* @__PURE__ */ import_react16.default.createElement("nav", { className: "pb-side-categories", "aria-label": l("\u8D44\u6E90\u5206\u7C7B") }, Object.entries(TYPES).map(([key, t]) => nav(key, t.name, key))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-profile" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-avatar" }, [...username].slice(0, 2).join("").toUpperCase()), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement("strong", null, username), /* @__PURE__ */ import_react16.default.createElement("small", null, l("\u8D44\u6E90\u5E93 \xB7 "), rows.length, l(" \u4E2A\u8D44\u6E90"))))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-workspace" }, /* @__PURE__ */ import_react16.default.createElement("header", { className: "pb-topbar" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-breadcrumb" }, l("\u5DE5\u4F5C\u533A "), /* @__PURE__ */ import_react16.default.createElement("span", null, "/ Gallery")), /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-theme-label" }, "PAPER COLLECTION"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-top-right" }, /* @__PURE__ */ import_react16.default.createElement(
+  return /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-app" }, /* @__PURE__ */ import_react17.default.createElement("aside", { className: "pb-sidebar" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-brand" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-brand-symbol" }, "g."), "Gallery"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-side-label" }, "WORKSPACE"), nav("discover", l("\u53D1\u73B0\u8D44\u6E90"), "grid"), nav("all", l("\u5168\u90E8\u8D44\u6E90"), "grid"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-side-label" }, "COLLECTIONS"), /* @__PURE__ */ import_react17.default.createElement("nav", { className: "pb-side-categories", "aria-label": l("\u8D44\u6E90\u5206\u7C7B") }, Object.entries(TYPES).map(([key, t]) => nav(key, t.name, key))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-profile" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-avatar" }, [...username].slice(0, 2).join("").toUpperCase()), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("strong", null, username), /* @__PURE__ */ import_react17.default.createElement("small", null, l("\u8D44\u6E90\u5E93 \xB7 "), rows.length, l(" \u4E2A\u8D44\u6E90"))))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-workspace" }, /* @__PURE__ */ import_react17.default.createElement("header", { className: "pb-topbar" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-breadcrumb" }, l("\u5DE5\u4F5C\u533A "), /* @__PURE__ */ import_react17.default.createElement("span", null, "/ Gallery")), /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-theme-label" }, "PAPER COLLECTION"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-top-right" }, /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       className: "pb-storage",
@@ -14068,11 +14442,11 @@ function PaperBrowser({
       disabled: busy,
       "aria-label": l("\u5B58\u50A8\u8BBE\u7F6E")
     },
-    /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "settings", size: 15 }),
-    /* @__PURE__ */ import_react16.default.createElement("span", null, l(status?.storage?.libraries?.find(
+    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "settings", size: 15 }),
+    /* @__PURE__ */ import_react17.default.createElement("span", null, l(status?.storage?.libraries?.find(
       (l2) => l2.id === status.storage.activeLibraryId
     )?.name || "\u672C\u5730\u5B58\u50A8"))
-  ), /* @__PURE__ */ import_react16.default.createElement(
+  ), /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       className: "pb-theme-button",
@@ -14081,7 +14455,7 @@ function PaperBrowser({
       title: dark ? l("\u5207\u6362\u6D45\u8272") : l("\u5207\u6362\u6DF1\u8272")
     },
     "\u25D0"
-  ), themePicker)), /* @__PURE__ */ import_react16.default.createElement("main", { className: "pb-main" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-intro" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-eyebrow" }, "YOUR TOOL COLLECTION"), /* @__PURE__ */ import_react16.default.createElement("h1", null, category?.name || (view === "all" ? l("\u5168\u90E8\u8D44\u6E90") : l("\u53D1\u73B0\u8D44\u6E90"))), /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u65B9\u6CD5\u3001\u89D2\u8272\u3001\u5DE5\u5177\u4E0E\u6D41\u7A0B\uFF0C\u5728\u8FD9\u91CC\u5404\u5C31\u5176\u4F4D\u3002"))), /* @__PURE__ */ import_react16.default.createElement("label", { className: "pb-search" }, /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "search", size: 15 }), /* @__PURE__ */ import_react16.default.createElement(
+  ), themePicker)), /* @__PURE__ */ import_react17.default.createElement("main", { className: "pb-main" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-intro" }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-eyebrow" }, "YOUR TOOL COLLECTION"), /* @__PURE__ */ import_react17.default.createElement("h1", null, category?.name || (view === "all" ? l("\u5168\u90E8\u8D44\u6E90") : l("\u53D1\u73B0\u8D44\u6E90"))), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u65B9\u6CD5\u3001\u89D2\u8272\u3001\u5DE5\u5177\u4E0E\u6D41\u7A0B\uFF0C\u5728\u8FD9\u91CC\u5404\u5C31\u5176\u4F4D\u3002"))), /* @__PURE__ */ import_react17.default.createElement("label", { className: "pb-search" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "search", size: 15 }), /* @__PURE__ */ import_react17.default.createElement(
     "input",
     {
       ref: search,
@@ -14093,11 +14467,11 @@ function PaperBrowser({
         setPage(0);
       }
     }
-  ), /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-key", "aria-hidden": "true" }, "/"))), /* @__PURE__ */ import_react16.default.createElement("nav", { className: "pb-tabs", "aria-label": l("\u6D4F\u89C8\u8D44\u6E90") }, [
+  ), /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-key", "aria-hidden": "true" }, "/"))), /* @__PURE__ */ import_react17.default.createElement("nav", { className: "pb-tabs", "aria-label": l("\u6D4F\u89C8\u8D44\u6E90") }, [
     ["discover", l("\u53D1\u73B0")],
     ...Object.entries(TYPES).map(([k, v]) => [k, v.name]),
     ["all", l("\u5168\u90E8")]
-  ].map(([key, label]) => /* @__PURE__ */ import_react16.default.createElement(
+  ].map(([key, label]) => /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       key,
@@ -14106,7 +14480,7 @@ function PaperBrowser({
       onClick: () => choose(key)
     },
     l(label)
-  ))), view === "discover" && !q && /* @__PURE__ */ import_react16.default.createElement("section", { className: "pb-hero" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-hero-text" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-eyebrow" }, "WORKFLOW / COLLECTION"), /* @__PURE__ */ import_react16.default.createElement("h2", null, l("\u4ECE\u8D44\u6599\u5230\u7ED3\u8BBA\uFF0C"), /* @__PURE__ */ import_react16.default.createElement("br", null), l("\u8BA9\u534F\u4F5C\u6709\u4E00\u6761\u6E05\u6670\u7684\u8DEF\u7EBF\u3002")), /* @__PURE__ */ import_react16.default.createElement("p", null, featured ? `${featured.name} \xB7 ${featured.description || l("\u67E5\u770B\u5DE5\u4F5C\u6D41\u4E2D\u7684\u5206\u5DE5\u4E0E\u534F\u4F5C")}` : l("\u8FDE\u63A5\u65B9\u6CD5\u3001\u89D2\u8272\u4E0E\u5DE5\u5177\uFF0C\u6784\u5EFA\u4F60\u7684\u5DE5\u4F5C\u6D41\u3002")), /* @__PURE__ */ import_react16.default.createElement(
+  ))), view === "discover" && !q && /* @__PURE__ */ import_react17.default.createElement("section", { className: "pb-hero" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-hero-text" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-eyebrow" }, "WORKFLOW / COLLECTION"), /* @__PURE__ */ import_react17.default.createElement("h2", null, l("\u4ECE\u8D44\u6599\u5230\u7ED3\u8BBA\uFF0C"), /* @__PURE__ */ import_react17.default.createElement("br", null), l("\u8BA9\u534F\u4F5C\u6709\u4E00\u6761\u6E05\u6670\u7684\u8DEF\u7EBF\u3002")), /* @__PURE__ */ import_react17.default.createElement("p", null, featured ? `${featured.name} \xB7 ${featured.description || l("\u67E5\u770B\u5DE5\u4F5C\u6D41\u4E2D\u7684\u5206\u5DE5\u4E0E\u534F\u4F5C")}` : l("\u8FDE\u63A5\u65B9\u6CD5\u3001\u89D2\u8272\u4E0E\u5DE5\u5177\uFF0C\u6784\u5EFA\u4F60\u7684\u5DE5\u4F5C\u6D41\u3002")), /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       className: "pb-hero-link",
@@ -14114,8 +14488,8 @@ function PaperBrowser({
       onClick: () => featured ? onOpen(featured) : choose("workflow")
     },
     featured ? l("\u67E5\u770B\u6D41\u7A0B") : l("\u6D4F\u89C8 Workflow"),
-    /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "arrow", size: 15 })
-  )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-hero-art" }, /* @__PURE__ */ import_react16.default.createElement(PaperArt, { type: "workflow" }))), view === "discover" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-section-title" }, /* @__PURE__ */ import_react16.default.createElement("h2", null, l("\u5206\u7C7B\u8C03\u7528\u699C "), /* @__PURE__ */ import_react16.default.createElement("small", null, l("\u6309\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570"))), /* @__PURE__ */ import_react16.default.createElement("span", null, l("\u6BCF\u7C7B TOP 3"))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-rank-grid" }, Object.entries(TYPES).map(([key, t]) => /* @__PURE__ */ import_react16.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "arrow", size: 15 })
+  )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-hero-art" }, /* @__PURE__ */ import_react17.default.createElement(PaperArt, { type: "workflow" }))), view === "discover" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-section-title" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, l("\u5206\u7C7B\u8C03\u7528\u699C "), /* @__PURE__ */ import_react17.default.createElement("small", null, l("\u6309\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570"))), /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u6BCF\u7C7B TOP 3"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-rank-grid" }, Object.entries(TYPES).map(([key, t]) => /* @__PURE__ */ import_react17.default.createElement(
     "section",
     {
       className: "pb-rank-panel",
@@ -14123,8 +14497,8 @@ function PaperBrowser({
       style: { "--pb-color": t.color, "--pb-tint": t.tint },
       "aria-label": l("{0} \u8C03\u7528\u699C", t.name)
     },
-    /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-rank-head" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-rank-icon" }, /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: key, size: 17 })), /* @__PURE__ */ import_react16.default.createElement("h3", null, t.name), /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-rank-arrow" }, "\u2197")),
-    loading ? /* @__PURE__ */ import_react16.default.createElement("p", { className: "pb-rank-empty" }, l("\u6B63\u5728\u52A0\u8F7D\u2026")) : top(key).length ? top(key).map((r, i) => /* @__PURE__ */ import_react16.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-rank-head" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-rank-icon" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: key, size: 17 })), /* @__PURE__ */ import_react17.default.createElement("h3", null, t.name), /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-rank-arrow" }, "\u2197")),
+    loading ? /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-rank-empty" }, l("\u6B63\u5728\u52A0\u8F7D\u2026")) : top(key).length ? top(key).map((r, i) => /* @__PURE__ */ import_react17.default.createElement(
       "button",
       {
         key: r.id,
@@ -14132,11 +14506,11 @@ function PaperBrowser({
         disabled: busy,
         onClick: () => onOpen(r)
       },
-      /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-rank-number" }, i + 1),
-      /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-rank-info" }, /* @__PURE__ */ import_react16.default.createElement("strong", null, r.name), /* @__PURE__ */ import_react16.default.createElement("small", null, author(r, l))),
-      /* @__PURE__ */ import_react16.default.createElement("span", { className: "pb-rank-count", title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, count(r, l))
-    )) : /* @__PURE__ */ import_react16.default.createElement("p", { className: "pb-rank-empty" }, loadError ? l("\u52A0\u8F7D\u5931\u8D25") : l("\u6682\u65E0\u8D44\u6E90")),
-    /* @__PURE__ */ import_react16.default.createElement(
+      /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-rank-number" }, i + 1),
+      /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-rank-info" }, /* @__PURE__ */ import_react17.default.createElement("strong", null, r.name), /* @__PURE__ */ import_react17.default.createElement("small", null, author(r, l))),
+      /* @__PURE__ */ import_react17.default.createElement("span", { className: "pb-rank-count", title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, count(r, l))
+    )) : /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-rank-empty" }, loadError ? l("\u52A0\u8F7D\u5931\u8D25") : l("\u6682\u65E0\u8D44\u6E90")),
+    /* @__PURE__ */ import_react17.default.createElement(
       "button",
       {
         className: "pb-rank-more",
@@ -14146,17 +14520,17 @@ function PaperBrowser({
       rows.filter((r) => r.type === key).length,
       l(" \u4E2A\u8D44\u6E90 \u2192")
     )
-  )))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-section-title" }, /* @__PURE__ */ import_react16.default.createElement("h2", null, category ? l("{0} \u8D44\u6E90", category.name) : l("\u8D44\u6E90\u4E00\u89C8"), /* @__PURE__ */ import_react16.default.createElement("small", null, filtered.length, l(" \u4E2A\u8D44\u6E90"))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-list-actions" }, category && /* @__PURE__ */ import_react16.default.createElement(
+  )))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-section-title" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, category ? l("{0} \u8D44\u6E90", category.name) : l("\u8D44\u6E90\u4E00\u89C8"), /* @__PURE__ */ import_react17.default.createElement("small", null, filtered.length, l(" \u4E2A\u8D44\u6E90"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-list-actions" }, category && /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       className: "pb-primary",
       disabled: busy,
       onClick: () => onCreate(view)
     },
-    /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "plus", size: 16 }),
+    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "plus", size: 16 }),
     l("\u65B0\u5EFA "),
     category.name
-  ), /* @__PURE__ */ import_react16.default.createElement(
+  ), /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       className: "pb-refresh",
@@ -14165,8 +14539,8 @@ function PaperBrowser({
       disabled: busy || loading,
       onClick: onRefresh
     },
-    /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "refresh", size: 16 })
-  ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-filter-bar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-tag-filters", "aria-label": l("\u6807\u7B7E\u7B5B\u9009") }, /* @__PURE__ */ import_react16.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "refresh", size: 16 })
+  ))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-filter-bar" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-tag-filters", "aria-label": l("\u6807\u7B7E\u7B5B\u9009") }, /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       "aria-pressed": !tag,
@@ -14177,7 +14551,7 @@ function PaperBrowser({
       }
     },
     l("\u5168\u90E8\u6807\u7B7E")
-  ), tags.map((t) => /* @__PURE__ */ import_react16.default.createElement(
+  ), tags.map((t) => /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       key: t,
@@ -14189,7 +14563,7 @@ function PaperBrowser({
       }
     },
     t
-  ))), /* @__PURE__ */ import_react16.default.createElement(
+  ))), /* @__PURE__ */ import_react17.default.createElement(
     "select",
     {
       "aria-label": l("\u8D44\u6E90\u6392\u5E8F"),
@@ -14199,9 +14573,9 @@ function PaperBrowser({
         setPage(0);
       }
     },
-    /* @__PURE__ */ import_react16.default.createElement("option", { value: "usage" }, l("\u8C03\u7528\u6700\u591A \u2193")),
-    /* @__PURE__ */ import_react16.default.createElement("option", { value: "updated" }, l("\u6700\u8FD1\u66F4\u65B0 \u2193"))
-  )), loading ? /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-empty", role: "status" }, l("\u6B63\u5728\u52A0\u8F7D\u8D44\u6E90\u2026")) : loadError ? /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-empty" }, /* @__PURE__ */ import_react16.default.createElement("h3", null, l("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25")), /* @__PURE__ */ import_react16.default.createElement("button", { onClick: onRefresh }, l("\u91CD\u65B0\u52A0\u8F7D"))) : !filtered.length ? /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-empty" }, /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: category ? view : "search", size: 36 }), /* @__PURE__ */ import_react16.default.createElement("h3", null, q || tag ? l("\u6CA1\u6709\u627E\u5230\u5339\u914D\u7684\u8D44\u6E90") : l("\u8FD9\u91CC\u8FD8\u6CA1\u6709\u8D44\u6E90")), /* @__PURE__ */ import_react16.default.createElement("p", null, q || tag ? l("\u6362\u4E00\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u540E\u518D\u8BD5\u8BD5\u3002") : l("\u9009\u62E9\u5206\u7C7B\uFF0C\u521B\u5EFA\u4F60\u7684\u7B2C\u4E00\u4E2A\u8D44\u6E90\u3002")), (q || tag) && /* @__PURE__ */ import_react16.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement("option", { value: "usage" }, l("\u8C03\u7528\u6700\u591A \u2193")),
+    /* @__PURE__ */ import_react17.default.createElement("option", { value: "updated" }, l("\u6700\u8FD1\u66F4\u65B0 \u2193"))
+  )), loading ? /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-empty", role: "status" }, l("\u6B63\u5728\u52A0\u8F7D\u8D44\u6E90\u2026")) : loadError ? /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-empty" }, /* @__PURE__ */ import_react17.default.createElement("h3", null, l("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25")), /* @__PURE__ */ import_react17.default.createElement("button", { onClick: onRefresh }, l("\u91CD\u65B0\u52A0\u8F7D"))) : !filtered.length ? /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-empty" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: category ? view : "search", size: 36 }), /* @__PURE__ */ import_react17.default.createElement("h3", null, q || tag ? l("\u6CA1\u6709\u627E\u5230\u5339\u914D\u7684\u8D44\u6E90") : l("\u8FD9\u91CC\u8FD8\u6CA1\u6709\u8D44\u6E90")), /* @__PURE__ */ import_react17.default.createElement("p", null, q || tag ? l("\u6362\u4E00\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u540E\u518D\u8BD5\u8BD5\u3002") : l("\u9009\u62E9\u5206\u7C7B\uFF0C\u521B\u5EFA\u4F60\u7684\u7B2C\u4E00\u4E2A\u8D44\u6E90\u3002")), (q || tag) && /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       onClick: () => {
@@ -14211,7 +14585,7 @@ function PaperBrowser({
       }
     },
     l("\u6E05\u9664\u7B5B\u9009")
-  )) : /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-cards" }, filtered.slice(page * 24, page * 24 + 24).map((r) => /* @__PURE__ */ import_react16.default.createElement(
+  )) : /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-cards" }, filtered.slice(page * 24, page * 24 + 24).map((r) => /* @__PURE__ */ import_react17.default.createElement(
     PaperCard,
     {
       key: r.id,
@@ -14219,14 +14593,14 @@ function PaperBrowser({
       busy,
       onOpen
     }
-  ))), filtered.length > 24 && /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-pagination" }, /* @__PURE__ */ import_react16.default.createElement("button", { disabled: !page, onClick: () => setPage((p) => p - 1) }, l("\u4E0A\u4E00\u9875")), /* @__PURE__ */ import_react16.default.createElement("span", null, page + 1, " / ", Math.ceil(filtered.length / 24)), /* @__PURE__ */ import_react16.default.createElement(
+  ))), filtered.length > 24 && /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-pagination" }, /* @__PURE__ */ import_react17.default.createElement("button", { disabled: !page, onClick: () => setPage((p) => p - 1) }, l("\u4E0A\u4E00\u9875")), /* @__PURE__ */ import_react17.default.createElement("span", null, page + 1, " / ", Math.ceil(filtered.length / 24)), /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       disabled: (page + 1) * 24 >= filtered.length,
       onClick: () => setPage((p) => p + 1)
     },
     l("\u4E0B\u4E00\u9875")
-  )), /* @__PURE__ */ import_react16.default.createElement("footer", { className: "pb-footer" }, /* @__PURE__ */ import_react16.default.createElement("span", null, "Gallery / Resource Browser"), /* @__PURE__ */ import_react16.default.createElement("span", null, l("\u7EB8\u5883 \xB7 Paper"))))));
+  )), /* @__PURE__ */ import_react17.default.createElement("footer", { className: "pb-footer" }, /* @__PURE__ */ import_react17.default.createElement("span", null, "Gallery / Resource Browser"), /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u7EB8\u5883 \xB7 Paper"))))));
 }
 function PaperDetail({
   resource: r,
@@ -14239,8 +14613,8 @@ function PaperDetail({
   onPublish
 }) {
   const l = useGalleryText();
-  const [tab, setTab] = (0, import_react16.useState)("overview");
-  const [guide, setGuide] = (0, import_react16.useState)(false);
+  const [tab, setTab] = (0, import_react17.useState)("overview");
+  const [guide, setGuide] = (0, import_react17.useState)(false);
   const files = r.files || [];
   const mainFile = files.find(
     (f) => /(^|\/)(SKILL\.md|AGENT\.md|agent\.md|mcp\.json|workflow\.json)$/.test(
@@ -14253,7 +14627,7 @@ function PaperDetail({
     agent: l("\u5728\u4F1A\u8BDD\u4E2D\u8BF7\u6C42\u4F7F\u7528 Gallery Agent\u300C{0}\u300D\u6267\u884C\u4EFB\u52A1\u3002\u5BBF\u4E3B\u9700\u542F\u7528 gallery_agent_list\u3001gallery_agent_run \u53CA\u5B50 Agent \u529F\u80FD\u3002", r.name),
     mcp: l("MCP \u901A\u8FC7\u5BBF\u4E3B\u6CE8\u518C\u4E3A mcp__<serverName>__<tool> \u5DE5\u5177\uFF1B\u8BA4\u8BC1\u4FE1\u606F\u5728\u7F16\u8F91\u5411\u5BFC\u4E2D\u76F4\u63A5\u586B\u5199\uFF0C\u65E0\u9700\u9884\u5148\u8BBE\u7F6E\u5BBF\u4E3B\u73AF\u5883\u53D8\u91CF\u3002")
   };
-  return /* @__PURE__ */ import_react16.default.createElement(Modal, { variant: "paper-detail", onClose: () => !busy && onClose() }, /* @__PURE__ */ import_react16.default.createElement(
+  return /* @__PURE__ */ import_react17.default.createElement(Modal, { variant: "paper-detail", onClose: () => !busy && onClose() }, /* @__PURE__ */ import_react17.default.createElement(
     "section",
     {
       className: "pb-drawer",
@@ -14262,9 +14636,9 @@ function PaperDetail({
       "aria-label": l("\u8D44\u6E90\u8BE6\u60C5"),
       tabIndex: -1
     },
-    /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-drawer-top" }, /* @__PURE__ */ import_react16.default.createElement("span", null, TYPES[r.type]?.name, l(" / \u8D44\u6E90\u8BE6\u60C5")), /* @__PURE__ */ import_react16.default.createElement("button", { disabled: busy, onClick: onClose, "aria-label": l("\u5173\u95ED\u8BE6\u60C5") }, /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "close", size: 17 }))),
-    /* @__PURE__ */ import_react16.default.createElement(PaperCover, { resource: r, className: "pb-drawer-cover" }),
-    /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-drawer-content" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-eyebrow" }, r.type.toUpperCase(), " \xB7 GALLERY RESOURCE"), /* @__PURE__ */ import_react16.default.createElement("h2", null, r.name), /* @__PURE__ */ import_react16.default.createElement("p", { className: "pb-drawer-description" }, r.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-detail-meta" }, /* @__PURE__ */ import_react16.default.createElement("span", null, l("\u4F5C\u8005 "), author(r, l)), /* @__PURE__ */ import_react16.default.createElement("span", { title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, "\u2197 ", count(r, l), l(" \u6B21\u8C03\u7528")), /* @__PURE__ */ import_react16.default.createElement("span", null, l("\u66F4\u65B0\u4E8E "), date(r.updatedAt, l))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-detail-actions" }, r.type === "workflow" ? files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react16.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-drawer-top" }, /* @__PURE__ */ import_react17.default.createElement("span", null, TYPES[r.type]?.name, l(" / \u8D44\u6E90\u8BE6\u60C5")), /* @__PURE__ */ import_react17.default.createElement("button", { disabled: busy, onClick: onClose, "aria-label": l("\u5173\u95ED\u8BE6\u60C5") }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "close", size: 17 }))),
+    /* @__PURE__ */ import_react17.default.createElement(PaperCover, { resource: r, className: "pb-drawer-cover" }),
+    /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-drawer-content" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-eyebrow" }, r.type.toUpperCase(), " \xB7 GALLERY RESOURCE"), /* @__PURE__ */ import_react17.default.createElement("h2", null, r.name), /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-drawer-description" }, r.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-meta" }, /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u4F5C\u8005 "), author(r, l)), /* @__PURE__ */ import_react17.default.createElement("span", { title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, "\u2197 ", count(r, l), l(" \u6B21\u8C03\u7528")), /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u66F4\u65B0\u4E8E "), date(r.updatedAt, l))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-actions" }, r.type === "workflow" ? files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react17.default.createElement(
       "button",
       {
         className: "pb-primary",
@@ -14272,7 +14646,7 @@ function PaperDetail({
         onClick: onPublish
       },
       l("\u6CE8\u518C\u5230 TeamFlow \u2197")
-    ) : /* @__PURE__ */ import_react16.default.createElement(
+    ) : /* @__PURE__ */ import_react17.default.createElement(
       "button",
       {
         className: "pb-primary",
@@ -14280,10 +14654,10 @@ function PaperDetail({
         onClick: () => setGuide((v) => !v)
       },
       l("\u67E5\u770B\u8C03\u7528\u65B9\u5F0F \u2197")
-    ), r.canEdit && /* @__PURE__ */ import_react16.default.createElement("button", { disabled: busy, onClick: onEdit }, l("\u7F16\u8F91")), /* @__PURE__ */ import_react16.default.createElement("button", { onClick: onExport }, l("\u5BFC\u51FA")), r.canDelete && /* @__PURE__ */ import_react16.default.createElement("button", { className: "pb-delete", disabled: busy, onClick: onDelete }, l("\u5220\u9664"))), guide && /* @__PURE__ */ import_react16.default.createElement("p", { className: "pb-instruction", role: "status" }, instructions[r.type]), error && /* @__PURE__ */ import_react16.default.createElement("p", { role: "alert", className: "gal-error" }, l(error)), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-detail-tabs", role: "tablist", "aria-label": l("\u8BE6\u60C5\u5185\u5BB9") }, [
+    ), r.canEdit && /* @__PURE__ */ import_react17.default.createElement("button", { disabled: busy, onClick: onEdit }, l("\u7F16\u8F91")), /* @__PURE__ */ import_react17.default.createElement("button", { onClick: onExport }, l("\u5BFC\u51FA")), r.canDelete && /* @__PURE__ */ import_react17.default.createElement("button", { className: "pb-delete", disabled: busy, onClick: onDelete }, l("\u5220\u9664"))), guide && /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-instruction", role: "status" }, instructions[r.type]), error && /* @__PURE__ */ import_react17.default.createElement("p", { role: "alert", className: "gal-error" }, l(error)), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-tabs", role: "tablist", "aria-label": l("\u8BE6\u60C5\u5185\u5BB9") }, [
       ["overview", l("\u6982\u89C8")],
       ["files", l("\u6587\u4EF6 {0}", files.length)]
-    ].map(([key, label], i) => /* @__PURE__ */ import_react16.default.createElement(
+    ].map(([key, label], i) => /* @__PURE__ */ import_react17.default.createElement(
       "button",
       {
         key,
@@ -14303,7 +14677,7 @@ function PaperDetail({
         }
       },
       l(label)
-    ))), /* @__PURE__ */ import_react16.default.createElement(
+    ))), /* @__PURE__ */ import_react17.default.createElement(
       "div",
       {
         className: "pb-detail-body",
@@ -14312,21 +14686,21 @@ function PaperDetail({
         "aria-labelledby": `pb-tab-${tab}`,
         tabIndex: 0
       },
-      tab === "files" ? /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u67E5\u770B\u8D44\u6E90\u5185\u7684\u6587\u4EF6\u53CA\u9644\u4EF6\u5185\u5BB9\u3002")), files.map((f) => /* @__PURE__ */ import_react16.default.createElement("details", { key: f.path, className: "pb-file" }, /* @__PURE__ */ import_react16.default.createElement("summary", null, /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "file", size: 16 }), /* @__PURE__ */ import_react16.default.createElement("span", null, f.path), /* @__PURE__ */ import_react16.default.createElement("small", null, f.bytes ?? new Blob([f.content]).size, " B")), f.encoding === "utf8" ? /* @__PURE__ */ import_react16.default.createElement("pre", null, f.content) : /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u5305\u542B\u5728\u5BFC\u51FA\u7684\u8D44\u6E90\u5305\u4E2D\u3002"))))) : /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, r.type === "mcp" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("h3", null, l("\u8FDE\u63A5\u68C0\u67E5")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-instruction" }, verification?.checkedAt ? l("\u5DF2\u901A\u8FC7\u8FDE\u63A5\u68C0\u67E5 \xB7 {0}", date(verification.checkedAt, l)) : l("\u5C1A\u672A\u9A8C\u8BC1\u8FDE\u63A5")), /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u68C0\u67E5\u7ED3\u679C\u662F\u5386\u53F2\u8BB0\u5F55\uFF0C\u4E0D\u4EE3\u8868\u670D\u52A1\u5F53\u524D\u5728\u7EBF\u3002\u53EF\u5728\u7F16\u8F91\u5411\u5BFC\u4E2D\u91CD\u65B0\u68C0\u6D4B\u3002"))), r.type === "workflow" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("h3", null, l("\u5DE5\u4F5C\u6D41")), /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u5728\u7F16\u8F91\u5411\u5BFC\u4E2D\u67E5\u770B\u4EFB\u52A1\u3001Agent\u3001\u4EBA\u5DE5\u8282\u70B9\u53CA\u8FDE\u63A5\u5173\u7CFB\u3002\u6CE8\u518C\u5230 TeamFlow \u540E\uFF0C\u53EF\u4ECE\u6A21\u677F\u5E93\u5E94\u7528\u5230\u4F1A\u8BDD\u3002")), r.metadata?.workflowCanvas?.agents?.some(
+      tab === "files" ? /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u67E5\u770B\u8D44\u6E90\u5185\u7684\u6587\u4EF6\u53CA\u9644\u4EF6\u5185\u5BB9\u3002")), files.map((f) => /* @__PURE__ */ import_react17.default.createElement("details", { key: f.path, className: "pb-file" }, /* @__PURE__ */ import_react17.default.createElement("summary", null, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "file", size: 16 }), /* @__PURE__ */ import_react17.default.createElement("span", null, f.path), /* @__PURE__ */ import_react17.default.createElement("small", null, f.bytes ?? new Blob([f.content]).size, " B")), f.encoding === "utf8" ? /* @__PURE__ */ import_react17.default.createElement("pre", null, f.content) : /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u5305\u542B\u5728\u5BFC\u51FA\u7684\u8D44\u6E90\u5305\u4E2D\u3002"))))) : /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, r.type === "mcp" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("h3", null, l("\u8FDE\u63A5\u68C0\u67E5")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-instruction" }, verification?.checkedAt ? l("\u5DF2\u901A\u8FC7\u8FDE\u63A5\u68C0\u67E5 \xB7 {0}", date(verification.checkedAt, l)) : l("\u5C1A\u672A\u9A8C\u8BC1\u8FDE\u63A5")), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u68C0\u67E5\u7ED3\u679C\u662F\u5386\u53F2\u8BB0\u5F55\uFF0C\u4E0D\u4EE3\u8868\u670D\u52A1\u5F53\u524D\u5728\u7EBF\u3002\u53EF\u5728\u7F16\u8F91\u5411\u5BFC\u4E2D\u91CD\u65B0\u68C0\u6D4B\u3002"))), r.type === "workflow" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("h3", null, l("\u5DE5\u4F5C\u6D41")), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u5728\u7F16\u8F91\u5411\u5BFC\u4E2D\u67E5\u770B\u4EFB\u52A1\u3001Agent\u3001\u4EBA\u5DE5\u8282\u70B9\u53CA\u8FDE\u63A5\u5173\u7CFB\u3002\u6CE8\u518C\u5230 TeamFlow \u540E\uFF0C\u53EF\u4ECE\u6A21\u677F\u5E93\u5E94\u7528\u5230\u4F1A\u8BDD\u3002")), r.metadata?.workflowCanvas?.agents?.some(
         (a) => a.skills?.length || a.mcps?.length
-      ) && /* @__PURE__ */ import_react16.default.createElement("p", null, l("Skill \u548C MCP \u5F15\u7528\u4FDD\u7559\u5728 Gallery \u4E2D\uFF1BTeamFlow \u6309 Agent \u8282\u70B9\u5F00\u5173\u542F\u7528\u8D44\u6E90\u3002"))), /* @__PURE__ */ import_react16.default.createElement("h3", null, r.type === "skill" ? l("\u6267\u884C\u6307\u5F15") : r.type === "agent" ? l("\u89D2\u8272\u4E0E\u804C\u8D23") : l("\u914D\u7F6E\u5185\u5BB9")), mainFile ? mainFile.encoding === "utf8" ? /* @__PURE__ */ import_react16.default.createElement("pre", { className: "pb-instruction" }, mainFile.content) : /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u4E3B\u6587\u4EF6\u4E3A\u4E8C\u8FDB\u5236\u5185\u5BB9\uFF0C\u8BF7\u5BFC\u51FA\u67E5\u770B\u3002")) : /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u6B64\u8D44\u6E90\u6CA1\u6709\u6587\u4EF6\u3002")), /* @__PURE__ */ import_react16.default.createElement("h3", null, l("\u9644\u5C5E\u6587\u4EF6")), files.filter((f) => f !== mainFile).length ? files.filter((f) => f !== mainFile).map((f) => /* @__PURE__ */ import_react16.default.createElement(
+      ) && /* @__PURE__ */ import_react17.default.createElement("p", null, l("Skill \u548C MCP \u5F15\u7528\u4FDD\u7559\u5728 Gallery \u4E2D\uFF1BTeamFlow \u6309 Agent \u8282\u70B9\u5F00\u5173\u542F\u7528\u8D44\u6E90\u3002"))), /* @__PURE__ */ import_react17.default.createElement("h3", null, r.type === "skill" ? l("\u6267\u884C\u6307\u5F15") : r.type === "agent" ? l("\u89D2\u8272\u4E0E\u804C\u8D23") : l("\u914D\u7F6E\u5185\u5BB9")), mainFile ? mainFile.encoding === "utf8" ? /* @__PURE__ */ import_react17.default.createElement("pre", { className: "pb-instruction" }, mainFile.content) : /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u4E3B\u6587\u4EF6\u4E3A\u4E8C\u8FDB\u5236\u5185\u5BB9\uFF0C\u8BF7\u5BFC\u51FA\u67E5\u770B\u3002")) : /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u6B64\u8D44\u6E90\u6CA1\u6709\u6587\u4EF6\u3002")), /* @__PURE__ */ import_react17.default.createElement("h3", null, l("\u9644\u5C5E\u6587\u4EF6")), files.filter((f) => f !== mainFile).length ? files.filter((f) => f !== mainFile).map((f) => /* @__PURE__ */ import_react17.default.createElement(
         "button",
         {
           key: f.path,
           className: "pb-file-link",
           onClick: () => setTab("files")
         },
-        /* @__PURE__ */ import_react16.default.createElement(Glyph, { name: "file", size: 16 }),
+        /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "file", size: 16 }),
         f.path,
-        /* @__PURE__ */ import_react16.default.createElement("span", null, "\u2197")
-      )) : /* @__PURE__ */ import_react16.default.createElement("p", null, l("\u6B64\u8D44\u6E90\u6CA1\u6709\u9644\u5C5E\u6587\u4EF6\u3002"))),
-      /* @__PURE__ */ import_react16.default.createElement("h3", null, l("\u6807\u7B7E")),
-      /* @__PURE__ */ import_react16.default.createElement("div", { className: "pb-tags" }, r.tags?.length ? r.tags.map((t) => /* @__PURE__ */ import_react16.default.createElement("span", { key: t }, t)) : /* @__PURE__ */ import_react16.default.createElement("span", null, l("\u65E0\u6807\u7B7E")))
+        /* @__PURE__ */ import_react17.default.createElement("span", null, "\u2197")
+      )) : /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u6B64\u8D44\u6E90\u6CA1\u6709\u9644\u5C5E\u6587\u4EF6\u3002"))),
+      /* @__PURE__ */ import_react17.default.createElement("h3", null, l("\u6807\u7B7E")),
+      /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-tags" }, r.tags?.length ? r.tags.map((t) => /* @__PURE__ */ import_react17.default.createElement("span", { key: t }, t)) : /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u65E0\u6807\u7B7E")))
     ))
   ));
 }
@@ -14389,22 +14763,22 @@ function exportResource(content) {
   );
 }
 function Icon({ size = 20 }) {
-  return /* @__PURE__ */ import_react17.default.createElement(BrandIcon, { size });
+  return /* @__PURE__ */ import_react18.default.createElement(BrandIcon, { size });
 }
 function GalleryContent({ remote }) {
   const l = useGalleryText();
-  const [theme, setTheme] = (0, import_react17.useState)(() => loadTheme(globalThis.localStorage));
-  const [paperDark, setPaperDark] = (0, import_react17.useState)(() => {
+  const [theme, setTheme] = (0, import_react18.useState)(() => loadTheme(globalThis.localStorage));
+  const [paperDark, setPaperDark] = (0, import_react18.useState)(() => {
     try {
       return globalThis.localStorage?.getItem("dsh-gallery-paper-dark") === "true";
     } catch {
       return false;
     }
   });
-  const [motionPaused, setMotionPaused] = (0, import_react17.useState)(false);
-  const [themeMenu, setThemeMenu] = (0, import_react17.useState)(false);
-  const themeMenuRef = (0, import_react17.useRef)(null);
-  (0, import_react17.useEffect)(() => {
+  const [motionPaused, setMotionPaused] = (0, import_react18.useState)(false);
+  const [themeMenu, setThemeMenu] = (0, import_react18.useState)(false);
+  const themeMenuRef = (0, import_react18.useRef)(null);
+  (0, import_react18.useEffect)(() => {
     if (!themeMenu) return;
     const closeOutside = (event) => {
       if (!themeMenuRef.current?.contains(event.target)) setThemeMenu(false);
@@ -14419,11 +14793,11 @@ function GalleryContent({ remote }) {
       document.removeEventListener("keydown", closeEscape);
     };
   }, [themeMenu]);
-  const [status, setStatus] = (0, import_react17.useState)(null), [error, setError] = (0, import_react17.useState)(""), [notice, updateNotice] = (0, import_react17.useState)(null), [busy, setBusy] = (0, import_react17.useState)(false);
+  const [status, setStatus] = (0, import_react18.useState)(null), [error, setError] = (0, import_react18.useState)(""), [notice, updateNotice] = (0, import_react18.useState)(null), [busy, setBusy] = (0, import_react18.useState)(false);
   function setNotice(message) {
     updateNotice(message ? { message } : null);
   }
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     if (!notice) return;
     const root = document.createElement("div");
     root.className = "gal gal-toast-host";
@@ -14453,17 +14827,17 @@ function GalleryContent({ remote }) {
       root.remove();
     };
   }, [notice, theme, paperDark, l]);
-  const [boards, setBoards] = (0, import_react17.useState)([]);
-  const [items, setItems] = (0, import_react17.useState)([]), [total, setTotal] = (0, import_react17.useState)(0), [type, setType] = (0, import_react17.useState)(""), [scope, setScope] = (0, import_react17.useState)("all"), [q, setQ] = (0, import_react17.useState)(""), [refresh, setRefresh] = (0, import_react17.useState)(0), [offset, setOffset] = (0, import_react17.useState)(0), [loading, setLoading] = (0, import_react17.useState)(false);
-  const [selected, setSelected] = (0, import_react17.useState)(null), [editor, setEditor] = (0, import_react17.useState)(null);
-  const [creation, setCreation] = (0, import_react17.useState)(null);
-  const [skillWizard, setSkillWizard] = (0, import_react17.useState)(false);
-  const [agentWizard, setAgentWizard] = (0, import_react17.useState)(false);
-  const [mcpWizard, setMcpWizard] = (0, import_react17.useState)(false);
-  const [workflowWizard, setWorkflowWizard] = (0, import_react17.useState)(false);
-  const [storageSettings, setStorageSettings] = (0, import_react17.useState)(null);
-  const [connectionResult, setConnectionResult] = (0, import_react17.useState)("");
-  const [confirmation, setConfirmation] = (0, import_react17.useState)(null);
+  const [boards, setBoards] = (0, import_react18.useState)([]);
+  const [items, setItems] = (0, import_react18.useState)([]), [total, setTotal] = (0, import_react18.useState)(0), [type, setType] = (0, import_react18.useState)(""), [scope, setScope] = (0, import_react18.useState)("all"), [q, setQ] = (0, import_react18.useState)(""), [refresh, setRefresh] = (0, import_react18.useState)(0), [offset, setOffset] = (0, import_react18.useState)(0), [loading, setLoading] = (0, import_react18.useState)(false);
+  const [selected, setSelected] = (0, import_react18.useState)(null), [editor, setEditor] = (0, import_react18.useState)(null);
+  const [creation, setCreation] = (0, import_react18.useState)(null);
+  const [skillWizard, setSkillWizard] = (0, import_react18.useState)(false);
+  const [agentWizard, setAgentWizard] = (0, import_react18.useState)(false);
+  const [mcpWizard, setMcpWizard] = (0, import_react18.useState)(false);
+  const [workflowWizard, setWorkflowWizard] = (0, import_react18.useState)(false);
+  const [storageSettings, setStorageSettings] = (0, import_react18.useState)(null);
+  const [connectionResult, setConnectionResult] = (0, import_react18.useState)("");
+  const [confirmation, setConfirmation] = (0, import_react18.useState)(null);
   const confirmAction = (message) => new Promise((resolve) => setConfirmation({ message, resolve }));
   function answerConfirmation(value) {
     const current = confirmation;
@@ -14482,7 +14856,7 @@ function GalleryContent({ remote }) {
       setBusy(false);
     }
   }
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     let live = true;
     call(remote, "uiStatus").then((x) => {
       if (live) {
@@ -14498,7 +14872,7 @@ function GalleryContent({ remote }) {
       live = false;
     };
   }, []);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     if (!status?.ready || theme === "folio") return;
     let live = true;
     setLoading(true);
@@ -14728,7 +15102,7 @@ function GalleryContent({ remote }) {
     setType(t);
     setOffset(0);
   };
-  const themePicker = /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-theme-picker", ref: themeMenuRef }, /* @__PURE__ */ import_react17.default.createElement(
+  const themePicker = /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-theme-picker", ref: themeMenuRef }, /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       className: "gal-icon-button",
@@ -14737,8 +15111,8 @@ function GalleryContent({ remote }) {
       title: l("\u4E3B\u9898 \xB7 {0}", l(THEMES.find((item) => item.id === theme)?.label)),
       onClick: () => setThemeMenu((open) => !open)
     },
-    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "palette", size: 20 })
-  ), themeMenu && /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-theme-menu", role: "group", "aria-label": l("\u9009\u62E9\u4E3B\u9898") }, THEMES.map((item) => /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "palette", size: 20 })
+  ), themeMenu && /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-theme-menu", role: "group", "aria-label": l("\u9009\u62E9\u4E3B\u9898") }, THEMES.map((item) => /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       key: item.id,
@@ -14749,15 +15123,15 @@ function GalleryContent({ remote }) {
         setThemeMenu(false);
       }
     },
-    /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement(
       "span",
       {
         className: `gal-theme-swatch ${item.id}`,
         "aria-hidden": "true"
       }
     ),
-    /* @__PURE__ */ import_react17.default.createElement("span", null, /* @__PURE__ */ import_react17.default.createElement("strong", null, l(item.label)), /* @__PURE__ */ import_react17.default.createElement("small", null, l(item.hint))),
-    theme === item.id && /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "check", size: 16 })
+    /* @__PURE__ */ import_react18.default.createElement("span", null, /* @__PURE__ */ import_react18.default.createElement("strong", null, l(item.label)), /* @__PURE__ */ import_react18.default.createElement("small", null, l(item.hint))),
+    theme === item.id && /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "check", size: 16 })
   ))));
   const openStorage = () => run(async () => {
     const settings = await call(remote, "uiStorageSettings");
@@ -14768,7 +15142,7 @@ function GalleryContent({ remote }) {
     const result = await verifyTeamflowRegistration(await call(remote, "uiPublishWorkflow", selected.id));
     setNotice(l("\u5DF2\u6CE8\u518C\u5E76\u786E\u8BA4 TeamFlow \u53EF\u8BFB\u53D6\uFF1A{0} v{1}\u3002\u8BF7\u91CD\u65B0\u6253\u5F00\u6A21\u677F\u5E93\u5237\u65B0\u3002", result.name, result.version));
   });
-  return /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal", lang: l.language, "data-theme": theme, "data-motion-paused": motionPaused, "data-paper-dark": paperDark }, theme === "astral" && /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-astral-sky", "aria-hidden": "true" }, /* @__PURE__ */ import_react17.default.createElement("svg", { className: "gal-astral-chart", viewBox: "0 0 540 240", fill: "none" }, /* @__PURE__ */ import_react17.default.createElement("g", { stroke: "currentColor", strokeWidth: "0.7" }, /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "270", cy: "68", r: "144" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "270", cy: "68", r: "126", strokeDasharray: "2 5" }), /* @__PURE__ */ import_react17.default.createElement("circle", { cx: "270", cy: "68", r: "106" }), /* @__PURE__ */ import_react17.default.createElement("path", { d: "M24 68h492M270 0v224M133 0l274 136M407 0L133 136", opacity: ".45" })), /* @__PURE__ */ import_react17.default.createElement("circle", { className: "gal-astral-orbit", cx: "376", cy: "68", r: "3.5", fill: "#fff4c9" }), /* @__PURE__ */ import_react17.default.createElement("path", { d: "M270 43l5 20 20 5-20 5-5 20-5-20-20-5 20-5z", fill: "#fff1c9" })), /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-astral-meteor" }), /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-astral-meteor" }), /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-astral-meteor" })), (theme !== "folio" || !status?.ready) && /* @__PURE__ */ import_react17.default.createElement("header", { className: "gal-header" }, theme === "anime" && /* @__PURE__ */ import_react17.default.createElement(AnimeMascot, null), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("h1", null, /* @__PURE__ */ import_react17.default.createElement(BrandIcon, { size: 32 }), "Gallery", theme === "astral" && /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-astral-title" }, l("\u938F\u91D1\u661F\u7A79")))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-header-actions" }, theme === "astral" && /* @__PURE__ */ import_react17.default.createElement(
+  return /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal", lang: l.language, "data-theme": theme, "data-motion-paused": motionPaused, "data-paper-dark": paperDark }, theme === "astral" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-astral-sky", "aria-hidden": "true" }, /* @__PURE__ */ import_react18.default.createElement("svg", { className: "gal-astral-chart", viewBox: "0 0 540 240", fill: "none" }, /* @__PURE__ */ import_react18.default.createElement("g", { stroke: "currentColor", strokeWidth: "0.7" }, /* @__PURE__ */ import_react18.default.createElement("circle", { cx: "270", cy: "68", r: "144" }), /* @__PURE__ */ import_react18.default.createElement("circle", { cx: "270", cy: "68", r: "126", strokeDasharray: "2 5" }), /* @__PURE__ */ import_react18.default.createElement("circle", { cx: "270", cy: "68", r: "106" }), /* @__PURE__ */ import_react18.default.createElement("path", { d: "M24 68h492M270 0v224M133 0l274 136M407 0L133 136", opacity: ".45" })), /* @__PURE__ */ import_react18.default.createElement("circle", { className: "gal-astral-orbit", cx: "376", cy: "68", r: "3.5", fill: "#fff4c9" }), /* @__PURE__ */ import_react18.default.createElement("path", { d: "M270 43l5 20 20 5-20 5-5 20-5-20-20-5 20-5z", fill: "#fff1c9" })), /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-astral-meteor" }), /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-astral-meteor" }), /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-astral-meteor" })), (theme !== "folio" || !status?.ready) && /* @__PURE__ */ import_react18.default.createElement("header", { className: "gal-header" }, theme === "anime" && /* @__PURE__ */ import_react18.default.createElement(AnimeMascot, null), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("h1", null, /* @__PURE__ */ import_react18.default.createElement(BrandIcon, { size: 32 }), "Gallery", theme === "astral" && /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-astral-title" }, l("\u938F\u91D1\u661F\u7A79")))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-header-actions" }, theme === "astral" && /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       className: "gal-astral-motion",
@@ -14776,7 +15150,7 @@ function GalleryContent({ remote }) {
       onClick: () => setMotionPaused((paused) => !paused)
     },
     motionPaused ? l("\u7EE7\u7EED\u52A8\u6548") : l("\u6682\u505C\u52A8\u6548")
-  ), themePicker, /* @__PURE__ */ import_react17.default.createElement(
+  ), themePicker, /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       className: "gal-icon-button",
@@ -14791,8 +15165,8 @@ function GalleryContent({ remote }) {
         setConnectionResult("");
       })
     },
-    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "settings", size: 20 })
-  ))), error && /* @__PURE__ */ import_react17.default.createElement("div", { role: "alert", className: "gal-alert" }, l(error), /* @__PURE__ */ import_react17.default.createElement("button", { "aria-label": l("\u5173\u95ED\u9519\u8BEF"), onClick: () => setError("") }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "close" }))), !status?.ready ? /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-empty" }, error ? l("\u8D44\u6E90\u5E93\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u63D0\u793A\u540E\u5237\u65B0\u3002") : l("\u6B63\u5728\u6253\u5F00\u672C\u5730\u8D44\u6E90\u5E93\u2026")) : theme === "folio" ? /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "settings", size: 20 })
+  ))), error && /* @__PURE__ */ import_react18.default.createElement("div", { role: "alert", className: "gal-alert" }, l(error), /* @__PURE__ */ import_react18.default.createElement("button", { "aria-label": l("\u5173\u95ED\u9519\u8BEF"), onClick: () => setError("") }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "close" }))), !status?.ready ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-empty" }, error ? l("\u8D44\u6E90\u5E93\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u63D0\u793A\u540E\u5237\u65B0\u3002") : l("\u6B63\u5728\u6253\u5F00\u672C\u5730\u8D44\u6E90\u5E93\u2026")) : theme === "folio" ? /* @__PURE__ */ import_react18.default.createElement(
     PaperBrowser,
     {
       remote,
@@ -14821,7 +15195,7 @@ function GalleryContent({ remote }) {
         return next;
       })
     }
-  ) : /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-toolbar" }, /* @__PURE__ */ import_react17.default.createElement("nav", { className: "gal-filters", "aria-label": l("\u8D44\u6E90\u7C7B\u578B") }, /* @__PURE__ */ import_react17.default.createElement(
+  ) : /* @__PURE__ */ import_react18.default.createElement(import_react18.default.Fragment, null, /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-toolbar" }, /* @__PURE__ */ import_react18.default.createElement("nav", { className: "gal-filters", "aria-label": l("\u8D44\u6E90\u7C7B\u578B") }, /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       className: !type ? "active" : "",
@@ -14831,9 +15205,9 @@ function GalleryContent({ remote }) {
         chooseFilter("");
       }
     },
-    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "grid" }),
+    /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "grid" }),
     l("\u5168\u90E8")
-  ), Object.entries(TYPES2).map(([key, label]) => /* @__PURE__ */ import_react17.default.createElement(
+  ), Object.entries(TYPES2).map(([key, label]) => /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       key,
@@ -14841,9 +15215,9 @@ function GalleryContent({ remote }) {
       "aria-pressed": type === key,
       onClick: () => chooseFilter(key)
     },
-    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: key }),
+    /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: key }),
     l(label)
-  ))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-search-wrap" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "search" }), /* @__PURE__ */ import_react17.default.createElement(
+  ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-search-wrap" }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "search" }), /* @__PURE__ */ import_react18.default.createElement(
     "input",
     {
       "aria-label": l("\u641C\u7D22\u8D44\u6E90"),
@@ -14855,17 +15229,17 @@ function GalleryContent({ remote }) {
         setOffset(0);
       }
     }
-  ))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-list-heading" }, /* @__PURE__ */ import_react17.default.createElement("span", null, type ? TYPES2[type] : l("\u8C03\u7528\u699C"), " ", /* @__PURE__ */ import_react17.default.createElement("strong", null, total)), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-list-actions" }, type && /* @__PURE__ */ import_react17.default.createElement(
+  ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-list-heading" }, /* @__PURE__ */ import_react18.default.createElement("span", null, type ? TYPES2[type] : l("\u8C03\u7528\u699C"), " ", /* @__PURE__ */ import_react18.default.createElement("strong", null, total)), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-list-actions" }, type && /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       className: "gal-primary",
       disabled: busy,
       onClick: () => edit(null)
     },
-    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "plus" }),
+    /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "plus" }),
     l("\u65B0\u5EFA "),
     TYPES2[type]
-  ), /* @__PURE__ */ import_react17.default.createElement(
+  ), /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       className: "gal-icon-button",
@@ -14874,8 +15248,8 @@ function GalleryContent({ remote }) {
       disabled: busy,
       onClick: () => setRefresh((x) => x + 1)
     },
-    /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "refresh" })
-  ))), loading ? /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-empty" }, l("\u6B63\u5728\u52A0\u8F7D\u8D44\u6E90\u2026")) : !type ? /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "refresh" })
+  ))), loading ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-empty" }, l("\u6B63\u5728\u52A0\u8F7D\u8D44\u6E90\u2026")) : !type ? /* @__PURE__ */ import_react18.default.createElement(
     Leaderboards,
     {
       boards,
@@ -14884,7 +15258,7 @@ function GalleryContent({ remote }) {
       onOpen: (r) => run(() => load(r.id)),
       onCategory: chooseFilter
     }
-  ) : items.length === 0 ? /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-empty" }, /* @__PURE__ */ import_react17.default.createElement(Icon, null), /* @__PURE__ */ import_react17.default.createElement("h3", null, q || type || scope !== "all" ? l("\u6CA1\u6709\u5339\u914D\u7684\u8D44\u6E90") : l("\u6682\u65E0\u8D44\u6E90")), /* @__PURE__ */ import_react17.default.createElement("p", null, q || type || scope !== "all" ? l("\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD\u6216\u5206\u7C7B\u3002") : l("\u9009\u62E9\u5206\u7C7B\u540E\u65B0\u5EFA\u8D44\u6E90\u3002"))) : /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-resource-grid" }, items.map((r) => /* @__PURE__ */ import_react17.default.createElement(
+  ) : items.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-empty" }, /* @__PURE__ */ import_react18.default.createElement(Icon, null), /* @__PURE__ */ import_react18.default.createElement("h3", null, q || type || scope !== "all" ? l("\u6CA1\u6709\u5339\u914D\u7684\u8D44\u6E90") : l("\u6682\u65E0\u8D44\u6E90")), /* @__PURE__ */ import_react18.default.createElement("p", null, q || type || scope !== "all" ? l("\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD\u6216\u5206\u7C7B\u3002") : l("\u9009\u62E9\u5206\u7C7B\u540E\u65B0\u5EFA\u8D44\u6E90\u3002"))) : /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-resource-grid" }, items.map((r) => /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       key: r.id,
@@ -14893,43 +15267,43 @@ function GalleryContent({ remote }) {
       disabled: busy,
       onClick: () => run(() => load(r.id))
     },
-    /* @__PURE__ */ import_react17.default.createElement(ResourceCover, { resource: r }),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-resource-content" }, /* @__PURE__ */ import_react17.default.createElement("h3", null, r.name), r.description && /* @__PURE__ */ import_react17.default.createElement("p", null, r.description)),
-    /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement(ResourceCover, { resource: r }),
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-resource-content" }, /* @__PURE__ */ import_react18.default.createElement("h3", null, r.name), r.description && /* @__PURE__ */ import_react18.default.createElement("p", null, r.description)),
+    /* @__PURE__ */ import_react18.default.createElement(
       "p",
       {
         className: "gal-card-creator",
         title: l("\u521B\u5EFA\u8005\uFF1A{0}", r.creator?.username || l("\u672A\u8BB0\u5F55"))
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "user", size: 15 }),
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "user", size: 15 }),
       r.creator?.username || l("\u672A\u8BB0\u5F55")
     ),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-tags" }, r.tags.slice(0, 2).map((t) => /* @__PURE__ */ import_react17.default.createElement("span", { key: t }, t))),
-    /* @__PURE__ */ import_react17.default.createElement("footer", null, hasResourceCover(r.type) && /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-tags" }, r.tags.slice(0, 2).map((t) => /* @__PURE__ */ import_react18.default.createElement("span", { key: t }, t))),
+    /* @__PURE__ */ import_react18.default.createElement("footer", null, hasResourceCover(r.type) && /* @__PURE__ */ import_react18.default.createElement(
       "span",
       {
         title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570"),
         "aria-label": l("\u7D2F\u8BA1\u8C03\u7528 {0} \u6B21", r.usageCount ?? 0)
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "usage", size: 15 }),
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "usage", size: 15 }),
       (r.usageCount ?? 0).toLocaleString(l.language),
       l(" \u6B21")
-    ), /* @__PURE__ */ import_react17.default.createElement("span", { title: l("\u6587\u4EF6\u6570\u91CF") }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "file", size: 15 }), r.fileCount), /* @__PURE__ */ import_react17.default.createElement("span", { title: l("\u66F4\u65B0\u65F6\u95F4") }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "clock", size: 15 }), new Date(r.updatedAt).toLocaleDateString(l.language)))
-  ))), type && total > 48 && /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-pagination" }, /* @__PURE__ */ import_react17.default.createElement(
+    ), /* @__PURE__ */ import_react18.default.createElement("span", { title: l("\u6587\u4EF6\u6570\u91CF") }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "file", size: 15 }), r.fileCount), /* @__PURE__ */ import_react18.default.createElement("span", { title: l("\u66F4\u65B0\u65F6\u95F4") }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "clock", size: 15 }), new Date(r.updatedAt).toLocaleDateString(l.language)))
+  ))), type && total > 48 && /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-pagination" }, /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       disabled: !offset,
       onClick: () => setOffset((x) => Math.max(0, x - 48))
     },
     l("\u4E0A\u4E00\u9875")
-  ), /* @__PURE__ */ import_react17.default.createElement("span", null, Math.floor(offset / 48) + 1, " / ", Math.ceil(total / 48)), /* @__PURE__ */ import_react17.default.createElement(
+  ), /* @__PURE__ */ import_react18.default.createElement("span", null, Math.floor(offset / 48) + 1, " / ", Math.ceil(total / 48)), /* @__PURE__ */ import_react18.default.createElement(
     "button",
     {
       disabled: offset + 48 >= total,
       onClick: () => setOffset((x) => x + 48)
     },
     l("\u4E0B\u4E00\u9875")
-  ))), creation && /* @__PURE__ */ import_react17.default.createElement(
+  ))), creation && /* @__PURE__ */ import_react18.default.createElement(
     ResourceStart,
     {
       type: creation,
@@ -14939,7 +15313,7 @@ function GalleryContent({ remote }) {
       onBrowse: (payload) => call(remote, "uiImportDirectory", json2(payload)),
       onRead: (payload) => call(remote, "uiImportResource", json2(payload))
     }
-  ), workflowWizard && /* @__PURE__ */ import_react17.default.createElement(WorkflowWizard, { onExtract: (resourceId) => call(remote, "uiExtractWorkflowAgent", json2({ resourceId })), onGet: (id) => call(remote, "uiGet", id), onList: async (type2) => {
+  ), workflowWizard && /* @__PURE__ */ import_react18.default.createElement(WorkflowWizard, { onExtract: (resourceId) => call(remote, "uiExtractWorkflowAgent", json2({ resourceId })), onGet: (id) => call(remote, "uiGet", id), onList: async (type2) => {
     const rows = [];
     for (let offset2 = 0; ; offset2 += 100) {
       const page = await call(remote, "uiList", json2({ type: type2, limit: 100, offset: offset2 }));
@@ -14955,7 +15329,7 @@ function GalleryContent({ remote }) {
     setWorkflowWizard(false);
     setRefresh((x) => x + 1);
     setNotice(l("Workflow \u5DF2\u4FDD\u5B58\u3002"));
-  } }), mcpWizard && /* @__PURE__ */ import_react17.default.createElement(
+  } }), mcpWizard && /* @__PURE__ */ import_react18.default.createElement(
     McpWizard,
     {
       resource: mcpWizard.resource,
@@ -14978,7 +15352,7 @@ function GalleryContent({ remote }) {
         setNotice(l("MCP \u5DF2\u4FDD\u5B58\u3002"));
       }
     }
-  ), agentWizard && /* @__PURE__ */ import_react17.default.createElement(
+  ), agentWizard && /* @__PURE__ */ import_react18.default.createElement(
     AgentWizard,
     {
       importedResource: agentWizard.importedResource,
@@ -15001,7 +15375,7 @@ function GalleryContent({ remote }) {
         setNotice(l("Agent \u5DF2\u4FDD\u5B58\u3002"));
       }
     }
-  ), skillWizard && /* @__PURE__ */ import_react17.default.createElement(
+  ), skillWizard && /* @__PURE__ */ import_react18.default.createElement(
     SkillWizard,
     {
       importedResource: skillWizard.importedResource,
@@ -15024,7 +15398,7 @@ function GalleryContent({ remote }) {
         setNotice(l("Skill \u5DF2\u4FDD\u5B58\u3002"));
       }
     }
-  ), theme === "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && /* @__PURE__ */ import_react17.default.createElement(
+  ), theme === "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && /* @__PURE__ */ import_react18.default.createElement(
     PaperDetail,
     {
       key: selected.id,
@@ -15037,7 +15411,7 @@ function GalleryContent({ remote }) {
       onExport: () => exportResource(selected),
       onPublish: publishWorkflow
     }
-  ), theme !== "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && /* @__PURE__ */ import_react17.default.createElement(Modal, { onClose: () => !busy && setSelected(null) }, /* @__PURE__ */ import_react17.default.createElement(
+  ), theme !== "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && /* @__PURE__ */ import_react18.default.createElement(Modal, { onClose: () => !busy && setSelected(null) }, /* @__PURE__ */ import_react18.default.createElement(
     "section",
     {
       tabIndex: -1,
@@ -15046,41 +15420,41 @@ function GalleryContent({ remote }) {
       "aria-modal": "true",
       "aria-label": l("\u8D44\u6E90\u8BE6\u60C5")
     },
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-pill " + selected.type }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: selected.type, size: 16 }), TYPES2[selected.type]), /* @__PURE__ */ import_react17.default.createElement("h2", null, content.name), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u521B\u5EFA\u8005\uFF1A"), content.creator?.username || l("\u672A\u8BB0\u5F55")), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u66F4\u65B0\u4E8E "), when(selected.updatedAt, l.language))), /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-pill " + selected.type }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: selected.type, size: 16 }), TYPES2[selected.type]), /* @__PURE__ */ import_react18.default.createElement("h2", null, content.name), /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u521B\u5EFA\u8005\uFF1A"), content.creator?.username || l("\u672A\u8BB0\u5F55")), /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u66F4\u65B0\u4E8E "), when(selected.updatedAt, l.language))), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         disabled: busy,
         "aria-label": l("\u5173\u95ED\u8BE6\u60C5"),
         onClick: () => setSelected(null)
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "close" })
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "close" })
     )),
-    hasResourceCover(content.type) && /* @__PURE__ */ import_react17.default.createElement(ResourceCover, { resource: content }),
+    hasResourceCover(content.type) && /* @__PURE__ */ import_react18.default.createElement(ResourceCover, { resource: content }),
     selected.type === "workflow" && selected.metadata?.workflowCanvas?.agents?.some(
       (agent) => agent.skills?.length || agent.mcps?.length
-    ) && /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u539F\u6709 Skill \u548C MCP \u5F15\u7528\u4FDD\u7559\u5728 Gallery \u4E2D\u3002TeamFlow \u6309 Agent \u8282\u70B9\u7684\u4E24\u4E2A\u5F00\u5173\u542F\u7528\u8D44\u6E90\u3002")),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-detail-actions" }, selected.type === "workflow" && selected.files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react17.default.createElement("button", { disabled: busy, onClick: () => run(async () => {
+    ) && /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u539F\u6709 Skill \u548C MCP \u5F15\u7528\u4FDD\u7559\u5728 Gallery \u4E2D\u3002TeamFlow \u6309 Agent \u8282\u70B9\u7684\u4E24\u4E2A\u5F00\u5173\u542F\u7528\u8D44\u6E90\u3002")),
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-detail-actions" }, selected.type === "workflow" && selected.files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: () => run(async () => {
       const result = await verifyTeamflowRegistration(await call(remote, "uiPublishWorkflow", selected.id));
       setNotice(l("\u5DF2\u6CE8\u518C\u5E76\u786E\u8BA4 TeamFlow \u53EF\u8BFB\u53D6\uFF1A{0} v{1}\u3002\u8BF7\u91CD\u65B0\u6253\u5F00\u6A21\u677F\u5E93\u5237\u65B0\u3002", result.name, result.version));
-    }) }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "workflow" }), l("\u6CE8\u518C\u5230 TeamFlow")), selected.canEdit && /* @__PURE__ */ import_react17.default.createElement("button", { disabled: busy, onClick: () => edit(selected) }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "edit" }), l("\u7F16\u8F91\u8D44\u6E90")), /* @__PURE__ */ import_react17.default.createElement(
+    }) }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "workflow" }), l("\u6CE8\u518C\u5230 TeamFlow")), selected.canEdit && /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: () => edit(selected) }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "edit" }), l("\u7F16\u8F91\u8D44\u6E90")), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         onClick: () => exportResource(content)
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "download" }),
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "download" }),
       l("\u4E0B\u8F7D\u8D44\u6E90")
-    ), selected.canDelete && /* @__PURE__ */ import_react17.default.createElement(
+    ), selected.canDelete && /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         className: "gal-delete",
         disabled: busy,
         onClick: () => removeResource(selected)
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "trash" }),
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "trash" }),
       l("\u5220\u9664\u8D44\u6E90")
     )),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-body" }, error && /* @__PURE__ */ import_react17.default.createElement("p", { role: "alert", className: "gal-error" }, l(error)), hasResourceCover(content.type) && /* @__PURE__ */ import_react17.default.createElement("p", { className: "gal-usage-total" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "usage" }), l(" \u7D2F\u8BA1\u8C03\u7528\u6B21\u6570"), " ", /* @__PURE__ */ import_react17.default.createElement("strong", null, (content.usageCount ?? 0).toLocaleString(l.language)), " ", l("\u6B21")), content.type === "mcp" && /* @__PURE__ */ import_react17.default.createElement("p", null, content.metadata?.mcpVerification?.checkedAt ? l("\u5DF2\u901A\u8FC7\u8FDE\u63A5\u68C0\u67E5") : l("\u672A\u9A8C\u8BC1\u8FDE\u63A5")), /* @__PURE__ */ import_react17.default.createElement("p", { className: "gal-description" }, content.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-tags" }, content.tags.map((t) => /* @__PURE__ */ import_react17.default.createElement("span", { key: t }, t))), content.files.map((f) => /* @__PURE__ */ import_react17.default.createElement("details", { className: "gal-file", key: f.path }, /* @__PURE__ */ import_react17.default.createElement("summary", null, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "file", size: 16 }), " ", f.path, /* @__PURE__ */ import_react17.default.createElement("span", null, f.bytes ?? new Blob([f.content]).size, " B")), f.encoding === "utf8" ? /* @__PURE__ */ import_react17.default.createElement("pre", null, f.content) : /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u5305\u542B\u5728\u4E0B\u8F7D\u7684\u8D44\u6E90\u5305\u4E2D\u3002")))))
-  )), editor && /* @__PURE__ */ import_react17.default.createElement(Modal, { onClose: closeEditor }, /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-body" }, error && /* @__PURE__ */ import_react18.default.createElement("p", { role: "alert", className: "gal-error" }, l(error)), hasResourceCover(content.type) && /* @__PURE__ */ import_react18.default.createElement("p", { className: "gal-usage-total" }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "usage" }), l(" \u7D2F\u8BA1\u8C03\u7528\u6B21\u6570"), " ", /* @__PURE__ */ import_react18.default.createElement("strong", null, (content.usageCount ?? 0).toLocaleString(l.language)), " ", l("\u6B21")), content.type === "mcp" && /* @__PURE__ */ import_react18.default.createElement("p", null, content.metadata?.mcpVerification?.checkedAt ? l("\u5DF2\u901A\u8FC7\u8FDE\u63A5\u68C0\u67E5") : l("\u672A\u9A8C\u8BC1\u8FDE\u63A5")), /* @__PURE__ */ import_react18.default.createElement("p", { className: "gal-description" }, content.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-tags" }, content.tags.map((t) => /* @__PURE__ */ import_react18.default.createElement("span", { key: t }, t))), content.files.map((f) => /* @__PURE__ */ import_react18.default.createElement("details", { className: "gal-file", key: f.path }, /* @__PURE__ */ import_react18.default.createElement("summary", null, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "file", size: 16 }), " ", f.path, /* @__PURE__ */ import_react18.default.createElement("span", null, f.bytes ?? new Blob([f.content]).size, " B")), f.encoding === "utf8" ? /* @__PURE__ */ import_react18.default.createElement("pre", null, f.content) : /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u9644\u4EF6\u5305\u542B\u5728\u4E0B\u8F7D\u7684\u8D44\u6E90\u5305\u4E2D\u3002")))))
+  )), editor && /* @__PURE__ */ import_react18.default.createElement(Modal, { onClose: closeEditor }, /* @__PURE__ */ import_react18.default.createElement(
     "section",
     {
       tabIndex: -1,
@@ -15089,16 +15463,16 @@ function GalleryContent({ remote }) {
       "aria-modal": "true",
       "aria-label": editor.id ? l("\u7F16\u8F91\u8D44\u6E90") : l("\u65B0\u5EFA\u8D44\u6E90")
     },
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("h2", null, editor.id ? l("\u7F16\u8F91") : l("\u65B0\u5EFA"), " ", TYPES2[editor.resource.type])), /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("h2", null, editor.id ? l("\u7F16\u8F91") : l("\u65B0\u5EFA"), " ", TYPES2[editor.resource.type])), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         "aria-label": l("\u5173\u95ED\u7F16\u8F91"),
         onClick: closeEditor,
         disabled: busy
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "close" })
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "close" })
     )),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-body" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-form-row" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-type-field" }, /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u7C7B\u578B")), /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-editor-type" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: editor.resource.type }), TYPES2[editor.resource.type])), /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-grow" }, l("\u8D44\u6E90\u540D\u79F0"), /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-body" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-form-row" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-type-field" }, /* @__PURE__ */ import_react18.default.createElement("span", null, l("\u7C7B\u578B")), /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-editor-type" }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: editor.resource.type }), TYPES2[editor.resource.type])), /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-grow" }, l("\u8D44\u6E90\u540D\u79F0"), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         value: editor.resource.name,
@@ -15106,7 +15480,7 @@ function GalleryContent({ remote }) {
         onChange: (e) => field("name", e.target.value),
         placeholder: l("\u8F93\u5165\u8D44\u6E90\u540D\u79F0")
       }
-    ))), /* @__PURE__ */ import_react17.default.createElement("label", null, l("\u63CF\u8FF0"), /* @__PURE__ */ import_react17.default.createElement(
+    ))), /* @__PURE__ */ import_react18.default.createElement("label", null, l("\u63CF\u8FF0"), /* @__PURE__ */ import_react18.default.createElement(
       "textarea",
       {
         rows: 3,
@@ -15115,14 +15489,14 @@ function GalleryContent({ remote }) {
         placeholder: l("\u8D44\u6E90\u63CF\u8FF0\uFF08\u9009\u586B\uFF09"),
         maxLength: 1e4
       }
-    )), /* @__PURE__ */ import_react17.default.createElement("label", null, l("\u6807\u7B7E"), /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("label", null, l("\u6807\u7B7E"), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         value: editor.tags,
         onChange: (e) => change("tags", e.target.value),
         placeholder: l("\u6807\u7B7E\uFF0C\u7528\u9017\u53F7\u5206\u9694")
       }
-    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-file-toolbar" }, /* @__PURE__ */ import_react17.default.createElement("h3", null, l("\u8D44\u6E90\u6587\u4EF6 "), /* @__PURE__ */ import_react17.default.createElement("small", null, editor.resource.files.length, " / 100")), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "upload" }), l("\u4E0A\u4F20\u6587\u4EF6"), /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-file-toolbar" }, /* @__PURE__ */ import_react18.default.createElement("h3", null, l("\u8D44\u6E90\u6587\u4EF6 "), /* @__PURE__ */ import_react18.default.createElement("small", null, editor.resource.files.length, " / 100")), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "upload" }), l("\u4E0A\u4F20\u6587\u4EF6"), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         "aria-label": l("\u4E0A\u4F20\u8D44\u6E90\u6587\u4EF6"),
@@ -15133,7 +15507,7 @@ function GalleryContent({ remote }) {
           e.target.value = "";
         }
       }
-    )), /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "folder" }), l("\u4E0A\u4F20\u6587\u4EF6\u5939"), /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-upload" }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "folder" }), l("\u4E0A\u4F20\u6587\u4EF6\u5939"), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         "aria-label": l("\u4E0A\u4F20\u8D44\u6E90\u6587\u4EF6\u5939"),
@@ -15145,7 +15519,7 @@ function GalleryContent({ remote }) {
           e.target.value = "";
         }
       }
-    )))), editor.importError && /* @__PURE__ */ import_react17.default.createElement("p", { className: "gal-error" }, editor.importError), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-add-file" }, /* @__PURE__ */ import_react17.default.createElement(
+    )))), editor.importError && /* @__PURE__ */ import_react18.default.createElement("p", { className: "gal-error" }, editor.importError), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-add-file" }, /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         "aria-label": l("\u65B0\u6587\u4EF6\u8DEF\u5F84"),
@@ -15153,7 +15527,7 @@ function GalleryContent({ remote }) {
         value: editor.newPath,
         onChange: (e) => change("newPath", e.target.value)
       }
-    ), /* @__PURE__ */ import_react17.default.createElement(
+    ), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         disabled: !editor.newPath.trim(),
@@ -15178,7 +15552,7 @@ function GalleryContent({ remote }) {
         }
       },
       l("\u6DFB\u52A0\u6587\u672C\u6587\u4EF6")
-    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-file-editor" }, /* @__PURE__ */ import_react17.default.createElement("nav", null, editor.resource.files.map((f, i) => /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-file-editor" }, /* @__PURE__ */ import_react18.default.createElement("nav", null, editor.resource.files.map((f, i) => /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         className: i === editor.fileIndex ? "active" : "",
@@ -15186,7 +15560,7 @@ function GalleryContent({ remote }) {
         onClick: () => change("fileIndex", i)
       },
       f.path
-    )), !editor.resource.files.length && /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u53EF\u4E0A\u4F20\u5DF2\u6709\u6587\u4EF6\uFF0C\u4E5F\u53EF\u76F4\u63A5\u521B\u5EFA\u6587\u672C\u6587\u4EF6\u3002"))), /* @__PURE__ */ import_react17.default.createElement("div", null, activeFile ? /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-code-head" }, /* @__PURE__ */ import_react17.default.createElement("span", null, activeFile.path), /* @__PURE__ */ import_react17.default.createElement(
+    )), !editor.resource.files.length && /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u53EF\u4E0A\u4F20\u5DF2\u6709\u6587\u4EF6\uFF0C\u4E5F\u53EF\u76F4\u63A5\u521B\u5EFA\u6587\u672C\u6587\u4EF6\u3002"))), /* @__PURE__ */ import_react18.default.createElement("div", null, activeFile ? /* @__PURE__ */ import_react18.default.createElement(import_react18.default.Fragment, null, /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-code-head" }, /* @__PURE__ */ import_react18.default.createElement("span", null, activeFile.path), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         onClick: () => setEditor((x) => ({
@@ -15201,7 +15575,7 @@ function GalleryContent({ remote }) {
         }))
       },
       l("\u79FB\u9664\u6587\u4EF6")
-    )), activeFile.encoding === "utf8" ? /* @__PURE__ */ import_react17.default.createElement(
+    )), activeFile.encoding === "utf8" ? /* @__PURE__ */ import_react18.default.createElement(
       "textarea",
       {
         "aria-label": l("\u6587\u4EF6\u5185\u5BB9"),
@@ -15217,8 +15591,8 @@ function GalleryContent({ remote }) {
           }
         }))
       }
-    ) : /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u6587\u4EF6\u5DF2\u4E0A\u4F20\uFF0C\u53EF\u79FB\u9664\u540E\u91CD\u65B0\u4E0A\u4F20\u66FF\u6362\u3002"))) : /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-code-placeholder" }, l("\u9009\u62E9\u6587\u4EF6\u4EE5\u67E5\u770B\u6216\u7F16\u8F91"))))),
-    /* @__PURE__ */ import_react17.default.createElement("footer", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react17.default.createElement("button", { disabled: busy, onClick: closeEditor }, l("\u53D6\u6D88")), /* @__PURE__ */ import_react17.default.createElement(
+    ) : /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u4E8C\u8FDB\u5236\u6587\u4EF6\u5DF2\u4E0A\u4F20\uFF0C\u53EF\u79FB\u9664\u540E\u91CD\u65B0\u4E0A\u4F20\u66FF\u6362\u3002"))) : /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-code-placeholder" }, l("\u9009\u62E9\u6587\u4EF6\u4EE5\u67E5\u770B\u6216\u7F16\u8F91"))))),
+    /* @__PURE__ */ import_react18.default.createElement("footer", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: closeEditor }, l("\u53D6\u6D88")), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -15227,7 +15601,7 @@ function GalleryContent({ remote }) {
       },
       busy ? l("\u4FDD\u5B58\u4E2D\u2026") : l("\u4FDD\u5B58\u8D44\u6E90")
     ))
-  )), storageSettings && /* @__PURE__ */ import_react17.default.createElement(Modal, { onClose: closeStorage }, /* @__PURE__ */ import_react17.default.createElement(
+  )), storageSettings && /* @__PURE__ */ import_react18.default.createElement(Modal, { onClose: closeStorage }, /* @__PURE__ */ import_react18.default.createElement(
     "section",
     {
       tabIndex: -1,
@@ -15236,16 +15610,16 @@ function GalleryContent({ remote }) {
       "aria-modal": "true",
       "aria-labelledby": "gal-storage-title"
     },
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react17.default.createElement("h2", { id: "gal-storage-title" }, storageSettings.configured ? l("\u8D44\u6E90\u5E93\u5B58\u50A8") : l("\u9009\u62E9\u8D44\u6E90\u5E93\u5B58\u50A8")), /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react18.default.createElement("h2", { id: "gal-storage-title" }, storageSettings.configured ? l("\u8D44\u6E90\u5E93\u5B58\u50A8") : l("\u9009\u62E9\u8D44\u6E90\u5E93\u5B58\u50A8")), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         "aria-label": l("\u5173\u95ED\u5B58\u50A8\u8BBE\u7F6E"),
         disabled: busy,
         onClick: closeStorage
       },
-      /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "close" })
+      /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "close" })
     )),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-body" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-storage-providers" }, storageSettings.providers.map((provider) => /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-body" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-storage-providers" }, storageSettings.providers.map((provider) => /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         type: "button",
@@ -15258,8 +15632,8 @@ function GalleryContent({ remote }) {
           setConnectionResult("");
         }
       },
-      /* @__PURE__ */ import_react17.default.createElement("strong", null, l(provider.name))
-    ))), (storageSettings.type || (storageSettings.activeLibraryId === "center" ? "service" : "internal")) === "service" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-username-setting" }, l("\u670D\u52A1\u5730\u5740"), /* @__PURE__ */ import_react17.default.createElement(
+      /* @__PURE__ */ import_react18.default.createElement("strong", null, l(provider.name))
+    ))), (storageSettings.type || (storageSettings.activeLibraryId === "center" ? "service" : "internal")) === "service" && /* @__PURE__ */ import_react18.default.createElement(import_react18.default.Fragment, null, /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-username-setting" }, l("\u670D\u52A1\u5730\u5740"), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         type: "text",
@@ -15270,7 +15644,7 @@ function GalleryContent({ remote }) {
           setConnectionResult("");
         }
       }
-    )), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u586B\u5199\u670D\u52A1\u5668 IP \u548C\u7AEF\u53E3\u5373\u53EF\uFF0C\u65E0\u9700\u63A5\u5165\u5BC6\u94A5\u6216\u8BC1\u4E66\u3002")), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u9996\u6B21\u63A5\u5165\u540E\u81EA\u52A8\u4FDD\u5B58\u6B64 DSH \u7684\u72EC\u7ACB\u8EAB\u4EFD\u3002\u6240\u6709\u6210\u5458\u53EF\u67E5\u770B\u548C\u4F7F\u7528\u8D44\u6E90\uFF0C\u4EC5\u521B\u5EFA\u8005\u53EF\u7F16\u8F91\u548C\u5220\u9664\u3002")), /* @__PURE__ */ import_react17.default.createElement("details", null, /* @__PURE__ */ import_react17.default.createElement("summary", null, l("\u8FDE\u63A5\u9009\u9879")), /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-storage-consent" }, /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u586B\u5199\u670D\u52A1\u5668 IP \u548C\u7AEF\u53E3\u5373\u53EF\uFF0C\u65E0\u9700\u63A5\u5165\u5BC6\u94A5\u6216\u8BC1\u4E66\u3002")), /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u9996\u6B21\u63A5\u5165\u540E\u81EA\u52A8\u4FDD\u5B58\u6B64 DSH \u7684\u72EC\u7ACB\u8EAB\u4EFD\u3002\u6240\u6709\u6210\u5458\u53EF\u67E5\u770B\u548C\u4F7F\u7528\u8D44\u6E90\uFF0C\u4EC5\u521B\u5EFA\u8005\u53EF\u7F16\u8F91\u548C\u5220\u9664\u3002")), /* @__PURE__ */ import_react18.default.createElement("details", null, /* @__PURE__ */ import_react18.default.createElement("summary", null, l("\u8FDE\u63A5\u9009\u9879")), /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-storage-consent" }, /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         type: "checkbox",
@@ -15280,14 +15654,14 @@ function GalleryContent({ remote }) {
           setConnectionResult("");
         }
       }
-    ), l("\u4F7F\u7528\u5BBF\u4E3B\u4EE3\u7406\u8FDE\u63A5\u4E2D\u5FC3\u670D\u52A1")), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u9ED8\u8BA4\u76F4\u8FDE\u4E2D\u5FC3\u5730\u5740\uFF1B\u4EC5\u5728\u5FC5\u987B\u7ECF\u8FC7\u4EE3\u7406\u624D\u80FD\u8BBF\u95EE\u65F6\u5F00\u542F\u3002\u4E0E MCP \u670D\u52A1\u7684\u4EE3\u7406\u8BBE\u7F6E\u65E0\u5173\u3002"))), /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-storage-consent" }, /* @__PURE__ */ import_react17.default.createElement(
+    ), l("\u4F7F\u7528\u5BBF\u4E3B\u4EE3\u7406\u8FDE\u63A5\u4E2D\u5FC3\u670D\u52A1")), /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u9ED8\u8BA4\u76F4\u8FDE\u4E2D\u5FC3\u5730\u5740\uFF1B\u4EC5\u5728\u5FC5\u987B\u7ECF\u8FC7\u4EE3\u7406\u624D\u80FD\u8BBF\u95EE\u65F6\u5F00\u542F\u3002\u4E0E MCP \u670D\u52A1\u7684\u4EE3\u7406\u8BBE\u7F6E\u65E0\u5173\u3002"))), /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-storage-consent" }, /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         type: "checkbox",
         checked: Boolean(storageSettings.service?.allowStdio),
         onChange: (e) => setStorageSettings((x) => ({ ...x, service: { ...x.service, allowStdio: e.target.checked } }))
       }
-    ), l("\u5141\u8BB8\u4E2D\u5FC3 stdio MCP \u5728\u6B64 DSH \u6267\u884C\u672C\u673A\u547D\u4EE4\uFF08\u4EC5\u4FE1\u4EFB\u8D44\u6E90\u4F5C\u8005\u65F6\u5F00\u542F\uFF09"))), /* @__PURE__ */ import_react17.default.createElement("p", null, l("\u5207\u6362\u540E\u663E\u793A\u5BF9\u5E94\u8D44\u6E90\u5E93\uFF1B\u5DF2\u6709\u8D44\u6E90\u4FDD\u7559\u5728\u539F\u5904\uFF0C\u4E0D\u81EA\u52A8\u8FC1\u79FB\u3002")), /* @__PURE__ */ import_react17.default.createElement("label", { className: "gal-username-setting" }, l("\u7528\u6237\u540D"), /* @__PURE__ */ import_react17.default.createElement(
+    ), l("\u5141\u8BB8\u4E2D\u5FC3 stdio MCP \u5728\u6B64 DSH \u6267\u884C\u672C\u673A\u547D\u4EE4\uFF08\u4EC5\u4FE1\u4EFB\u8D44\u6E90\u4F5C\u8005\u65F6\u5F00\u542F\uFF09"))), /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u5207\u6362\u540E\u663E\u793A\u5BF9\u5E94\u8D44\u6E90\u5E93\uFF1B\u5DF2\u6709\u8D44\u6E90\u4FDD\u7559\u5728\u539F\u5904\uFF0C\u4E0D\u81EA\u52A8\u8FC1\u79FB\u3002")), /* @__PURE__ */ import_react18.default.createElement("label", { className: "gal-username-setting" }, l("\u7528\u6237\u540D"), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         value: storageSettings.username || "",
@@ -15298,7 +15672,7 @@ function GalleryContent({ remote }) {
           username: e.target.value
         }))
       }
-    )), /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         disabled: busy || !storageSettings.username?.trim(),
@@ -15314,8 +15688,8 @@ function GalleryContent({ remote }) {
         })
       },
       l("\u4FDD\u5B58\u7528\u6237\u540D")
-    ), connectionResult && /* @__PURE__ */ import_react17.default.createElement("p", { role: "status" }, l(connectionResult)), error && /* @__PURE__ */ import_react17.default.createElement("p", { role: "alert" }, l(error))),
-    /* @__PURE__ */ import_react17.default.createElement("footer", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "gal-local" }, "v0.33.3"), /* @__PURE__ */ import_react17.default.createElement(
+    ), connectionResult && /* @__PURE__ */ import_react18.default.createElement("p", { role: "status" }, l(connectionResult)), error && /* @__PURE__ */ import_react18.default.createElement("p", { role: "alert" }, l(error))),
+    /* @__PURE__ */ import_react18.default.createElement("footer", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "gal-local" }, "v0.33.3"), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         disabled: busy,
@@ -15329,7 +15703,7 @@ function GalleryContent({ remote }) {
         })
       },
       l("\u68C0\u67E5\u5B58\u50A8")
-    ), /* @__PURE__ */ import_react17.default.createElement(
+    ), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -15351,7 +15725,7 @@ function GalleryContent({ remote }) {
       },
       busy ? l("\u5904\u7406\u4E2D\u2026") : l("\u5B8C\u6210")
     ))
-  )), confirmation && /* @__PURE__ */ import_react17.default.createElement(Modal, { confirmation: true, onClose: () => answerConfirmation(false) }, /* @__PURE__ */ import_react17.default.createElement(
+  )), confirmation && /* @__PURE__ */ import_react18.default.createElement(Modal, { confirmation: true, onClose: () => answerConfirmation(false) }, /* @__PURE__ */ import_react18.default.createElement(
     "section",
     {
       tabIndex: -1,
@@ -15360,9 +15734,9 @@ function GalleryContent({ remote }) {
       "aria-modal": "true",
       "aria-label": l("\u786E\u8BA4\u64CD\u4F5C")
     },
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, l("\u786E\u8BA4\u64CD\u4F5C"))),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-body" }, /* @__PURE__ */ import_react17.default.createElement("p", null, l(confirmation.message))),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react17.default.createElement("button", { autoFocus: true, onClick: () => answerConfirmation(false) }, l("\u53D6\u6D88")), /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-head" }, /* @__PURE__ */ import_react18.default.createElement("h2", null, l("\u786E\u8BA4\u64CD\u4F5C"))),
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-body" }, /* @__PURE__ */ import_react18.default.createElement("p", null, l(confirmation.message))),
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-dialog-footer" }, /* @__PURE__ */ import_react18.default.createElement("button", { autoFocus: true, onClick: () => answerConfirmation(false) }, l("\u53D6\u6D88")), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         className: "gal-primary",
@@ -15373,7 +15747,7 @@ function GalleryContent({ remote }) {
   )));
 }
 function Gallery({ remote, t }) {
-  return /* @__PURE__ */ import_react17.default.createElement(GalleryLocale, { t }, /* @__PURE__ */ import_react17.default.createElement(GalleryContent, { remote }));
+  return /* @__PURE__ */ import_react18.default.createElement(GalleryLocale, { t }, /* @__PURE__ */ import_react18.default.createElement(GalleryContent, { remote }));
 }
 var inject = ["remote", "slots", "locale", "inputTriggers"];
 async function apply(ctx) {

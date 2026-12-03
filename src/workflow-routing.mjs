@@ -16,7 +16,12 @@ const record = (value) =>
 export function parseWorkflowRoute(value) {
   const message =
     "动态路由需要 2–12 个输出状态，每项须填写名称、判断条件和有效去向；同名状态的判断条件须不同";
-  check(record(value) && ["agent", "human"].includes(value.mode), message);
+  check(
+    record(value) &&
+      ["agent", "human"].includes(value.mode) &&
+      (value.multiple === undefined || typeof value.multiple === "boolean"),
+    message,
+  );
   check(
     Array.isArray(value.outcomes) &&
       value.outcomes.length >= 2 &&
@@ -50,6 +55,7 @@ export function parseWorkflowRoute(value) {
   );
   return {
     mode: value.mode,
+    ...(value.multiple ? { multiple: true } : {}),
     outcomes: value.outcomes.map(({ id, label, condition, targets }) => ({
       id,
       label: label.trim(),
@@ -126,6 +132,16 @@ export function reconcileWorkflowRouting(tasks) {
   const byId = new Map(tasks.map((task) => [task.id, task]));
   return tasks.map((task) => ({
     ...task,
+    ...(task.handoff?.inputs
+      ? {
+          handoff: {
+            ...task.handoff,
+            inputs: task.handoff.inputs.filter((input) =>
+              task.dependencies.includes(input.source),
+            ),
+          },
+        }
+      : {}),
     ...(task.dynamicRoute
       ? {
           dynamicRoute: {

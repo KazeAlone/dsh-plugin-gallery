@@ -92,3 +92,6 @@
 
 
 Workflow 的 `gallery_resource_schema` 返回当前容量：成员 64、任务 512、依赖 511、循环 256。`workflow.json` 中普通任务可设置 `dynamicRoute: {mode:"agent"|"human", outcomes:[{id,label,condition,targets:[]},...]}`（2–12 个唯一状态，每状态最多 100 个目标），每条后续连线至少属于一个状态；空目标表示结束路径。`routeJoin: string[]` 只能引用当前节点非动态路由的上游依赖。动态路由决策须放在循环外，路径可接入循环首轮任务，不能从环外直接路由到仅退回时执行的任务；循环的额外 REJECT 任务仍最多 31 个。创建和更新会保留这些配置，去除运行决策和历史。
+
+
+0.36.0 对齐 TeamFlow 0.2.16：`workflow.json` 根字段 `agentsMd` 是最多 32768 字符的 Markdown，`references` 为最多 100 条参考字符串（每条 2048 字符）。`task.handoff` 支持 `outputFields`、可选嵌套 `outputSchema`、节点 `references` 和 `inputs:[{source,fields}]`。Schema 只支持 type/properties/required/items；输入来源必须是当前节点的依赖，所选字段须由来源声明。普通任务才能声明 JSON 输出；空 outputFields 表示对象输出不限定字段，空 inputs.fields 表示接收完整对象。`dynamicRoute.multiple:true` 启用多选分支，无匹配的运行处理交给 TeamFlow。创建、更新、上传、导入和注册保留这些配置；运行结果与指引历史不持久化到模板。

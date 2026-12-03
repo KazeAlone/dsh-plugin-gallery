@@ -1,3 +1,4 @@
+import { WorkflowHandoffSettings } from "./workflow-handoff-settings.jsx";
 import { WorkflowRoutingSettings } from "./workflow-routing-settings.jsx";
 import { reconcileWorkflowRouting, disconnectWorkflowRoute, workflowRouteLabel } from "../workflow-routing.mjs";
 import { useDraftChanges } from "./draft-changes.mjs";
@@ -1100,6 +1101,9 @@ export function WorkflowWizard({
                     }
                   />
                 </label>
+                <label>{l("工作流指引（AGENTS.md）")}<textarea aria-label={l("工作流指引（AGENTS.md）")} rows={7} maxLength={32768} value={draft.agentsMd || ""} onChange={event => update({ agentsMd: event.target.value })} /></label>
+                <p>{l("仅适用于当前工作流，填写共享规则和各角色约束；不保存执行历史。")}</p>
+                <label>{l("工作流参考资料（每行一条）")}<textarea aria-label={l("工作流参考资料（每行一条）")} rows={3} value={(draft.references || []).join("\n")} onChange={event => update({ references: event.target.value.split("\n") })} onBlur={() => update({ references: (draft.references || []).map(value => value.trim()).filter(Boolean) })} /></label>
                 <ResourceCoverPicker resource={{ ...draft, type: "workflow", cover }} onChange={setCover} />
                 <p>{l("从左侧成员列表配置 Agent，点击任务上的负责人也可编辑成员。画布连线表示依赖和 REJECT 返工路径。")}</p>
               </>
@@ -1197,6 +1201,7 @@ export function WorkflowWizard({
                     onChange={(e) => updateTask({ subject: e.target.value })}
                   />
                 </label>
+                <WorkflowHandoffSettings key={task.id} task={task} tasks={draft.tasks} onChange={updateTask} />
                 <WorkflowRoutingSettings task={task} tasks={draft.tasks} onChange={updateTask} />
                 {task.checkpoint && <label>{l("审核方式")}<select aria-label={l("审核方式")} value={selectedLoop?.mode || task.reviewMode || "human"}
                     onChange={e => { updateTask({ reviewMode: e.target.value }); if (selectedLoop) setLoop(task.id, { mode: e.target.value, ...(e.target.value === "human" ? { reviewer: undefined } : {}) }); }}>
