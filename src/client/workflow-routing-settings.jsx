@@ -48,7 +48,7 @@ export function WorkflowRoutingSettings({ task, tasks, onChange }) {
           </label>
           <p>
             {l(
-              "完成任务后，根据结果只选择一个状态，执行该状态连接的后续节点。",
+              "完成任务后按条件选择状态；默认单选，开启多选后可同时执行多个符合条件的分支。",
             )}
           </p>
           {route && (
@@ -68,6 +68,29 @@ export function WorkflowRoutingSettings({ task, tasks, onChange }) {
                   <option value="human">{l("人工选择")}</option>
                 </select>
               </label>
+              <label className="gal-flow-check">
+                <input
+                  type="checkbox"
+                  aria-label={l("允许选择多个状态")}
+                  checked={route.multiple === true}
+                  onChange={(event) =>
+                    onChange({
+                      dynamicRoute: {
+                        ...route,
+                        multiple: event.target.checked,
+                      },
+                    })
+                  }
+                />
+                {l("允许选择多个状态")}
+              </label>
+              {route.multiple && (
+                <p>
+                  {l(
+                    "所有条件均不匹配时，由 TeamFlow 等待人工或 Captain 补充选择。",
+                  )}
+                </p>
+              )}
               {route.outcomes.map((outcome, index) => (
                 <fieldset key={outcome.id} className="gal-flow-route-outcome">
                   <legend>{l("状态 {0}", index + 1)}</legend>

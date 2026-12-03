@@ -1,6 +1,6 @@
 # Workflow 画布与模板
 
-画布保存 TeamFlow main 0.2.15 的原生模板定义，不执行 Workflow。保存后可从资源详情「注册到 TeamFlow」，再由 TeamFlow 应用和执行。
+画布保存 TeamFlow main 0.2.16 的原生模板定义，不执行 Workflow。保存后可从资源详情「注册到 TeamFlow」，再由 TeamFlow 应用和执行。
 
 ## 成员与节点
 
@@ -116,3 +116,16 @@ Gallery 通过 Cordis 的已加载插件注册信息读取当前 TeamFlow 的 `t
 首轮外部输入和 REJECT 返回入口是两个概念：环外任务可以通过普通依赖或动态分支连接循环首轮的任一执行任务，不要求连接 `entryId`。`entryId` 定义返工后从哪个任务重跑，仍必须位于门控上游。未启用的动态分支由 TeamFlow 跳过整个循环。
 
 动态路由决策节点仍不能放在循环内部；仅退回时执行的任务也不能直接接收来自环外动态分支路径的输入。模板保存、导入、上传及注册共用这套校验。中心服务需同步更新 Gallery 校验代码并重新部署，PostgreSQL 无需改表。
+
+
+## 工作流指引、参考资料和 JSON 交接（0.36.0）
+
+在「流程信息」填写工作流指引（AGENTS.md，最多 32768 字符）和参考资料（每行一条，最多 100 条，每条 2048 字符）。分别保存到原生模板根字段 `agentsMd: string` 和 `references: string[]`，与 Gallery 资源自身的 digest 引用分开。只保存当前指引正文，不保存 TeamFlow 的指引版本、任务尝试或执行记录。
+
+任务侧栏的「资料与 JSON 交接」可填写节点参考资料。普通执行任务可启用「要求 JSON 输出」，逐行声明输出字段；留空字段列表表示必须提交 JSON 对象但不限定字段。可选的 JSON Schema 顶层须为 object，支持 string、number、integer、boolean、null、object、array，嵌套 properties、required、items；不支持其他关键字。顶层类型字段必须出现在输出字段中，所有声明的顶层输出字段都会成为必填；嵌套对象仅 required 指定的字段必填。
+
+下游节点在已连接、声明了 JSON 输出的来源中选择接收来源和字段；不选具体字段表示接收整个对象。配置保存为 `task.handoff: {outputFields?,outputSchema?,references?,inputs?:[{source,fields}]}`。修改输出字段后需核对下游映射，非法来源或字段会阻止保存。删除节点或连线会清理对应来源映射，保留其他类型、资料和交接配置。
+
+「动态分支」可开启「允许选择多个状态」，保存为 `dynamicRoute.multiple: true`。运行时选择所有匹配的状态；无状态匹配时由 TeamFlow 等待人工或 Captain 补充选择。单选模板的行为不变，选中状态的空 targets 仍表示结束该路径。运行时的 routeDecision、routeHistory、handoffOutput 等字段不会写入模板。
+
+本次只适配可移植模板配置，不移植 TeamFlow 的运行调度、指引版本历史、撤销或复制粘贴实现。中心服务需更新共享校验代码并重新部署，无需改表。

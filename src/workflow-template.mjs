@@ -1,4 +1,10 @@
 import {
+  parseWorkflowHandoff,
+  validateWorkflowHandoffs,
+  workflowReferences,
+  MAX_WORKFLOW_AGENTS_MD,
+} from "./workflow-handoff.mjs";
+import {
   parseWorkflowRoute,
   validateWorkflowRouting,
 } from "./workflow-routing.mjs";
@@ -143,6 +149,9 @@ export function validateWorkflowTemplate(input, options = {}) {
       };
     }
     return {
+      ...(t.handoff === undefined
+        ? {}
+        : { handoff: parseWorkflowHandoff(t.handoff) }),
       ...(t.dynamicRoute === undefined
         ? {}
         : { dynamicRoute: parseWorkflowRoute(t.dynamicRoute) }),
@@ -204,6 +213,7 @@ export function validateWorkflowTemplate(input, options = {}) {
       "节点依赖缺失或重复",
     );
   }
+  validateWorkflowHandoffs(tasks);
   assertWorkflowDag(tasks);
   const loops = validateWorkflowLoops(v.loops, tasks, members, options);
   validateWorkflowRouting(tasks, loops);
@@ -227,7 +237,19 @@ export function validateWorkflowTemplate(input, options = {}) {
     );
     positions[key] = { x: p.x, y: p.y };
   }
+  if (v.agentsMd !== undefined)
+    demand(
+      typeof v.agentsMd === "string" &&
+        v.agentsMd.length <= MAX_WORKFLOW_AGENTS_MD,
+      400,
+      "INVALID_WORKFLOW",
+      "AGENTS.md 必须是 32768 字符以内的 Markdown",
+    );
   return {
+    ...(v.agentsMd === undefined ? {} : { agentsMd: v.agentsMd }),
+    ...(v.references === undefined
+      ? {}
+      : { references: workflowReferences(v.references) }),
     name: text(v.name, "名称", 120, true),
     description: text(v.description, "描述", 2000),
     inputs: text(v.inputs, "输入", 4000),
