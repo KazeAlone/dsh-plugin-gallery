@@ -126,6 +126,26 @@ export function validateWorkflowRouting(tasks, loops = []) {
   }
 }
 
+export function workflowRouteJoinInputs(task, tasksById) {
+  const joined = new Set(task.routeJoin);
+  const directRoutes = task.dependencies.filter(
+    (id) => tasksById.get(id)?.dynamicRoute,
+  );
+  if (!joined.size || !directRoutes.length) return joined;
+
+  // A router can reach the join directly and through a selected upstream task.
+  const visited = new Set();
+  const pending = [...joined];
+  while (pending.length) {
+    const id = pending.pop();
+    if (visited.has(id)) continue;
+    visited.add(id);
+    pending.push(...(tasksById.get(id)?.dependencies ?? []));
+  }
+  for (const id of directRoutes) if (visited.has(id)) joined.add(id);
+  return joined;
+}
+
 // Keep references consistent after deleting nodes/edges or enabling an upstream route.
 // Do not assign new edges to arbitrary outcomes: the user must choose their meaning.
 export function reconcileWorkflowRouting(tasks) {

@@ -2,7 +2,7 @@
 
 Gallery 是运行在 DSH 内的资源库，用来创建、整理、共享和调用 **Skill、Agent、MCP 和 Workflow**。默认使用 DSH 内部存储，无需部署数据库，也不增加插件登录或接入码；访问仍由 DSH 宿主认证控制。
 
-当前版本 **0.36.0**。Workflow 对接 TeamFlow **0.2.16**：可将 Gallery 资源注册到 TeamFlow 模板库，也可从 TeamFlow 将模板上传到 Gallery 当前使用的内部库或中心库。
+当前版本 **0.36.1**。Workflow 对接 TeamFlow **0.2.16**：可将 Gallery 资源注册到 TeamFlow 模板库，也可从 TeamFlow 将模板上传到 Gallery 当前使用的内部库或中心库。
 
 ## 快速开始
 
@@ -11,7 +11,7 @@ Gallery 是运行在 DSH 内的资源库，用来创建、整理、共享和调�
 使用内部发布的安装包安装到实际使用的 DSH 配置，例如 `web`（替换为安装包的实际绝对路径）：
 
 ```bash
-dsh plugin --profile web add /absolute/path/dsh-plugin-gallery-0.36.0.tgz --ignore-scripts
+dsh plugin --profile web add /absolute/path/gallery.tgz --ignore-scripts
 ```
 
 1. 重启对应的 DSH 实例并刷新浏览器，打开侧边栏 **Gallery**。
@@ -24,9 +24,9 @@ dsh plugin --profile web add /absolute/path/dsh-plugin-gallery-0.36.0.tgz --igno
 **使用本地源码目录安装时**，需先在该目录准备依赖；目录链接本身不会自动完成这一步：
 
 ```bash
-cd /absolute/path/dsh-plugin-gallery
+cd /absolute/path/gallery-source
 npm ci --ignore-scripts --legacy-peer-deps
-npx @deepseek-ai/dsh@0.2.1-rc.5 plugin --profile web add /absolute/path/dsh-plugin-gallery --ignore-scripts
+npx @deepseek-ai/dsh@0.2.1-rc.5 plugin --profile web add /absolute/path/gallery-source --ignore-scripts
 ```
 
 源码目录安装后应保留该目录；修改前端后需执行 `npm run build`，再重启 DSH、刷新浏览器。安装包分发、替换旧链接和缺依赖排查见[安装说明](docs/installation.md)。
@@ -140,6 +140,8 @@ Skill、`/gallery`、资源管理接口及 DSH 另外配置的 MCP 保持原有�
 
 ## Workflow 与 TeamFlow
 
+0.36.1 在画布标记参与分支汇合的连线，并在画布和资源详情提示循环缺少环外输入。模板字段不变，仍可保存草稿或注册后在 TeamFlow 补齐。
+
 0.36.0 支持 TeamFlow 0.2.16 的工作流指引 `agentsMd`、工作流与节点参考资料、JSON 输出字段及嵌套类型、下游字段交接，以及动态分支多选。流程信息和节点配置栏可编辑这些内容；上传、导入、保存和注册完整保留配置，删除节点或连线会清理对应输入映射。
 
 使用这些新配置前，中心服务也需同步更新代码并重新部署，以使用新版校验；PostgreSQL 无需迁移。旧版模板仍可读取，不会自动添加新配置。
@@ -239,7 +241,7 @@ npm run check
 npm test
 ```
 
-开发 UI 使用正常的 DSH 宿主，默认无需另起 Gallery 服务。可选指定 `TEAMFLOW_SOURCE=/path/to/dsh-teamflow` 验证实际模板解析器兼容；指定 `GALLERY_TEST_DATABASE_URL` 验证真实 PostgreSQL。数据库测试使用独立临时 schema。
+开发 UI 使用正常的 DSH 宿主，默认无需另起 Gallery 服务。可选指定 `TEAMFLOW_SOURCE=/path/to/teamflow-source` 验证实际模板解析器兼容；指定 `GALLERY_TEST_DATABASE_URL` 验证真实 PostgreSQL。数据库测试使用独立临时 schema。
 
 其他插件可通过同宿主 `ctx.gallery` 读取资源、解析引用或获取快照，也可为真实子 Agent 设置按需访问。带 digest 的引用在内容变化时会报告冲突。接口与权限约束见[集成接口](docs/integration.md)、[按需访问接口](docs/resource-discovery.md)。
 

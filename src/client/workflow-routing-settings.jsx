@@ -199,7 +199,7 @@ export function WorkflowRoutingSettings({ task, tasks, onChange }) {
           <h4>{l("分支汇合")}</h4>
           <p>
             {l(
-              "勾选来自互斥分支的上游：等待实际启用的路径完成，忽略未启用的路径。未勾选的依赖仍须全部完成。",
+              "勾选参与汇合的上游。若同一个动态路由既直达此节点，也经由已勾选的节点抵达，则两条路径一起汇合，只等待实际启用的路径。",
             )}
           </p>
           {upstream.map((row) => (

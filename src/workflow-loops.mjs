@@ -50,8 +50,8 @@ export function assertWorkflowDag(tasks) {
 export function workflowLoopBody(
   tasks,
   { gateId, entryId, rejectTaskIds = [] },
+  ancestors = workflowAncestors(tasks, gateId),
 ) {
-  const ancestors = workflowAncestors(tasks, gateId);
   check(ancestors.has(entryId), "循环入口必须位于门控上游");
   const body = new Set([entryId]);
   let changed = true;
@@ -77,6 +77,29 @@ export function workflowLoopBody(
   }
   return [...body];
 }
+
+export function workflowLoopsWithoutExternalEntry(tasks, loops = []) {
+  const taskIds = new Set(tasks.map((task) => task.id));
+  return loops.filter((loop) => {
+    if (!loop.entryId) return false;
+    const ancestors = workflowAncestors(tasks, loop.gateId);
+    if (!ancestors.has(loop.entryId)) return false;
+    const rejectTasks = new Set(loop.rejectTaskIds);
+    const firstRound = workflowLoopBody(tasks, {
+      gateId: loop.gateId,
+      entryId: loop.entryId,
+    }, ancestors);
+    const internal = new Set([loop.gateId, ...firstRound, ...rejectTasks]);
+    return !tasks.some(
+      (task) =>
+        task.id !== loop.gateId &&
+        internal.has(task.id) &&
+        !rejectTasks.has(task.id) &&
+        task.dependencies.some((id) => taskIds.has(id) && !internal.has(id)),
+    );
+  });
+}
+
 export function validateWorkflowLoops(
   value,
   tasks,
@@ -142,7 +165,7 @@ export function validateWorkflowLoops(
     );
     const body = new Set(
       connected
-        ? workflowLoopBody(tasks, loop)
+        ? workflowLoopBody(tasks, loop, ancestors)
         : [loop.entryId, ...(returns || [])].filter(Boolean),
     );
     check(body.size <= 512 && !body.has(gate.id), "循环区域无效");

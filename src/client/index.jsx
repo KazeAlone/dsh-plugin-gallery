@@ -2,7 +2,7 @@ import { draftFingerprint } from "./draft-changes.mjs";
 import { verifyTeamflowRegistration } from "./teamflow-registration.mjs";
 import { createGalleryText } from "./locale.mjs";
 import { GalleryLocale, useGalleryText } from "./i18n.jsx";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import { REMOTE } from "../descriptors.mjs";
 import styles from "./styles.css";
@@ -21,6 +21,7 @@ import { THEMES, loadTheme, saveTheme } from "./theme.mjs";
 import { AnimeMascot } from "./anime-mascot.jsx";
 import { PaperBrowser, PaperDetail } from "./paper-browser.jsx";
 import paperStyles from "./paper-browser.css";
+import { workflowGatesWithoutExternalEntry } from "../workflow-template.mjs";
 
 const NS = "dsh-gallery",
   TYPES = { skill: "Skill", agent: "Agent", mcp: "MCP", workflow: "Workflow" };
@@ -440,6 +441,10 @@ function GalleryContent({ remote }) {
     });
   }
   const content = selected;
+  const gatesWithoutInput = useMemo(() => workflowGatesWithoutExternalEntry(selected), [selected]);
+  const loopInputWarning = gatesWithoutInput.length
+    ? l("以下门控缺少环外输入：{0}。启动前请从环外任务连到对应循环的首轮执行节点。", new Intl.ListFormat(l.language).format(gatesWithoutInput))
+    : "";
   const activeFile = editor?.resource.files[editor.fileIndex];
   const chooseFilter = (t) => {
     setType(t);
@@ -823,7 +828,7 @@ function GalleryContent({ remote }) {
         <PaperDetail key={selected.id} resource={selected} busy={busy} error={l(error)}
           onClose={() => setSelected(null)} onEdit={() => edit(selected)}
           onDelete={() => removeResource(selected)} onExport={() => exportResource(selected)}
-          onPublish={publishWorkflow} />
+          onPublish={publishWorkflow} loopInputWarning={loopInputWarning} />
       )}
       {theme !== "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && (
         <Modal onClose={() => !busy && setSelected(null)}>
@@ -859,8 +864,9 @@ function GalleryContent({ remote }) {
               ) && (
                 <p>{l("原有 Skill 和 MCP 引用保留在 Gallery 中。TeamFlow 按 Agent 节点的两个开关启用资源。")}</p>
               )}
+            {loopInputWarning && <p role="status" className="gal-flow-input-warning">{loopInputWarning}</p>}
             <div className="gal-detail-actions">
-              {selected.type === "workflow" && selected.files.some(f => f.path === "workflow.json") && <button disabled={busy} onClick={() => run(async () => { const result = await verifyTeamflowRegistration(await call(remote, "uiPublishWorkflow", selected.id)); setNotice(l("已注册并确认 TeamFlow 可读取：{0} v{1}。请重新打开模板库刷新。", result.name, result.version)); })}><Glyph name="workflow" />{l("注册到 TeamFlow")}</button>}
+              {selected.type === "workflow" && selected.files.some(f => f.path === "workflow.json") && <button disabled={busy} onClick={publishWorkflow}><Glyph name="workflow" />{l("注册到 TeamFlow")}</button>}
               {selected.canEdit && (
                 <button disabled={busy} onClick={() => edit(selected)}>
                   <Glyph name="edit" />{l("编辑资源")}</button>

@@ -13,7 +13,7 @@ npm pack --ignore-scripts
 该操作生成安装包，不要求先给源码目录安装依赖。使用实际生成的文件名安装：
 
 ```bash
-dsh plugin --profile web add /absolute/path/dsh-plugin-gallery-0.33.3.tgz --ignore-scripts
+dsh plugin --profile web add /absolute/path/gallery.tgz --ignore-scripts
 ```
 
 包管理器会为安装包解析和安装运行依赖。--ignore-scripts 仅跳过生命周期脚本，不等于跳过运行依赖。安装后重启 DSH、刷新浏览器。
@@ -30,11 +30,11 @@ dsh plugin --profile web add /absolute/path/dsh-gallery --ignore-scripts
 
 ## 替换旧目录链接
 
-先停止对应 DSH 实例，再移除旧链接并安装包：
+先停止对应 DSH 实例。使用插件管理器显示的已安装插件标识替换 `installed-plugin-id`，再移除旧链接并安装包：
 
 ```bash
-dsh plugin --profile web remove dsh-plugin-gallery
-dsh plugin --profile web add /absolute/path/dsh-plugin-gallery-0.33.3.tgz --ignore-scripts
+dsh plugin --profile web remove installed-plugin-id
+dsh plugin --profile web add /absolute/path/gallery.tgz --ignore-scripts
 ```
 
 使用指定 CLI 版本时，命令前缀为 npx @deepseek-ai/dsh@0.2.1-rc.5 plugin --profile web。插件管理使用 plugin 子命令，而不是把 update 参数传给 Web 启动命令。配置名需与实际运行实例一致。
