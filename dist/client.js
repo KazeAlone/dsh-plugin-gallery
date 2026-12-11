@@ -144,7 +144,7 @@ var english = {
   "\u6DFB\u52A0\u72B6\u6001": "Add outcome",
   "\u4ECE\u8282\u70B9\u53F3\u4FA7\u5BF9\u5E94\u72B6\u6001\u7684\u5706\u70B9\u62D6\u7EBF\uFF0C\u4E5F\u53EF\u4E3A\u5DF2\u6709\u8FDE\u7EBF\u52FE\u9009\u72B6\u6001\u3002\u6BCF\u6761\u540E\u7EED\u8FDE\u7EBF\u81F3\u5C11\u5C5E\u4E8E\u4E00\u4E2A\u72B6\u6001\u3002": "Drag from an outcome port on the right, or assign existing connections below. Every downstream edge must belong to at least one outcome.",
   "\u5206\u652F\u6C47\u5408": "Branch join",
-  "\u52FE\u9009\u6765\u81EA\u4E92\u65A5\u5206\u652F\u7684\u4E0A\u6E38\uFF1A\u7B49\u5F85\u5B9E\u9645\u542F\u7528\u7684\u8DEF\u5F84\u5B8C\u6210\uFF0C\u5FFD\u7565\u672A\u542F\u7528\u7684\u8DEF\u5F84\u3002\u672A\u52FE\u9009\u7684\u4F9D\u8D56\u4ECD\u987B\u5168\u90E8\u5B8C\u6210\u3002": "Select upstream nodes from mutually exclusive branches. Wait for active paths and ignore excluded paths. Unselected dependencies remain required.",
+  "\u52FE\u9009\u53C2\u4E0E\u6C47\u5408\u7684\u4E0A\u6E38\u3002\u82E5\u540C\u4E00\u4E2A\u52A8\u6001\u8DEF\u7531\u65E2\u76F4\u8FBE\u6B64\u8282\u70B9\uFF0C\u4E5F\u7ECF\u7531\u5DF2\u52FE\u9009\u7684\u8282\u70B9\u62B5\u8FBE\uFF0C\u5219\u4E24\u6761\u8DEF\u5F84\u4E00\u8D77\u6C47\u5408\uFF0C\u53EA\u7B49\u5F85\u5B9E\u9645\u542F\u7528\u7684\u8DEF\u5F84\u3002": "Select the upstream nodes to join. If the same router reaches this node directly and through a selected node, both paths join and only active paths are awaited.",
   "\u6C47\u5408 \xB7 {0}": "Join \xB7 {0}",
   "\u8FDE\u51FA \xB7 {0}": "Output \xB7 {0}",
   "\u52A8\u6001\u8DEF\u7531\u9700\u8981 2\u201312 \u4E2A\u4E0D\u540C\u7684\u8F93\u51FA\u72B6\u6001\uFF0C\u6BCF\u9879\u987B\u586B\u5199\u540D\u79F0\u3001\u5224\u65AD\u6761\u4EF6\u548C\u6709\u6548\u53BB\u5411": "Dynamic routing requires 2\u201312 unique outcomes with names, conditions and valid targets",
@@ -184,6 +184,9 @@ var english = {
   "\u4EC5\u5728\u9000\u56DE\u65F6\u6267\u884C\uFF0C\u5B8C\u6210\u540E\u8FD4\u56DE\u5FAA\u73AF\u5165\u53E3\u3002\u53EF\u4ECE REJECT \u70B9\u62D6\u7EBF\u5230\u4EFB\u52A1\uFF0C\u518D\u8FDE\u63A5\u5206\u652F\u5185\u4EFB\u52A1\u3002": "Run only after rejection, then return to the loop entry. Drag from REJECT to a task and connect branch tasks.",
   "\u53EF\u4FDD\u5B58\u8349\u7A3F \xB7 \u8865\u5168\u540E\u6CE8\u518C\u5230 TeamFlow": "Save drafts \xB7 Complete before registering with TeamFlow",
   \u7A0D\u540E\u8FDE\u63A5\u5FAA\u73AF\u5165\u53E3: "Connect the loop entry later",
+  \u7F3A\u5C11\u73AF\u5916\u8F93\u5165: "No external input",
+  "\u542F\u52A8\u5FAA\u73AF\u524D\uFF0C\u8BF7\u4ECE\u73AF\u5916\u4EFB\u52A1\u8FDE\u5230\u9996\u8F6E\u6267\u884C\u8282\u70B9\u3002": "Before starting the loop, connect a task outside the loop to a first-round task.",
+  "\u4EE5\u4E0B\u95E8\u63A7\u7F3A\u5C11\u73AF\u5916\u8F93\u5165\uFF1A{0}\u3002\u542F\u52A8\u524D\u8BF7\u4ECE\u73AF\u5916\u4EFB\u52A1\u8FDE\u5230\u5BF9\u5E94\u5FAA\u73AF\u7684\u9996\u8F6E\u6267\u884C\u8282\u70B9\u3002": "These gates lack an external input: {0}. Before starting, connect an outside task to a first-round task in each loop.",
   \u4EC5\u9000\u56DE\u65F6\u6267\u884C: "REJECT only",
   "REJECT \u53EA\u80FD\u8FDE\u63A5\u666E\u901A\u4EFB\u52A1": "REJECT can only connect to regular tasks",
   \u8BF7\u9009\u62E9\u4E24\u4E2A\u4E0D\u540C\u7684\u4EFB\u52A1\u8282\u70B9: "Choose two different task nodes",
@@ -3374,6 +3377,9 @@ fieldset.gal-skill-fields {
 .gal-flow-route-outcome { min-width: 0; margin: 12px 0; padding: 10px; border: 1px solid var(--g-line); border-radius: 8px; }
 .gal-flow-route-outcome legend { font-size: 12px; color: var(--g-muted); padding: 0 4px; }
 .gal-flow-route-edge { stroke-dasharray: 6 3; }
+.gal-flow-join-edge { stroke-dasharray: 2 4; }
+.gal-flow-route-edge.gal-flow-join-edge { stroke-dasharray: 6 3 2 3; }
+.gal .gal-flow-input-warning { color: var(--g-error); }
 .gal .gal-flow-ports .gal-flow-port-route { background: var(--g-accent); }
 `;
 
@@ -4482,7 +4488,7 @@ function WorkflowRoutingSettings({ task, tasks, onChange }) {
   ), /* @__PURE__ */ import_react10.default.createElement("p", null, l(
     "\u4ECE\u8282\u70B9\u53F3\u4FA7\u5BF9\u5E94\u72B6\u6001\u7684\u5706\u70B9\u62D6\u7EBF\uFF0C\u4E5F\u53EF\u4E3A\u5DF2\u6709\u8FDE\u7EBF\u52FE\u9009\u72B6\u6001\u3002\u6BCF\u6761\u540E\u7EED\u8FDE\u7EBF\u81F3\u5C11\u5C5E\u4E8E\u4E00\u4E2A\u72B6\u6001\u3002"
   )))), (upstream.length > 0 || task.routeJoin?.length > 0) && /* @__PURE__ */ import_react10.default.createElement("section", { className: "gal-flow-loop-settings", "aria-label": l("\u5206\u652F\u6C47\u5408") }, /* @__PURE__ */ import_react10.default.createElement("h4", null, l("\u5206\u652F\u6C47\u5408")), /* @__PURE__ */ import_react10.default.createElement("p", null, l(
-    "\u52FE\u9009\u6765\u81EA\u4E92\u65A5\u5206\u652F\u7684\u4E0A\u6E38\uFF1A\u7B49\u5F85\u5B9E\u9645\u542F\u7528\u7684\u8DEF\u5F84\u5B8C\u6210\uFF0C\u5FFD\u7565\u672A\u542F\u7528\u7684\u8DEF\u5F84\u3002\u672A\u52FE\u9009\u7684\u4F9D\u8D56\u4ECD\u987B\u5168\u90E8\u5B8C\u6210\u3002"
+    "\u52FE\u9009\u53C2\u4E0E\u6C47\u5408\u7684\u4E0A\u6E38\u3002\u82E5\u540C\u4E00\u4E2A\u52A8\u6001\u8DEF\u7531\u65E2\u76F4\u8FBE\u6B64\u8282\u70B9\uFF0C\u4E5F\u7ECF\u7531\u5DF2\u52FE\u9009\u7684\u8282\u70B9\u62B5\u8FBE\uFF0C\u5219\u4E24\u6761\u8DEF\u5F84\u4E00\u8D77\u6C47\u5408\uFF0C\u53EA\u7B49\u5F85\u5B9E\u9645\u542F\u7528\u7684\u8DEF\u5F84\u3002"
   )), upstream.map((row) => /* @__PURE__ */ import_react10.default.createElement("label", { className: "gal-flow-check", key: row.id }, /* @__PURE__ */ import_react10.default.createElement(
     "input",
     {
@@ -4536,8 +4542,7 @@ function assertWorkflowDag(tasks) {
     visit3(t.id);
   });
 }
-function workflowLoopBody(tasks, { gateId, entryId, rejectTaskIds = [] }) {
-  const ancestors = workflowAncestors(tasks, gateId);
+function workflowLoopBody(tasks, { gateId, entryId, rejectTaskIds = [] }, ancestors = workflowAncestors(tasks, gateId)) {
   check(ancestors.has(entryId), "\u5FAA\u73AF\u5165\u53E3\u5FC5\u987B\u4F4D\u4E8E\u95E8\u63A7\u4E0A\u6E38");
   const body = /* @__PURE__ */ new Set([entryId]);
   let changed = true;
@@ -4558,6 +4563,23 @@ function workflowLoopBody(tasks, { gateId, entryId, rejectTaskIds = [] }) {
     body.add(id);
   }
   return [...body];
+}
+function workflowLoopsWithoutExternalEntry(tasks, loops = []) {
+  const taskIds = new Set(tasks.map((task) => task.id));
+  return loops.filter((loop) => {
+    if (!loop.entryId) return false;
+    const ancestors = workflowAncestors(tasks, loop.gateId);
+    if (!ancestors.has(loop.entryId)) return false;
+    const rejectTasks = new Set(loop.rejectTaskIds);
+    const firstRound = workflowLoopBody(tasks, {
+      gateId: loop.gateId,
+      entryId: loop.entryId
+    }, ancestors);
+    const internal = /* @__PURE__ */ new Set([loop.gateId, ...firstRound, ...rejectTasks]);
+    return !tasks.some(
+      (task) => task.id !== loop.gateId && internal.has(task.id) && !rejectTasks.has(task.id) && task.dependencies.some((id) => taskIds.has(id) && !internal.has(id))
+    );
+  });
 }
 function validateWorkflowLoops(value, tasks, members, { draft = false, requireExecutionSetup = false } = {}) {
   if (value === void 0) return void 0;
@@ -4604,7 +4626,7 @@ function validateWorkflowLoops(value, tasks, members, { draft = false, requireEx
       "\u8BF7\u9009\u62E9\u6709\u6548\u7684\u5FAA\u73AF\u5165\u53E3\u4EFB\u52A1"
     );
     const body = new Set(
-      connected ? workflowLoopBody(tasks, loop) : [loop.entryId, ...returns || []].filter(Boolean)
+      connected ? workflowLoopBody(tasks, loop, ancestors) : [loop.entryId, ...returns || []].filter(Boolean)
     );
     check(body.size <= 512 && !body.has(gate.id), "\u5FAA\u73AF\u533A\u57DF\u65E0\u6548");
     for (const id of [...body, gate.id]) {
@@ -4758,6 +4780,23 @@ function validateWorkflowRouting(tasks, loops = []) {
       );
     }
   }
+}
+function workflowRouteJoinInputs(task, tasksById) {
+  const joined = new Set(task.routeJoin);
+  const directRoutes = task.dependencies.filter(
+    (id) => tasksById.get(id)?.dynamicRoute
+  );
+  if (!joined.size || !directRoutes.length) return joined;
+  const visited = /* @__PURE__ */ new Set();
+  const pending = [...joined];
+  while (pending.length) {
+    const id = pending.pop();
+    if (visited.has(id)) continue;
+    visited.add(id);
+    pending.push(...tasksById.get(id)?.dependencies ?? []);
+  }
+  for (const id of directRoutes) if (visited.has(id)) joined.add(id);
+  return joined;
 }
 function reconcileWorkflowRouting(tasks) {
   const byId = new Map(tasks.map((task) => [task.id, task]));
@@ -5318,6 +5357,17 @@ function workflowFromResource(resource, options = {}) {
   }
   return validateWorkflowTemplate(definition, options);
 }
+function workflowGatesWithoutExternalEntry(resource) {
+  if (resource?.type !== "workflow") return [];
+  try {
+    const { tasks, loops } = workflowFromResource(resource, { draft: true });
+    return workflowLoopsWithoutExternalEntry(tasks, loops).map(
+      (loop) => tasks.find((task) => task.id === loop.gateId).subject
+    );
+  } catch {
+    return [];
+  }
+}
 function workflowTemplateIssues(definition) {
   const issues = [];
   try {
@@ -5441,6 +5491,14 @@ function WorkflowWizard({
   const arrow = (0, import_react11.useId)();
   const [start] = (0, import_react11.useState)(() => initial(source));
   const [draft, setDraft] = (0, import_react11.useState)(start.definition), [agents, setAgents] = (0, import_react11.useState)(start.agents), [positions, setPositions] = (0, import_react11.useState)(start.positions);
+  const loopsMissingInput = (0, import_react11.useMemo)(
+    () => new Set(workflowLoopsWithoutExternalEntry(draft.tasks, draft.loops).map((loop) => loop.gateId)),
+    [draft.tasks, draft.loops]
+  );
+  const joinInputs = (0, import_react11.useMemo)(() => {
+    const tasksById = new Map(draft.tasks.map((task2) => [task2.id, task2]));
+    return new Map(draft.tasks.filter((task2) => task2.routeJoin?.length).map((task2) => [task2.id, workflowRouteJoinInputs(task2, tasksById)]));
+  }, [draft.tasks]);
   const dirty = useDraftChanges({ draft, agents, positions, cover }, Boolean(importedResource));
   const [contextMenu, setContextMenu] = (0, import_react11.useState)(null);
   const connection = (0, import_react11.useRef)(null);
@@ -5911,14 +5969,17 @@ function WorkflowWizard({
     const bottom = returning && draft.tasks.find((t) => t.id === fromId)?.checkpoint;
     const path = bottom ? `M${from.x + nodeWidth / 2},${from.y + nodeHeight} C${from.x + nodeWidth / 2},${Math.max(from.y, to.y) + nodeHeight + 100} ${to.x - 80},${Math.max(from.y, to.y) + nodeHeight + 100} ${to.x},${end.y}` : `M${start2.x},${start2.y} C${start2.x + 70},${start2.y} ${to.x - 70},${end.y} ${to.x},${end.y}`;
     const pass = !returning && workflowNodeKind(draft.tasks.find((t) => t.id === fromId) || {}, draft.loops) === "gate";
+    const joining = !returning && joinInputs.get(toId)?.has(fromId);
+    const edgeClass = returning ? "gal-flow-reject-edge" : routeLabel ? "gal-flow-route-edge" : pass ? "gal-flow-pass-edge" : "";
+    const edgeLabel = returning ? l("REJECT \xB7 \u8FD4\u5DE5") : [routeLabel || (pass ? "PASS" : ""), joining ? l("\u5206\u652F\u6C47\u5408") : ""].filter(Boolean).join(" \xB7 ");
     return /* @__PURE__ */ import_react11.default.createElement("g", { key }, /* @__PURE__ */ import_react11.default.createElement(
       "path",
       {
-        className: returning ? "gal-flow-reject-edge" : routeLabel ? "gal-flow-route-edge" : pass ? "gal-flow-pass-edge" : "",
+        className: joining ? `${edgeClass} gal-flow-join-edge` : edgeClass,
         markerEnd: `url(#${arrow})`,
         d: path
       }
-    ), (pass || returning || routeLabel) && /* @__PURE__ */ import_react11.default.createElement("text", { className: returning ? "gal-flow-reject-label" : "gal-flow-pass-label", x: returning ? (from.x + to.x) / 2 : (from.x + nodeWidth + to.x) / 2, y: bottom ? Math.max(from.y, to.y) + nodeHeight + 70 : (from.y + to.y) / 2 + portY - 10 }, returning ? l("REJECT \xB7 \u8FD4\u5DE5") : routeLabel || "PASS"), /* @__PURE__ */ import_react11.default.createElement(
+    ), edgeLabel && /* @__PURE__ */ import_react11.default.createElement("text", { className: returning ? "gal-flow-reject-label" : "gal-flow-pass-label", x: returning ? (from.x + to.x) / 2 : (from.x + nodeWidth + to.x) / 2, y: bottom ? Math.max(from.y, to.y) + nodeHeight + 70 : (from.y + to.y) / 2 + portY - 10 }, edgeLabel), /* @__PURE__ */ import_react11.default.createElement(
       "path",
       {
         className: "gal-flow-edge-hit",
@@ -6218,6 +6279,7 @@ function WorkflowWizard({
               position: positions[t.id],
               human: t.checkpoint,
               nodeType: workflowNodeKind(t, draft.loops),
+              missingLoopInput: loopsMissingInput.has(t.id),
               subtitle: t.kind === "archive" ? t.archive?.copyFiles ? l("\u5F52\u6863\u6210\u679C\u4E0E\u6587\u4EF6") : l("\u5F52\u6863\u8BC1\u636E\u4E0E\u6458\u8981") : t.checkpoint ? (draft.loops?.find((loop) => loop.gateId === t.id)?.mode || t.reviewMode) === "ai" ? l("AI \u5BA1\u6838") : l("\u4EBA\u5DE5\u5BA1\u6838") : agents.find((a) => a.id === t.assignee)?.label || l("\u672A\u6307\u5B9A Agent")
             }))
           ].map((n) => /* @__PURE__ */ import_react11.default.createElement(
@@ -6281,9 +6343,9 @@ function WorkflowWizard({
                 },
                 /* @__PURE__ */ import_react11.default.createElement("span", { className: "gal-flow-avatar", "aria-hidden": "true" }, memberInitial(owner)),
                 /* @__PURE__ */ import_react11.default.createElement("span", null, owner.label),
-                n.nodeType === "gate" && /* @__PURE__ */ import_react11.default.createElement("small", null, l("\u5BA1\u6838"))
+                n.nodeType === "gate" && /* @__PURE__ */ import_react11.default.createElement("small", { className: n.missingLoopInput ? "gal-flow-input-warning" : void 0 }, l(n.missingLoopInput ? "\u7F3A\u5C11\u73AF\u5916\u8F93\u5165" : "\u5BA1\u6838"))
               );
-            })() : /* @__PURE__ */ import_react11.default.createElement("p", null, n.subtitle),
+            })() : n.missingLoopInput ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "gal-flow-input-warning" }, l("\u7F3A\u5C11\u73AF\u5916\u8F93\u5165")) : /* @__PURE__ */ import_react11.default.createElement("p", null, n.subtitle),
             n.kind === "task" && /* @__PURE__ */ import_react11.default.createElement("div", { className: "gal-flow-ports" }, /* @__PURE__ */ import_react11.default.createElement(
               "button",
               {
@@ -6481,7 +6543,7 @@ function WorkflowWizard({
       } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), !draft.tasks.some((t) => t.dependencies.includes(task.id)) && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u901A\u8FC7\u540E\u7ED3\u675F\u6B64\u8DEF\u5F84")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("REJECT \xB7 \u8FD4\u56DE\u5165\u53E3"), /* @__PURE__ */ import_react11.default.createElement("select", { "aria-label": l("REJECT \u8FD4\u56DE\u5165\u53E3"), value: selectedLoop?.entryId || "", onChange: (e) => setLoop(task.id, { entryId: e.target.value }) }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u7A0D\u540E\u9009\u62E9\u8FD4\u56DE\u4EFB\u52A1")), draft.tasks.filter((t) => !t.checkpoint && t.kind !== "archive" && !selectedLoop?.rejectTaskIds?.includes(t.id)).map((t) => /* @__PURE__ */ import_react11.default.createElement("option", { key: t.id, value: t.id }, t.subject || l("\u672A\u547D\u540D\u8282\u70B9"))))), /* @__PURE__ */ import_react11.default.createElement("p", null, l("REJECT \u8FD4\u56DE\u5165\u53E3\u662F\u9000\u56DE\u540E\u91CD\u8DD1\u7684\u8D77\u70B9\uFF0C\u4E0D\u662F\u9996\u8F6E\u5916\u90E8\u8F93\u5165\u7684\u63A5\u5165\u70B9\u3002\u73AF\u5916\u4EFB\u52A1\u53EF\u8FDE\u63A5\u9996\u8F6E\u4EFB\u4E00\u6267\u884C\u4EFB\u52A1\uFF1B\u5206\u652F\u51B3\u7B56\u987B\u653E\u5728\u5FAA\u73AF\u5916\uFF0C\u4E0D\u80FD\u76F4\u63A5\u63A5\u5165\u4EC5\u9000\u56DE\u65F6\u6267\u884C\u7684\u4EFB\u52A1\u3002")), !selectedLoop && /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", onClick: () => setLoop(task.id, {}) }, l("\u914D\u7F6E REJECT \u5206\u652F")), selectedLoop && /* @__PURE__ */ import_react11.default.createElement("fieldset", { className: "gal-flow-reject-settings" }, /* @__PURE__ */ import_react11.default.createElement("legend", null, l("REJECT \u540E\u6267\u884C\u7684\u4EFB\u52A1")), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u4EC5\u5728\u9000\u56DE\u65F6\u6267\u884C\uFF0C\u5B8C\u6210\u540E\u8FD4\u56DE REJECT \u8FD4\u56DE\u5165\u53E3\u3002\u9996\u8F6E\u5916\u90E8\u8F93\u5165\u5E94\u63A5\u5230\u6B63\u5E38\u6267\u884C\u8DEF\u5F84\u3002\u53EF\u4ECE REJECT \u70B9\u62D6\u7EBF\u5230\u4EFB\u52A1\uFF0C\u518D\u8FDE\u63A5\u5206\u652F\u5185\u4EFB\u52A1\u3002")), draft.tasks.filter((t) => !t.checkpoint && t.kind !== "archive" && !workflowAncestors(draft.tasks, task.id).has(t.id)).map((t) => /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check", key: t.id }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: Boolean(selectedLoop.rejectTaskIds?.includes(t.id)), onChange: (e) => {
         if (e.target.checked) setReturn(task.id, t.id);
         else update(removeRejectTask(draft.tasks, draft.loops, task.id, t.id));
-      } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), selectedLoop && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, selectedLoop.mode === "ai" && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u72EC\u7ACB\u5BA1\u6838 Agent"), /* @__PURE__ */ import_react11.default.createElement("select", { "aria-label": l("\u72EC\u7ACB\u5BA1\u6838 Agent"), value: selectedLoop.reviewer || "", onChange: (e) => setLoop(task.id, { reviewer: e.target.value }) }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u9009\u62E9\u72EC\u7ACB\u5BA1\u6838 Agent")), agents.map((a) => /* @__PURE__ */ import_react11.default.createElement("option", { key: a.id, value: a.id }, a.label)))), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), /* @__PURE__ */ import_react11.default.createElement("input", { "aria-label": l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), type: "number", min: 1, max: 20, value: selectedLoop.maxRounds, onChange: (e) => setLoop(task.id, { maxRounds: Number(e.target.value) }) })), /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", disabled: Boolean(selectedLoop.rejectTaskIds?.length), checked: Boolean(selectedLoop.rejectToEntry), onChange: (e) => setLoop(task.id, { rejectToEntry: e.target.checked }) }), l("\u9000\u56DE\u65F6\u4ECE\u5165\u53E3\u91CD\u8DD1")), !selectedLoop.rejectToEntry && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5BA1\u6838\u65F6\u7531 TeamFlow \u6307\u5B9A\u8FD4\u5DE5\u4EFB\u52A1\u53CA\u5176\u4E0B\u6E38\u3002")), !!loopBody.length && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5FAA\u73AF\u5185\u4EFB\u52A1\uFF1A"), loopBody.map((id) => draft.tasks.find((t) => t.id === id)?.subject).join(" \u2192 ")), loopIssue && /* @__PURE__ */ import_react11.default.createElement("p", { role: "status", className: "gal-error" }, l(loopIssue)), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", onClick: () => update({ loops: (draft.loops || []).filter((loop) => loop.gateId !== task.id) }) }, l("\u5220\u9664 REJECT \u8FD4\u56DE\u7EBF")))), selectedKind === "archive" && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: Boolean(task.archive?.copyFiles), onChange: (e) => updateTask({ archive: { ...task.archive, copyFiles: e.target.checked } }) }), l("\u590D\u5236\u6210\u679C\u6587\u4EF6")), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u9ED8\u8BA4\u8BB0\u5F55\u8BC1\u636E\u548C\u6587\u4EF6\u6458\u8981\uFF1B\u5F00\u542F\u540E\u7531 TeamFlow \u6309\u5F52\u6863\u7B56\u7565\u590D\u5236\u6587\u4EF6\u3002")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), /* @__PURE__ */ import_react11.default.createElement("textarea", { "aria-label": l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), rows: 4, value: (task.archive?.paths || []).join("\n"), onChange: (e) => updateTask({ archive: { ...task.archive, paths: e.target.value.split("\n") } }), placeholder: l("\u7559\u7A7A\u4F7F\u7528\u4E0A\u6E38\u4EA4\u4ED8\u7269\u4E0E\u53D8\u66F4\u6587\u4EF6") }))), !task.checkpoint && task.kind !== "archive" && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8D1F\u8D23 Agent"), /* @__PURE__ */ import_react11.default.createElement(
+      } }), t.subject || l("\u672A\u547D\u540D\u8282\u70B9")))), selectedLoop && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, selectedLoop.mode === "ai" && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u72EC\u7ACB\u5BA1\u6838 Agent"), /* @__PURE__ */ import_react11.default.createElement("select", { "aria-label": l("\u72EC\u7ACB\u5BA1\u6838 Agent"), value: selectedLoop.reviewer || "", onChange: (e) => setLoop(task.id, { reviewer: e.target.value }) }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, l("\u9009\u62E9\u72EC\u7ACB\u5BA1\u6838 Agent")), agents.map((a) => /* @__PURE__ */ import_react11.default.createElement("option", { key: a.id, value: a.id }, a.label)))), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), /* @__PURE__ */ import_react11.default.createElement("input", { "aria-label": l("\u8F6E\u6B21\u4E0A\u9650\uFF08\u5305\u542B\u9996\u6B21\uFF09"), type: "number", min: 1, max: 20, value: selectedLoop.maxRounds, onChange: (e) => setLoop(task.id, { maxRounds: Number(e.target.value) }) })), /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", disabled: Boolean(selectedLoop.rejectTaskIds?.length), checked: Boolean(selectedLoop.rejectToEntry), onChange: (e) => setLoop(task.id, { rejectToEntry: e.target.checked }) }), l("\u9000\u56DE\u65F6\u4ECE\u5165\u53E3\u91CD\u8DD1")), !selectedLoop.rejectToEntry && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5BA1\u6838\u65F6\u7531 TeamFlow \u6307\u5B9A\u8FD4\u5DE5\u4EFB\u52A1\u53CA\u5176\u4E0B\u6E38\u3002")), !!loopBody.length && /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u5FAA\u73AF\u5185\u4EFB\u52A1\uFF1A"), loopBody.map((id) => draft.tasks.find((t) => t.id === id)?.subject).join(" \u2192 ")), loopsMissingInput.has(task.id) && /* @__PURE__ */ import_react11.default.createElement("p", { role: "status", className: "gal-flow-input-warning" }, l("\u542F\u52A8\u5FAA\u73AF\u524D\uFF0C\u8BF7\u4ECE\u73AF\u5916\u4EFB\u52A1\u8FDE\u5230\u9996\u8F6E\u6267\u884C\u8282\u70B9\u3002")), loopIssue && /* @__PURE__ */ import_react11.default.createElement("p", { role: "status", className: "gal-error" }, l(loopIssue)), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", onClick: () => update({ loops: (draft.loops || []).filter((loop) => loop.gateId !== task.id) }) }, l("\u5220\u9664 REJECT \u8FD4\u56DE\u7EBF")))), selectedKind === "archive" && /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("label", { className: "gal-flow-check" }, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: Boolean(task.archive?.copyFiles), onChange: (e) => updateTask({ archive: { ...task.archive, copyFiles: e.target.checked } }) }), l("\u590D\u5236\u6210\u679C\u6587\u4EF6")), /* @__PURE__ */ import_react11.default.createElement("p", null, l("\u9ED8\u8BA4\u8BB0\u5F55\u8BC1\u636E\u548C\u6587\u4EF6\u6458\u8981\uFF1B\u5F00\u542F\u540E\u7531 TeamFlow \u6309\u5F52\u6863\u7B56\u7565\u590D\u5236\u6587\u4EF6\u3002")), /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), /* @__PURE__ */ import_react11.default.createElement("textarea", { "aria-label": l("\u5F52\u6863\u8DEF\u5F84\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09"), rows: 4, value: (task.archive?.paths || []).join("\n"), onChange: (e) => updateTask({ archive: { ...task.archive, paths: e.target.value.split("\n") } }), placeholder: l("\u7559\u7A7A\u4F7F\u7528\u4E0A\u6E38\u4EA4\u4ED8\u7269\u4E0E\u53D8\u66F4\u6587\u4EF6") }))), !task.checkpoint && task.kind !== "archive" && /* @__PURE__ */ import_react11.default.createElement("label", null, l("\u8D1F\u8D23 Agent"), /* @__PURE__ */ import_react11.default.createElement(
         "select",
         {
           "aria-label": l("\u8D1F\u8D23 Agent"),
@@ -14613,7 +14675,8 @@ function PaperDetail({
   onEdit,
   onDelete,
   onExport,
-  onPublish
+  onPublish,
+  loopInputWarning
 }) {
   const l = useGalleryText();
   const [tab, setTab] = (0, import_react17.useState)("overview");
@@ -14641,7 +14704,7 @@ function PaperDetail({
     },
     /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-drawer-top" }, /* @__PURE__ */ import_react17.default.createElement("span", null, TYPES[r.type]?.name, l(" / \u8D44\u6E90\u8BE6\u60C5")), /* @__PURE__ */ import_react17.default.createElement("button", { disabled: busy, onClick: onClose, "aria-label": l("\u5173\u95ED\u8BE6\u60C5") }, /* @__PURE__ */ import_react17.default.createElement(Glyph, { name: "close", size: 17 }))),
     /* @__PURE__ */ import_react17.default.createElement(PaperCover, { resource: r, className: "pb-drawer-cover" }),
-    /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-drawer-content" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-eyebrow" }, r.type.toUpperCase(), " \xB7 GALLERY RESOURCE"), /* @__PURE__ */ import_react17.default.createElement("h2", null, r.name), /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-drawer-description" }, r.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-meta" }, /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u4F5C\u8005 "), author(r, l)), /* @__PURE__ */ import_react17.default.createElement("span", { title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, "\u2197 ", count(r, l), l(" \u6B21\u8C03\u7528")), /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u66F4\u65B0\u4E8E "), date(r.updatedAt, l))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-actions" }, r.type === "workflow" ? files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-drawer-content" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-eyebrow" }, r.type.toUpperCase(), " \xB7 GALLERY RESOURCE"), /* @__PURE__ */ import_react17.default.createElement("h2", null, r.name), /* @__PURE__ */ import_react17.default.createElement("p", { className: "pb-drawer-description" }, r.description || l("\u6682\u65E0\u63CF\u8FF0")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-meta" }, /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u4F5C\u8005 "), author(r, l)), /* @__PURE__ */ import_react17.default.createElement("span", { title: l("\u7D2F\u8BA1\u8C03\u7528\u6B21\u6570") }, "\u2197 ", count(r, l), l(" \u6B21\u8C03\u7528")), /* @__PURE__ */ import_react17.default.createElement("span", null, l("\u66F4\u65B0\u4E8E "), date(r.updatedAt, l))), loopInputWarning && /* @__PURE__ */ import_react17.default.createElement("p", { role: "status", className: "gal-flow-input-warning" }, loopInputWarning), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pb-detail-actions" }, r.type === "workflow" ? files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react17.default.createElement(
       "button",
       {
         className: "pb-primary",
@@ -15100,6 +15163,8 @@ function GalleryContent({ remote }) {
     });
   }
   const content = selected;
+  const gatesWithoutInput = (0, import_react18.useMemo)(() => workflowGatesWithoutExternalEntry(selected), [selected]);
+  const loopInputWarning = gatesWithoutInput.length ? l("\u4EE5\u4E0B\u95E8\u63A7\u7F3A\u5C11\u73AF\u5916\u8F93\u5165\uFF1A{0}\u3002\u542F\u52A8\u524D\u8BF7\u4ECE\u73AF\u5916\u4EFB\u52A1\u8FDE\u5230\u5BF9\u5E94\u5FAA\u73AF\u7684\u9996\u8F6E\u6267\u884C\u8282\u70B9\u3002", new Intl.ListFormat(l.language).format(gatesWithoutInput)) : "";
   const activeFile = editor?.resource.files[editor.fileIndex];
   const chooseFilter = (t) => {
     setType(t);
@@ -15412,7 +15477,8 @@ function GalleryContent({ remote }) {
       onEdit: () => edit(selected),
       onDelete: () => removeResource(selected),
       onExport: () => exportResource(selected),
-      onPublish: publishWorkflow
+      onPublish: publishWorkflow,
+      loopInputWarning
     }
   ), theme !== "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && /* @__PURE__ */ import_react18.default.createElement(Modal, { onClose: () => !busy && setSelected(null) }, /* @__PURE__ */ import_react18.default.createElement(
     "section",
@@ -15436,10 +15502,8 @@ function GalleryContent({ remote }) {
     selected.type === "workflow" && selected.metadata?.workflowCanvas?.agents?.some(
       (agent) => agent.skills?.length || agent.mcps?.length
     ) && /* @__PURE__ */ import_react18.default.createElement("p", null, l("\u539F\u6709 Skill \u548C MCP \u5F15\u7528\u4FDD\u7559\u5728 Gallery \u4E2D\u3002TeamFlow \u6309 Agent \u8282\u70B9\u7684\u4E24\u4E2A\u5F00\u5173\u542F\u7528\u8D44\u6E90\u3002")),
-    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-detail-actions" }, selected.type === "workflow" && selected.files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: () => run(async () => {
-      const result = await verifyTeamflowRegistration(await call(remote, "uiPublishWorkflow", selected.id));
-      setNotice(l("\u5DF2\u6CE8\u518C\u5E76\u786E\u8BA4 TeamFlow \u53EF\u8BFB\u53D6\uFF1A{0} v{1}\u3002\u8BF7\u91CD\u65B0\u6253\u5F00\u6A21\u677F\u5E93\u5237\u65B0\u3002", result.name, result.version));
-    }) }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "workflow" }), l("\u6CE8\u518C\u5230 TeamFlow")), selected.canEdit && /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: () => edit(selected) }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "edit" }), l("\u7F16\u8F91\u8D44\u6E90")), /* @__PURE__ */ import_react18.default.createElement(
+    loopInputWarning && /* @__PURE__ */ import_react18.default.createElement("p", { role: "status", className: "gal-flow-input-warning" }, loopInputWarning),
+    /* @__PURE__ */ import_react18.default.createElement("div", { className: "gal-detail-actions" }, selected.type === "workflow" && selected.files.some((f) => f.path === "workflow.json") && /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: publishWorkflow }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "workflow" }), l("\u6CE8\u518C\u5230 TeamFlow")), selected.canEdit && /* @__PURE__ */ import_react18.default.createElement("button", { disabled: busy, onClick: () => edit(selected) }, /* @__PURE__ */ import_react18.default.createElement(Glyph, { name: "edit" }), l("\u7F16\u8F91\u8D44\u6E90")), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         onClick: () => exportResource(content)

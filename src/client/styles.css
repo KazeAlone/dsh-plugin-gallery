@@ -2315,4 +2315,7 @@ fieldset.gal-skill-fields {
 .gal-flow-route-outcome { min-width: 0; margin: 12px 0; padding: 10px; border: 1px solid var(--g-line); border-radius: 8px; }
 .gal-flow-route-outcome legend { font-size: 12px; color: var(--g-muted); padding: 0 4px; }
 .gal-flow-route-edge { stroke-dasharray: 6 3; }
+.gal-flow-join-edge { stroke-dasharray: 2 4; }
+.gal-flow-route-edge.gal-flow-join-edge { stroke-dasharray: 6 3 2 3; }
+.gal .gal-flow-input-warning { color: var(--g-error); }
 .gal .gal-flow-ports .gal-flow-port-route { background: var(--g-accent); }

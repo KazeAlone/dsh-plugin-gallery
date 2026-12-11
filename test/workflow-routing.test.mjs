@@ -11,6 +11,7 @@ import {
 import {
   reconcileWorkflowRouting,
   disconnectWorkflowRoute,
+  workflowRouteJoinInputs,
 } from "../src/workflow-routing.mjs";
 import { uploadWorkflowTemplate } from "../src/workflow-sharing.mjs";
 import { StorageManager } from "../src/storage-manager.mjs";
@@ -83,6 +84,28 @@ function temporary(t) {
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   return directory;
 }
+
+test("join markings include related direct routes and exclude independent inputs", () => {
+  const value = fresh();
+  const [router, repair, spare, join] = value.tasks;
+  const independent = structuredClone(router);
+  independent.id = "independent";
+  independent.dynamicRoute.outcomes[0].targets = [join.id];
+  independent.dynamicRoute.outcomes[1].targets = [];
+  router.dynamicRoute.multiple = true;
+  router.dynamicRoute.outcomes[0].targets = [join.id];
+  router.dynamicRoute.outcomes[1].targets = [repair.id];
+  spare.dependencies = [];
+  join.dependencies = [router.id, repair.id, independent.id, spare.id];
+  join.routeJoin = [repair.id];
+  value.tasks.push(independent);
+
+  const clean = validateWorkflowTemplate(JSON.parse(JSON.stringify(value)));
+  const tasksById = new Map(clean.tasks.map((node) => [node.id, node]));
+  assert.deepEqual(workflowRouteJoinInputs(tasksById.get(join.id), tasksById),
+    new Set([repair.id, router.id]));
+  assert.deepEqual(tasksById.get(join.id).routeJoin, [repair.id]);
+});
 
 test("routing validation preserves portable fields and rejects invalid state, connections and joins", () => {
   assert.deepEqual(validateWorkflowTemplate(fresh()), fresh());

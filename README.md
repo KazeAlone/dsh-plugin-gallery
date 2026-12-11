@@ -2,7 +2,7 @@
 
 Gallery 是运行在 DSH 内的资源库，用来创建、整理、共享和调用 **Skill、Agent、MCP 和 Workflow**。默认使用 DSH 内部存储，无需部署数据库，也不增加插件登录或接入码；访问仍由 DSH 宿主认证控制。
 
-当前版本 **0.36.0**。Workflow 对接 TeamFlow **0.2.16**：可将 Gallery 资源注册到 TeamFlow 模板库，也可从 TeamFlow 将模板上传到 Gallery 当前使用的内部库或中心库。
+当前版本 **0.36.1**。Workflow 对接 TeamFlow **0.2.16**：可将 Gallery 资源注册到 TeamFlow 模板库，也可从 TeamFlow 将模板上传到 Gallery 当前使用的内部库或中心库。
 
 ## 快速开始
 
@@ -139,6 +139,8 @@ Gallery MCP 默认按需使用：可以直接说“用 Gallery 的论文知识�
 Skill、`/gallery`、资源管理接口及 DSH 另外配置的 MCP 保持原有行为；TeamFlow 成员开关继续生效。MCP 仍会连接并在宿主注册，本次没有改为按需建立连接。更新插件并重启 DSH 即可，0.34.1 升至 0.35.0 无需更新中心服务或迁移数据库。详见[按需访问](docs/resource-discovery.md)。
 
 ## Workflow 与 TeamFlow
+
+0.36.1 在画布标记参与分支汇合的连线，并在画布和资源详情提示循环缺少环外输入。模板字段不变，仍可保存草稿或注册后在 TeamFlow 补齐。
 
 0.36.0 支持 TeamFlow 0.2.16 的工作流指引 `agentsMd`、工作流与节点参考资料、JSON 输出字段及嵌套类型、下游字段交接，以及动态分支多选。流程信息和节点配置栏可编辑这些内容；上传、导入、保存和注册完整保留配置，删除节点或连线会清理对应输入映射。
 

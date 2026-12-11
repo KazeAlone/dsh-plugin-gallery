@@ -618,6 +618,7 @@ export function PaperDetail({
   onDelete,
   onExport,
   onPublish,
+  loopInputWarning,
 }) {
   const l = useGalleryText();
   const [tab, setTab] = useState("overview");
@@ -662,6 +663,7 @@ export function PaperDetail({
             <span title={l("累计调用次数")}>↗ {count(r, l)}{l(" 次调用")}</span>
             <span>{l("更新于 ")}{date(r.updatedAt, l)}</span>
           </div>
+          {loopInputWarning && <p role="status" className="gal-flow-input-warning">{loopInputWarning}</p>}
           <div className="pb-detail-actions">
             {r.type === "workflow" ? (
               files.some((f) => f.path === "workflow.json") && (

@@ -8,7 +8,11 @@ import {
   parseWorkflowRoute,
   validateWorkflowRouting,
 } from "./workflow-routing.mjs";
-import { assertWorkflowDag, validateWorkflowLoops } from "./workflow-loops.mjs";
+import {
+  assertWorkflowDag,
+  validateWorkflowLoops,
+  workflowLoopsWithoutExternalEntry,
+} from "./workflow-loops.mjs";
 
 function demand(ok, status, code, message) {
   if (!ok) throw Object.assign(new Error(message), { status, code });
@@ -276,6 +280,18 @@ export function workflowFromResource(resource, options = {}) {
     demand(false, 400, "INVALID_WORKFLOW", "workflow.json 不是有效 JSON");
   }
   return validateWorkflowTemplate(definition, options);
+}
+
+export function workflowGatesWithoutExternalEntry(resource) {
+  if (resource?.type !== "workflow") return [];
+  try {
+    const { tasks, loops } = workflowFromResource(resource, { draft: true });
+    return workflowLoopsWithoutExternalEntry(tasks, loops).map(
+      (loop) => tasks.find((task) => task.id === loop.gateId).subject,
+    );
+  } catch {
+    return [];
+  }
 }
 
 export function workflowTemplateIssues(definition) {

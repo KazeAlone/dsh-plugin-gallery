@@ -4,7 +4,10 @@ import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { validateWorkflowTemplate } from "../src/workflow-template.mjs";
+import {
+  validateWorkflowTemplate,
+  workflowGatesWithoutExternalEntry,
+} from "../src/workflow-template.mjs";
 import { workflowLoopBody } from "../src/workflow-loops.mjs";
 import { publishToTeamflow } from "../src/teamflow-publish.mjs";
 const fixture = JSON.parse(
@@ -14,6 +17,27 @@ const fixture = JSON.parse(
   ),
 );
 const fresh = () => structuredClone(fixture);
+
+test("loop input warnings require an external edge into a first-round task", () => {
+  const value = fresh();
+  const [entry, step, gate] = value.tasks;
+  const outside = { ...entry, id: "prepare", subject: "Prepare input" };
+  const rework = { ...entry, id: "repair", dependencies: [outside.id] };
+  value.tasks.push(outside, rework);
+  gate.dependencies.push(outside.id);
+  value.loops[0].rejectTaskIds = [rework.id];
+  const resource = () => ({
+    type: "workflow",
+    files: [{ path: "workflow.json", encoding: "utf8", content: JSON.stringify(value) }],
+  });
+
+  assert.deepEqual(workflowGatesWithoutExternalEntry(resource()), [gate.subject]);
+  step.dependencies.push(outside.id);
+  assert.deepEqual(workflowGatesWithoutExternalEntry(resource()), []);
+  step.dependencies.pop();
+  entry.dependencies.push(outside.id);
+  assert.deepEqual(workflowGatesWithoutExternalEntry(resource()), []);
+});
 
 test("gated templates preserve review, archive and portable loop settings on repeated validation", () => {
   const value = validateWorkflowTemplate(fresh());

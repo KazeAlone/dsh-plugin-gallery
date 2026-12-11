@@ -55,7 +55,7 @@ export const english = {
   "添加状态": "Add outcome",
   "从节点右侧对应状态的圆点拖线，也可为已有连线勾选状态。每条后续连线至少属于一个状态。": "Drag from an outcome port on the right, or assign existing connections below. Every downstream edge must belong to at least one outcome.",
   "分支汇合": "Branch join",
-  "勾选来自互斥分支的上游：等待实际启用的路径完成，忽略未启用的路径。未勾选的依赖仍须全部完成。": "Select upstream nodes from mutually exclusive branches. Wait for active paths and ignore excluded paths. Unselected dependencies remain required.",
+  "勾选参与汇合的上游。若同一个动态路由既直达此节点，也经由已勾选的节点抵达，则两条路径一起汇合，只等待实际启用的路径。": "Select the upstream nodes to join. If the same router reaches this node directly and through a selected node, both paths join and only active paths are awaited.",
   "汇合 · {0}": "Join · {0}",
   "连出 · {0}": "Output · {0}",
   "动态路由需要 2–12 个不同的输出状态，每项须填写名称、判断条件和有效去向": "Dynamic routing requires 2–12 unique outcomes with names, conditions and valid targets",
@@ -100,6 +100,9 @@ export const english = {
   "可保存草稿 · 补全后注册到 TeamFlow":
     "Save drafts · Complete before registering with TeamFlow",
   稍后连接循环入口: "Connect the loop entry later",
+  缺少环外输入: "No external input",
+  "启动循环前，请从环外任务连到首轮执行节点。": "Before starting the loop, connect a task outside the loop to a first-round task.",
+  "以下门控缺少环外输入：{0}。启动前请从环外任务连到对应循环的首轮执行节点。": "These gates lack an external input: {0}. Before starting, connect an outside task to a first-round task in each loop.",
   仅退回时执行: "REJECT only",
   "REJECT 只能连接普通任务": "REJECT can only connect to regular tasks",
   请选择两个不同的任务节点: "Choose two different task nodes",

@@ -1,16 +1,16 @@
 import { WorkflowHandoffSettings } from "./workflow-handoff-settings.jsx";
 import { WorkflowRoutingSettings } from "./workflow-routing-settings.jsx";
-import { reconcileWorkflowRouting, disconnectWorkflowRoute, workflowRouteLabel } from "../workflow-routing.mjs";
+import { reconcileWorkflowRouting, disconnectWorkflowRoute, workflowRouteJoinInputs, workflowRouteLabel } from "../workflow-routing.mjs";
 import { useDraftChanges } from "./draft-changes.mjs";
 import { useGalleryText } from "./i18n.jsx";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Modal } from "./modal.jsx";
 import { Glyph } from "./icons.jsx";
 import { ResourceCoverPicker, withResourceCover } from "./resource-cover.jsx";
 import { createResourceIdentifier } from "./resource-id.mjs";
 import { configureRejectTarget, connectWorkflowNodes, removeRejectTask, workflowRejectEdges } from "./workflow-connections.mjs";
 import { validateWorkflowTemplate, workflowTemplateIssues, MAX_WORKFLOW_TEXT_LENGTH, MAX_WORKFLOW_MEMBERS, MAX_WORKFLOW_TASKS, workflowCanvasPositions } from "../workflow-template.mjs";
-import { assertWorkflowDag, workflowNodeKind, workflowAncestors, workflowLoopBody, validateWorkflowLoops } from "../workflow-loops.mjs";
+import { assertWorkflowDag, workflowNodeKind, workflowAncestors, workflowLoopBody, workflowLoopsWithoutExternalEntry, validateWorkflowLoops } from "../workflow-loops.mjs";
 
 const nodeWidth = 220;
 const nodeHeight = 110;
@@ -122,6 +122,15 @@ export function WorkflowWizard({
   const [draft, setDraft] = useState(start.definition),
     [agents, setAgents] = useState(start.agents),
     [positions, setPositions] = useState(start.positions);
+  const loopsMissingInput = useMemo(
+    () => new Set(workflowLoopsWithoutExternalEntry(draft.tasks, draft.loops).map((loop) => loop.gateId)),
+    [draft.tasks, draft.loops],
+  );
+  const joinInputs = useMemo(() => {
+    const tasksById = new Map(draft.tasks.map((task) => [task.id, task]));
+    return new Map(draft.tasks.filter((task) => task.routeJoin?.length)
+      .map((task) => [task.id, workflowRouteJoinInputs(task, tasksById)]));
+  }, [draft.tasks]);
   const dirty = useDraftChanges({ draft, agents, positions, cover }, Boolean(importedResource));
   const [contextMenu, setContextMenu] = useState(null);
   const connection = useRef(null);
@@ -633,14 +642,18 @@ export function WorkflowWizard({
     const bottom = returning && draft.tasks.find(t => t.id === fromId)?.checkpoint;
     const path = bottom ? `M${from.x + nodeWidth / 2},${from.y + nodeHeight} C${from.x + nodeWidth / 2},${Math.max(from.y, to.y) + nodeHeight + 100} ${to.x - 80},${Math.max(from.y, to.y) + nodeHeight + 100} ${to.x},${end.y}` : `M${start.x},${start.y} C${start.x + 70},${start.y} ${to.x - 70},${end.y} ${to.x},${end.y}`;
     const pass = !returning && workflowNodeKind(draft.tasks.find(t => t.id === fromId) || {}, draft.loops) === "gate";
+    const joining = !returning && joinInputs.get(toId)?.has(fromId);
+    const edgeClass = returning ? "gal-flow-reject-edge" : routeLabel ? "gal-flow-route-edge" : pass ? "gal-flow-pass-edge" : "";
+    const edgeLabel = returning ? l("REJECT · 返工")
+      : [routeLabel || (pass ? "PASS" : ""), joining ? l("分支汇合") : ""].filter(Boolean).join(" · ");
     return (
       <g key={key}>
         <path
-          className={returning ? "gal-flow-reject-edge" : routeLabel ? "gal-flow-route-edge" : pass ? "gal-flow-pass-edge" : ""}
+          className={joining ? `${edgeClass} gal-flow-join-edge` : edgeClass}
           markerEnd={`url(#${arrow})`}
           d={path}
         />
-        {(pass || returning || routeLabel) && <text className={returning ? "gal-flow-reject-label" : "gal-flow-pass-label"} x={returning ? (from.x + to.x) / 2 : (from.x + nodeWidth + to.x) / 2} y={bottom ? Math.max(from.y, to.y) + nodeHeight + 70 : (from.y + to.y) / 2 + portY - 10}>{returning ? l("REJECT · 返工") : routeLabel || "PASS"}</text>}
+        {edgeLabel && <text className={returning ? "gal-flow-reject-label" : "gal-flow-pass-label"} x={returning ? (from.x + to.x) / 2 : (from.x + nodeWidth + to.x) / 2} y={bottom ? Math.max(from.y, to.y) + nodeHeight + 70 : (from.y + to.y) / 2 + portY - 10}>{edgeLabel}</text>}
         <path className="gal-flow-edge-hit" d={path}
           data-edge-return={returning ? "true" : undefined}
           data-edge-kind={edgeKind} data-edge-gate={gateId}
@@ -959,6 +972,7 @@ export function WorkflowWizard({
                     position: positions[t.id],
                     human: t.checkpoint,
                     nodeType: workflowNodeKind(t, draft.loops),
+                    missingLoopInput: loopsMissingInput.has(t.id),
                     subtitle: t.kind === "archive" ? (t.archive?.copyFiles ? l("归档成果与文件") : l("归档证据与摘要")) : t.checkpoint
                       ? ((draft.loops?.find(loop => loop.gateId === t.id)?.mode || t.reviewMode) === "ai" ? l("AI 审核") : l("人工审核"))
                       : agents.find((a) => a.id === t.assignee)?.label ||
@@ -1004,9 +1018,14 @@ export function WorkflowWizard({
                       const owner = agents.find(a => a.id === taskActor(draft.tasks.find(t => t.id === n.id)));
                       return <button type="button" className="gal-flow-assignee" aria-label={l("编辑负责人 · {0}", owner.label)} title={owner.snapshot?.summary || owner.label}
                         onPointerDown={e => e.stopPropagation()} onClick={() => { setSelected({ kind: "agent", id: owner.id }); setSelection([]); }}>
-                        <span className="gal-flow-avatar" aria-hidden="true">{memberInitial(owner)}</span><span>{owner.label}</span>{n.nodeType === "gate" && <small>{l("审核")}</small>}
+                        <span className="gal-flow-avatar" aria-hidden="true">{memberInitial(owner)}</span><span>{owner.label}</span>
+                        {n.nodeType === "gate" && <small className={n.missingLoopInput ? "gal-flow-input-warning" : undefined}>
+                          {l(n.missingLoopInput ? "缺少环外输入" : "审核")}
+                        </small>}
                       </button>;
-                    })() : <p>{n.subtitle}</p>}
+                    })() : n.missingLoopInput
+                      ? <p className="gal-flow-input-warning">{l("缺少环外输入")}</p>
+                      : <p>{n.subtitle}</p>}
                     {n.kind === "task" && (
                       <div className="gal-flow-ports">
                         <button
@@ -1245,6 +1264,7 @@ export function WorkflowWizard({
                     <label className="gal-flow-check"><input type="checkbox" disabled={Boolean(selectedLoop.rejectTaskIds?.length)} checked={Boolean(selectedLoop.rejectToEntry)} onChange={e => setLoop(task.id, { rejectToEntry: e.target.checked })} />{l("退回时从入口重跑")}</label>
                     {!selectedLoop.rejectToEntry && <p>{l("审核时由 TeamFlow 指定返工任务及其下游。")}</p>}
                     {!!loopBody.length && <p>{l("循环内任务：")}{loopBody.map(id => draft.tasks.find(t => t.id === id)?.subject).join(" → ")}</p>}
+                    {loopsMissingInput.has(task.id) && <p role="status" className="gal-flow-input-warning">{l("启动循环前，请从环外任务连到首轮执行节点。")}</p>}
                     {loopIssue && <p role="status" className="gal-error">{l(loopIssue)}</p>}
                     <button type="button" onClick={() => update({ loops: (draft.loops || []).filter(loop => loop.gateId !== task.id) })}>{l("删除 REJECT 返回线")}</button>
                   </>}
