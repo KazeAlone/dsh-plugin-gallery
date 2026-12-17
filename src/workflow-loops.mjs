@@ -1,4 +1,4 @@
-// Portable TeamFlow 0.2.15 template rules. Runtime state stays in TeamFlow.
+// Portable TeamFlow template rules. Runtime state stays in TeamFlow.
 const check = (ok, message) => {
   if (!ok)
     throw Object.assign(new Error(message), {
@@ -100,6 +100,25 @@ export function workflowLoopsWithoutExternalEntry(tasks, loops = []) {
   });
 }
 
+function parseLoopMetric(raw) {
+  check(
+    raw && typeof raw.sourceId === "string" && raw.sourceId.trim() &&
+      typeof raw.field === "string" && raw.field.trim() && raw.field.length <= 128 &&
+      ["lt", "lte", "gt", "gte"].includes(raw.op) &&
+      Number.isFinite(raw.target) &&
+      (raw.patience === undefined ||
+        (Number.isInteger(raw.patience) && raw.patience >= 1 && raw.patience <= 19)),
+    "请指定指标来源、JSON 字段、比较条件和有效数值，连续未改善轮数为 1–19",
+  );
+  return {
+    sourceId: raw.sourceId,
+    field: raw.field.trim(),
+    op: raw.op,
+    target: raw.target,
+    ...(raw.patience === undefined ? {} : { patience: raw.patience }),
+  };
+}
+
 export function validateWorkflowLoops(
   value,
   tasks,
@@ -137,6 +156,7 @@ export function validateWorkflowLoops(
       entryId: raw.entryId,
       mode: raw.mode,
       maxRounds,
+      ...(raw.metric === undefined ? {} : { metric: parseLoopMetric(raw.metric) }),
       ...(raw.rejectToEntry === true || returns?.length
         ? { rejectToEntry: true }
         : {}),
@@ -169,6 +189,16 @@ export function validateWorkflowLoops(
         : [loop.entryId, ...(returns || [])].filter(Boolean),
     );
     check(body.size <= 512 && !body.has(gate.id), "循环区域无效");
+    // Keep older oversized drafts editable, but never publish an unreadable template.
+    check(draft || body.size <= 32, "单个循环最多 32 个执行节点，请拆分流程");
+    if (loop.metric) {
+      const source = tasks.find((task) => task.id === loop.metric.sourceId);
+      check(
+        source && !source.checkpoint && source.kind !== "archive" &&
+          !returns?.includes(source.id) && (!connected || body.has(source.id)),
+        "指标来源必须是循环首轮的执行节点",
+      );
+    }
     for (const id of [...body, gate.id]) {
       check(!occupied.has(id), "不支持嵌套或共享节点的循环");
       occupied.add(id);

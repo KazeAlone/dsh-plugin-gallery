@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   validateWorkflowTemplate,
-  workflowGatesWithoutExternalEntry,
+  workflowRegistrationInfo,
 } from "../src/workflow-template.mjs";
 import { workflowLoopBody } from "../src/workflow-loops.mjs";
 import { publishToTeamflow } from "../src/teamflow-publish.mjs";
@@ -18,25 +18,127 @@ const fixture = JSON.parse(
 );
 const fresh = () => structuredClone(fixture);
 
+test("metric rules use a first-round source and exclude execution progress", async () => {
+  const value = fresh();
+  const loop = value.loops[0];
+  loop.metric = {
+    sourceId: "verify",
+    field: " score ",
+    op: "gte",
+    target: 0,
+    patience: 19,
+    extra: true,
+  };
+  loop.metricProgress = { round: 1, value: 50 };
+  const [entry, step, gate] = value.tasks;
+  value.tasks.push(
+    { ...entry, id: "prepare", dependencies: [] },
+    { ...entry, id: "repair", dependencies: [] },
+  );
+  entry.dependencies.push("prepare");
+  loop.rejectTaskIds = ["repair"];
+  step.handoff = { directOnly: true, outputFields: ["score"] };
+  const normalized = validateWorkflowTemplate(value);
+  assert.deepEqual(normalized.loops[0].metric, {
+    sourceId: "verify",
+    field: "score",
+    op: "gte",
+    target: 0,
+    patience: 19,
+  });
+  assert.equal("metricProgress" in normalized.loops[0], false);
+  assert.equal(normalized.tasks[1].handoff.directOnly, true);
+  const info = () =>
+    workflowRegistrationInfo({
+      type: "workflow",
+      files: [
+        {
+          path: "workflow.json",
+          encoding: "utf8",
+          content: JSON.stringify(value),
+        },
+      ],
+    });
+  const dev =
+    process.env.TEAMFLOW_DEV_SOURCE &&
+    (await import(
+      pathToFileURL(join(process.env.TEAMFLOW_DEV_SOURCE, "lib/templates.js"))
+    ));
+  if (dev) assert.deepEqual(dev.parseTemplate(value), normalized);
+  for (const op of ["lt", "lte", "gt", "gte"]) {
+    loop.metric = {
+      sourceId: "write",
+      field: "x".repeat(128),
+      op,
+      target: -0.5,
+    };
+    const clean = validateWorkflowTemplate(value);
+    assert.deepEqual(clean.loops[0].metric, loop.metric);
+    if (dev) assert.deepEqual(dev.parseTemplate(value), clean);
+  }
+  for (const patch of [
+    ...["prepare", "repair", gate.id, "missing", "archive"].map((sourceId) => ({
+      sourceId,
+    })),
+    { field: " " },
+    { field: "a".repeat(129) },
+    { op: "eq" },
+    { target: "0" },
+    { target: Infinity },
+    { target: null },
+    { patience: 0 },
+    { patience: 1.5 },
+    { patience: 20 },
+  ]) {
+    const invalid = structuredClone(value);
+    Object.assign(invalid.loops[0].metric, patch);
+    assert.throws(() => validateWorkflowTemplate(invalid), /指标/);
+    if (dev) assert.throws(() => dev.parseTemplate(invalid));
+  }
+  step.handoff.directOnly = false;
+  assert.equal(info().needsDev, true);
+  assert.equal(
+    "directOnly" in validateWorkflowTemplate(value).tasks[1].handoff,
+    false,
+  );
+  delete loop.metric;
+  assert.equal(info().needsDev, false);
+  step.handoff.directOnly = true;
+  assert.equal(info().needsDev, true);
+});
+
 test("loop input warnings require an external edge into a first-round task", () => {
   const value = fresh();
   const [entry, step, gate] = value.tasks;
-  const outside = { ...entry, id: "prepare", subject: "Prepare input" };
+  const outside = {
+    ...entry,
+    id: "prepare",
+    dependencies: [],
+    subject: "Prepare input",
+  };
   const rework = { ...entry, id: "repair", dependencies: [outside.id] };
   value.tasks.push(outside, rework);
   gate.dependencies.push(outside.id);
   value.loops[0].rejectTaskIds = [rework.id];
   const resource = () => ({
     type: "workflow",
-    files: [{ path: "workflow.json", encoding: "utf8", content: JSON.stringify(value) }],
+    files: [
+      {
+        path: "workflow.json",
+        encoding: "utf8",
+        content: JSON.stringify(value),
+      },
+    ],
   });
 
-  assert.deepEqual(workflowGatesWithoutExternalEntry(resource()), [gate.subject]);
+  assert.deepEqual(workflowRegistrationInfo(resource()).gatesWithoutInput, [
+    gate.subject,
+  ]);
   step.dependencies.push(outside.id);
-  assert.deepEqual(workflowGatesWithoutExternalEntry(resource()), []);
+  assert.deepEqual(workflowRegistrationInfo(resource()).gatesWithoutInput, []);
   step.dependencies.pop();
   entry.dependencies.push(outside.id);
-  assert.deepEqual(workflowGatesWithoutExternalEntry(resource()), []);
+  assert.deepEqual(workflowRegistrationInfo(resource()).gatesWithoutInput, []);
 });
 
 test("gated templates preserve review, archive and portable loop settings on repeated validation", () => {
@@ -122,9 +224,12 @@ test("loops reject cycles, overlaps, invalid topology, review conflicts and unbo
   for (const mutate of cases) {
     const input = fresh();
     mutate(input);
-    assert.throws(() => validateWorkflowTemplate(input, { requireExecutionSetup: true }), {
-      code: "INVALID_WORKFLOW",
-    });
+    assert.throws(
+      () => validateWorkflowTemplate(input, { requireExecutionSetup: true }),
+      {
+        code: "INVALID_WORKFLOW",
+      },
+    );
   }
 });
 test("human loops and disjoint loops remain valid and include finite limits", () => {

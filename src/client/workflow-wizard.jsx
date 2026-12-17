@@ -1,4 +1,5 @@
 import { WorkflowHandoffSettings } from "./workflow-handoff-settings.jsx";
+import { WorkflowMetricSettings } from "./workflow-metric-settings.jsx";
 import { WorkflowRoutingSettings } from "./workflow-routing-settings.jsx";
 import { reconcileWorkflowRouting, disconnectWorkflowRoute, workflowRouteJoinInputs, workflowRouteLabel } from "../workflow-routing.mjs";
 import { useDraftChanges } from "./draft-changes.mjs";
@@ -1261,6 +1262,7 @@ export function WorkflowWizard({
                       </select>
                     </label>}
                     <label>{l("轮次上限（包含首次）")}<input aria-label={l("轮次上限（包含首次）")} type="number" min={1} max={20} value={selectedLoop.maxRounds} onChange={e => setLoop(task.id, { maxRounds: Number(e.target.value) })} /></label>
+                    <WorkflowMetricSettings loop={selectedLoop} tasks={draft.tasks} body={loopBody} onChange={metric => setLoop(task.id, { metric })} />
                     <label className="gal-flow-check"><input type="checkbox" disabled={Boolean(selectedLoop.rejectTaskIds?.length)} checked={Boolean(selectedLoop.rejectToEntry)} onChange={e => setLoop(task.id, { rejectToEntry: e.target.checked })} />{l("退回时从入口重跑")}</label>
                     {!selectedLoop.rejectToEntry && <p>{l("审核时由 TeamFlow 指定返工任务及其下游。")}</p>}
                     {!!loopBody.length && <p>{l("循环内任务：")}{loopBody.map(id => draft.tasks.find(t => t.id === id)?.subject).join(" → ")}</p>}

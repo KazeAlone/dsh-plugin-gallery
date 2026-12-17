@@ -95,3 +95,9 @@ Workflow 的 `gallery_resource_schema` 返回当前容量：成员 64、任务 5
 
 
 0.36.0 对齐 TeamFlow 0.2.16：`workflow.json` 根字段 `agentsMd` 是最多 32768 字符的 Markdown，`references` 为最多 100 条参考字符串（每条 2048 字符）。`task.handoff` 支持 `outputFields`、可选嵌套 `outputSchema`、节点 `references` 和 `inputs:[{source,fields}]`。Schema 只支持 type/properties/required/items；输入来源必须是当前节点的依赖，所选字段须由来源声明。普通任务才能声明 JSON 输出；空 outputFields 表示对象输出不限定字段，空 inputs.fields 表示接收完整对象。`dynamicRoute.multiple:true` 启用多选分支，无匹配的运行处理交给 TeamFlow。创建、更新、上传、导入和注册保留这些配置；运行结果与指引历史不持久化到模板。
+
+### TeamFlow 开发版可选字段（Gallery 0.37.0）
+
+- 普通任务可设置 `handoff.directOnly: true`，派工提示词仅包含直接上游结果。保留现有 `inputs` 和 `outputFields`。
+- 仅在需要自动通过或返工时设置 `loops[].metric`。例如 `{"sourceId":"verify","field":"score","op":"gte","target":85,"patience":2}`。来源必须是本循环首轮执行任务。字段为顶层 JSON 数值字段，最长 128 字符。比较符支持 `lt`、`lte`、`gt`、`gte`，目标为有限数值，可选的连续未改善轮数为 1–19 的整数。省略运行进度 `metricProgress`。
+- TeamFlow 0.2.16 稳定版忽略这两个字段。两个分支注册时每个循环最多 32 个执行任务（含退回任务）。超限草稿需拆分后再注册。

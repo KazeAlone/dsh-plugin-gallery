@@ -282,15 +282,19 @@ export function workflowFromResource(resource, options = {}) {
   return validateWorkflowTemplate(definition, options);
 }
 
-export function workflowGatesWithoutExternalEntry(resource) {
-  if (resource?.type !== "workflow") return [];
+export function workflowRegistrationInfo(resource) {
+  if (resource?.type !== "workflow") return {};
   try {
     const { tasks, loops } = workflowFromResource(resource, { draft: true });
-    return workflowLoopsWithoutExternalEntry(tasks, loops).map(
-      (loop) => tasks.find((task) => task.id === loop.gateId).subject,
-    );
+    return {
+      gatesWithoutInput: workflowLoopsWithoutExternalEntry(tasks, loops).map(
+        (loop) => tasks.find((task) => task.id === loop.gateId).subject,
+      ),
+      needsDev: !!loops?.some((loop) => loop.metric) ||
+        tasks.some((task) => task.handoff?.directOnly),
+    };
   } catch {
-    return [];
+    return {};
   }
 }
 

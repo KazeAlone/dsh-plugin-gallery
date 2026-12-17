@@ -50,6 +50,14 @@ export function WorkflowHandoffSettings({ task, tasks, onChange }) {
           <label className="gal-flow-check">
             <input
               type="checkbox"
+              checked={handoff.directOnly === true}
+              onChange={(event) => patch({ directOnly: event.target.checked || undefined })}
+            />
+            {l("派工时仅传直接上游结果（TeamFlow dev）")}
+          </label>
+          <label className="gal-flow-check">
+            <input
+              type="checkbox"
               aria-label={l("要求 JSON 输出")}
               checked={output}
               onChange={(event) => {
