@@ -261,68 +261,103 @@ test("removed wires and nodes discard only their JSON input mappings", () => {
   assert(deleted.every((task) => task.handoff.inputs.length === 0));
 });
 
-test("structured template upload, import, model create/update and registration have no portable field loss", async (t) => {
-  const root = temporary(t),
-    store = new StorageManager(join(root, "gallery"));
-  store.configure();
-  const value = fresh(),
-    parser = await native();
-  const uploaded = await uploadWorkflowTemplate(store, value, {
-    id: "structured",
-    version: 1,
-  });
-  const row = store.getResource(uploaded.id);
-  const expected = validateWorkflowTemplate(value);
-  assert.deepEqual(workflowFromResource(row), expected);
-  const imported = importResourceFiles("workflow", [
-    {
-      path: "structured.gallery.json",
-      encoding: "utf8",
-      content: JSON.stringify({
-        format: "dsh-gallery-resource",
-        schemaVersion: 2,
-        resource: row,
-      }),
-    },
-  ]).resource;
-  const author = new GalleryResourceAuthoring({ store }),
-    exec = { agent: { id: "owner" } };
-  const created = await author.create(
-    { resource: imported, libraryId: "local" },
-    exec,
+function metricTemplate() {
+  const value = JSON.parse(
+    readFileSync(new URL("./fixtures/workflow-gated.json", import.meta.url)),
   );
-  await author.update(
-    {
-      id: created.id,
-      resource: imported,
-      libraryId: "local",
-      expectedRevision: created.revision,
-    },
-    exec,
-  );
-  const saved = store.getResource(created.id);
-  assert.deepEqual(workflowFromResource(saved), expected);
-  const library = join(root, "templates"),
-    registration = await publishToTeamflow(saved, library);
-  await publishToTeamflow(saved, library);
-  const versions = JSON.parse(
-    readFileSync(join(library, `${registration.id}.json`)),
-  ).versions;
-  for (const version of versions) {
-    assert.deepEqual(validateWorkflowTemplate(version), expected);
-    if (parser)
-      assert.deepEqual(
-        parser.parseTemplate(version),
-        parser.parseTemplate(value),
-      );
-  }
-  if (process.env.TEAMFLOW_SOURCE) {
-    const { listTemplates } = await import(
-      pathToFileURL(join(process.env.TEAMFLOW_SOURCE, "lib/template-store.js"))
+  value.tasks[1].handoff = {
+    directOnly: true,
+    outputFields: ["score"],
+    outputSchema: { type: "object", properties: { score: { type: "number" } } },
+  };
+  value.loops[0].metric = {
+    sourceId: "verify",
+    field: "score",
+    op: "gte",
+    target: 85,
+    patience: 2,
+  };
+  return value;
+}
+
+for (const makeTemplate of [fresh, metricTemplate]) {
+  test(`${makeTemplate.name} upload, import, model create/update and registration have no portable field loss`, async (t) => {
+    const root = temporary(t),
+      store = new StorageManager(join(root, "gallery"));
+    store.configure();
+    const value = makeTemplate(),
+      parser = await native();
+    const uploaded = await uploadWorkflowTemplate(store, value, {
+      id: "structured",
+      version: 1,
+    });
+    const row = store.getResource(uploaded.id);
+    const expected = validateWorkflowTemplate(value);
+    assert.deepEqual(expected.loops?.[0].metric, value.loops?.[0].metric);
+    assert.equal(
+      expected.tasks[1].handoff.directOnly,
+      value.tasks[1].handoff.directOnly,
     );
-    assert.deepEqual((await listTemplates(library)).warnings, []);
-  }
-});
+    assert.deepEqual(workflowFromResource(row), expected);
+    const imported = importResourceFiles("workflow", [
+      {
+        path: "structured.gallery.json",
+        encoding: "utf8",
+        content: JSON.stringify({
+          format: "dsh-gallery-resource",
+          schemaVersion: 2,
+          resource: row,
+        }),
+      },
+    ]).resource;
+    const author = new GalleryResourceAuthoring({ store }),
+      exec = { agent: { id: "owner" } };
+    const created = await author.create(
+      { resource: imported, libraryId: "local" },
+      exec,
+    );
+    await author.update(
+      {
+        id: created.id,
+        resource: imported,
+        libraryId: "local",
+        expectedRevision: created.revision,
+      },
+      exec,
+    );
+    const saved = store.getResource(created.id);
+    assert.deepEqual(workflowFromResource(saved), expected);
+    const library = join(root, "templates"),
+      registration = await publishToTeamflow(saved, library);
+    await publishToTeamflow(saved, library);
+    const versions = JSON.parse(
+      readFileSync(join(library, `${registration.id}.json`)),
+    ).versions;
+    for (const version of versions) {
+      assert.deepEqual(validateWorkflowTemplate(version), expected);
+      if (parser)
+        assert.deepEqual(
+          parser.parseTemplate(version),
+          parser.parseTemplate(value),
+        );
+    }
+    if (process.env.TEAMFLOW_DEV_SOURCE) {
+      const dev = await import(
+        pathToFileURL(join(process.env.TEAMFLOW_DEV_SOURCE, "lib/templates.js"))
+      );
+      for (const version of versions)
+        assert.deepEqual(dev.parseTemplate(version), expected);
+    }
+    if (process.env.TEAMFLOW_SOURCE) {
+      const { listTemplates } = await import(
+        pathToFileURL(
+          join(process.env.TEAMFLOW_SOURCE, "lib/template-store.js"),
+        )
+      );
+      assert.deepEqual((await listTemplates(library)).warnings, []);
+    }
+  });
+}
 
 test(
   "PostgreSQL preserves structured shared templates with no schema migration",
@@ -347,6 +382,11 @@ test(
     const store = new PostgresGalleryStore(pool, "a".repeat(64));
     await store.initialize();
     const { user } = await store.enroll("Structured author");
+    const metric = await store.createResource(resource(metricTemplate()), user);
+    assert.deepEqual(
+      workflowFromResource(await store.getResource(metric.id, user)),
+      validateWorkflowTemplate(metricTemplate()),
+    );
     const input = resource(fresh()),
       saved = await store.createResource(input, user);
     assert.deepEqual(

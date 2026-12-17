@@ -267,7 +267,7 @@ test("64 members, 512 tasks, 511 dependencies and 256 independent loops match na
     });
   }
   assert.equal(validateWorkflowTemplate(loops).loops.length, 256);
-  // A single body is no longer limited to 32 tasks. REJECT-only tasks still have the native 31 limit.
+  // The native parser counts first-round and REJECT-only tasks together.
   const largeLoop = structuredClone(value);
   largeLoop.tasks = Array.from({ length: 40 }, (_, i) =>
     task(`body_${i}`, i ? [`body_${i - 1}`] : []),
@@ -286,7 +286,15 @@ test("64 members, 512 tasks, 511 dependencies and 256 independent loops match na
       timeoutMinutes: 10,
     },
   ];
-  assert.equal(validateWorkflowTemplate(largeLoop).tasks.length, 41);
+  assert.equal(validateWorkflowTemplate(largeLoop, { draft: true }).tasks.length, 41);
+  assert.throws(() => validateWorkflowTemplate(largeLoop), /32 个执行节点/);
+  const atLimit = structuredClone(largeLoop);
+  atLimit.loops[0].entryId = "body_8";
+  assert.equal(validateWorkflowTemplate(atLimit).tasks.length, 41);
+  const overLimit = structuredClone(atLimit);
+  overLimit.tasks.push(task("repair"));
+  overLimit.loops[0].rejectTaskIds = ["repair"];
+  assert.throws(() => validateWorkflowTemplate(overLimit), /32 个执行节点/);
   largeLoop.loops[0].rejectTaskIds = Array.from(
     { length: 32 },
     (_, i) => `return_${i}`,
@@ -296,7 +304,8 @@ test("64 members, 512 tasks, 511 dependencies and 256 independent loops match na
     const { parseTemplate } = await import(
       pathToFileURL(join(process.env.TEAMFLOW_SOURCE, "lib/templates.js"))
     );
-    for (const definition of [value, loops])
+    assert.throws(() => parseTemplate(overLimit), /32/);
+    for (const definition of [value, loops, atLimit])
       assert.deepEqual(
         parseTemplate(validateWorkflowTemplate(definition)),
         parseTemplate(definition),

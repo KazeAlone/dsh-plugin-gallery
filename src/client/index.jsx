@@ -21,7 +21,7 @@ import { THEMES, loadTheme, saveTheme } from "./theme.mjs";
 import { AnimeMascot } from "./anime-mascot.jsx";
 import { PaperBrowser, PaperDetail } from "./paper-browser.jsx";
 import paperStyles from "./paper-browser.css";
-import { workflowGatesWithoutExternalEntry } from "../workflow-template.mjs";
+import { workflowRegistrationInfo } from "../workflow-template.mjs";
 
 const NS = "dsh-gallery",
   TYPES = { skill: "Skill", agent: "Agent", mcp: "MCP", workflow: "Workflow" };
@@ -441,10 +441,11 @@ function GalleryContent({ remote }) {
     });
   }
   const content = selected;
-  const gatesWithoutInput = useMemo(() => workflowGatesWithoutExternalEntry(selected), [selected]);
-  const loopInputWarning = gatesWithoutInput.length
-    ? l("以下门控缺少环外输入：{0}。启动前请从环外任务连到对应循环的首轮执行节点。", new Intl.ListFormat(l.language).format(gatesWithoutInput))
-    : "";
+  const { gatesWithoutInput, needsDev } = useMemo(() => workflowRegistrationInfo(selected), [selected]);
+  const registrationWarning = [
+    needsDev && l("此模板含指标判断或仅传直接上游结果的配置。TeamFlow 0.2.16 稳定版会忽略这些设置，请使用支持它们的开发版执行。"),
+    !!gatesWithoutInput?.length && l("以下门控缺少环外输入：{0}。启动前请从环外任务连到对应循环的首轮执行节点。", new Intl.ListFormat(l.language).format(gatesWithoutInput)),
+  ].filter(Boolean).join(" ");
   const activeFile = editor?.resource.files[editor.fileIndex];
   const chooseFilter = (t) => {
     setType(t);
@@ -828,7 +829,7 @@ function GalleryContent({ remote }) {
         <PaperDetail key={selected.id} resource={selected} busy={busy} error={l(error)}
           onClose={() => setSelected(null)} onEdit={() => edit(selected)}
           onDelete={() => removeResource(selected)} onExport={() => exportResource(selected)}
-          onPublish={publishWorkflow} loopInputWarning={loopInputWarning} />
+          onPublish={publishWorkflow} registrationWarning={registrationWarning} />
       )}
       {theme !== "folio" && selected && !editor && !skillWizard && !agentWizard && !mcpWizard && !workflowWizard && (
         <Modal onClose={() => !busy && setSelected(null)}>
@@ -864,7 +865,7 @@ function GalleryContent({ remote }) {
               ) && (
                 <p>{l("原有 Skill 和 MCP 引用保留在 Gallery 中。TeamFlow 按 Agent 节点的两个开关启用资源。")}</p>
               )}
-            {loopInputWarning && <p role="status" className="gal-flow-input-warning">{loopInputWarning}</p>}
+            {registrationWarning && <p role="status" className="gal-flow-input-warning">{registrationWarning}</p>}
             <div className="gal-detail-actions">
               {selected.type === "workflow" && selected.files.some(f => f.path === "workflow.json") && <button disabled={busy} onClick={publishWorkflow}><Glyph name="workflow" />{l("注册到 TeamFlow")}</button>}
               {selected.canEdit && (

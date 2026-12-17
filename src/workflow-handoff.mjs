@@ -74,6 +74,7 @@ export function parseWorkflowFieldSchema(raw, path = "$") {
 export function parseWorkflowHandoff(raw) {
   check(object(raw), "交接配置必须是对象");
   const config = {};
+  if (raw.directOnly === true) config.directOnly = true;
   if (raw.outputFields !== undefined)
     config.outputFields = workflowReferences(raw.outputFields);
   if (raw.outputSchema !== undefined) {
